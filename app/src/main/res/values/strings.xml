@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">동지</string>
+    <string name="notification_channel_name">야식 방어 알림</string>
+    <string name="notification_channel_description">매일 밤 8시 50분 준비 알림과 밤 9시 야식 방어 알림</string>
+</resources>
