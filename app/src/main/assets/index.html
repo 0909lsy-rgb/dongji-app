@@ -156,7 +156,7 @@
   @keyframes moneyBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 
   /* 최초 1회 말풍선 — 첫 화면(히어로)의 위쪽 빈 자리에 놓는다.
-     P2-1 수정: 게임 화면 스트립(높이 33~37px)에서는 말풍선이 카운트다운을 가릴 수밖에 없어
+     P2-1: 게임 화면 스트립(높이 33~37px)에서는 말풍선이 카운트다운을 가릴 수밖에 없어
      (360px 기준 카운트다운 오른쪽 빈 폭 120px < 말풍선 148px) 게임 화면에서는 숨긴다. */
   .tip{
     position:absolute;z-index:8;right:20px;top:calc(72px + var(--safe-t));
@@ -754,7 +754,7 @@
   #pageGame[data-view="game"] .gv-hintbar{font-size:11px;padding:1px 2px 0;line-height:1.2}
   #pageGame[data-view="game"] .bar{padding:calc(6px + var(--safe-t)) 12px 4px}
   /* 짧은 화면(높이 720px 이하): 하단 링크 줄을 통째로 숨기면 배고픔 테스트 진입점이 사라졌다.
-     P2-3 수정: 타일 너비는 그대로 두고 줄 높이만 줄여 '배고픈지 먼저 확인하기' 한 줄은 남긴다.
+     P2-3: 타일 너비는 그대로 두고 줄 높이만 줄여 '배고픈지 먼저 확인하기' 한 줄은 남긴다.
      물은 루틴 페이지에서도 마실 수 있어 여기서는 감춘다. */
   @media (max-height:720px){
     #pageGame[data-view="game"] .game-links{display:flex;gap:4px;padding:0 12px calc(1px + var(--safe-b));font-size:10px;line-height:1}
@@ -771,7 +771,7 @@
   /* 방어 시즌 · 야구처럼: 승·패·연승·승률·최근 7일·12주 바. 몸무게는 절대 안 들어감 */
   .season{margin-top:12px}
   .season-record{font-size:20px;font-weight:800;color:#8C3F55;letter-spacing:-.01em;margin:2px 0 2px}
-  /* P2-2 수정: 승률 숫자와 'N경기째'가 붙어 '승률 .0001경기째'로 읽히지 않게 간격을 벌린다 */
+  /* P2-2: 승률 숫자와 'N경기째'가 붙어 '승률 .0001경기째'로 읽히지 않게 간격을 벌린다 */
   .season-record small{font-size:12px;color:#8A5560;font-weight:800;margin-left:9px;letter-spacing:0}
   /* 좁은 화면(380px 이하)에서는 승률·경기째가 한 줄에 들어가도록 기록만 살짝 줄인다 (간격 9px는 그대로) */
   @media (max-width:380px){ .season-record{font-size:19px;letter-spacing:-.02em} }
@@ -782,7 +782,7 @@
   .season-days i b.is-win{background:linear-gradient(145deg,#F3B5C4,#D96B84);color:#fff;box-shadow:0 4px 10px rgba(169,67,90,.28)}
   .season-days i b.is-loss{background:#FBE9ED;color:#A67B84;border:1px solid rgba(217,107,132,.14)}
   .season-days i b.is-today{background:#FFFDFB;color:#8C3F55;border:1.5px dashed rgba(217,107,132,.55)}
-  /* P1 수정: 시즌 시작 전 날은 '패'가 아니라 중립(점선 없는 옅은 원) */
+  /* P1: 시즌 시작 전 날은 '패'가 아니라 중립(점선 없는 옅은 원) */
   .season-days i b.is-none{background:#F7EFF1;color:#C2AAAF;border:1px solid rgba(217,107,132,.10)}
   .season-days i span{display:block;margin-top:3px;font-size:11px;font-weight:800;color:#8A5560}
   .season-weeks{display:flex;align-items:flex-end;gap:5px;height:56px;margin:8px 0 2px;padding:0 2px}
@@ -1059,6 +1059,10 @@
   #btnJourneyRestart{width:100%;margin-top:8px}
 
   .footer{text-align:center;font-size:12px;font-weight:700;color:#8A767A;letter-spacing:.01em;padding:14px 0 6px}
+  /* 스튜디오 소식 링크 — 설정 화면 맨 아래, 손가락으로 누르기 좋게 */
+  .footer-news{text-align:center;margin:0;padding:2px 0 14px;font-size:12.5px;font-weight:800;line-height:1.5}
+  .footer-news a{color:#B94E68;text-decoration:none;border-bottom:1px solid rgba(185,78,104,.32);padding:0 1px 1px}
+  .app[data-bright="night"] .footer-news a,.app[data-bright="deep"] .footer-news a{color:#F4A9BB;border-bottom-color:rgba(244,169,187,.42)}
 
   /* ================= 3페이지 : 역할별 파스텔 틴트 카드 ================= */
   .card.noti{background:linear-gradient(178deg,#FFFCFC 0%,#FDF5F6 100%);border-color:rgba(255,228,233,.95)}
@@ -1276,6 +1280,26 @@
     .board{border-radius:22px}
     .thumb{padding-top:4px}
   }
+
+  /* ---- EN (Pacing) 언어·단위 설정 ---- */
+  .i18n-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  .i18n-row>span{font-size:14px;font-weight:800;color:#5C4A4C}
+  .i18n-seg{min-width:176px}
+  .i18n-seg .thumb-s{display:none}
+  .i18n-seg button{min-height:36px}
+  .i18n-seg button[aria-pressed="true"]{background:#FFFDFB;box-shadow:0 1px 3px rgba(110,70,78,.22),0 .5px 0 #fff inset;color:var(--rose-deep)}
+  .app[data-bright="night"] .i18n-seg button[aria-pressed="true"],.app[data-bright="deep"] .i18n-seg button[aria-pressed="true"]{background:#4C3940;color:#F4A9BB}
+  .med-note{margin-top:12px;padding:11px 12px;border-radius:14px;background:rgba(252,236,239,.8);border:.5px solid rgba(217,107,132,.18);font-size:12.5px;font-weight:700;line-height:1.55;color:#7C4A55}
+  .med-disclaimer{margin-top:10px;font-size:11.5px;font-weight:700;line-height:1.5;color:#9A7F83}
+  html[lang="en"] body{word-break:normal}
+  html[lang="en"] .hero-title{white-space:normal;line-height:1.25}
+  html[lang="en"] .hero-start small{white-space:normal}
+  html[lang="en"] .bank-k{letter-spacing:0}
+  html[lang="en"] .stamps i:nth-child(1)::after{content:"Win 1"}
+  html[lang="en"] .stamps i:nth-child(2)::after{content:"Win 2"}
+  html[lang="en"] .stamps i:nth-child(3)::after{content:"Win 3"}
+  html[lang="en"] #seasonWeek{white-space:nowrap}
+  html[lang="en"] .season-record small{margin-left:6px}
 </style>
 </head>
 <body>
@@ -1458,7 +1482,7 @@
         <span class="acc-chev" aria-hidden="true">›</span>
       </button>
 
-      <p class="footer">Made by Kind Hour Studio · 보강본 0.1.8</p>
+      <p class="footer">Made by Kind Hour Studio · v0.1.8</p>
 
     </div>
   </section>
@@ -1552,7 +1576,7 @@
             <button type="button" class="hero-btn primary" id="btnCompleteCopy">완주 문구 복사하기</button>
           </div>
           <div class="weight-row">
-            <span class="w-num"><span id="wNow">•••</span><small>kg</small></span>
+            <span class="w-num"><span id="wNow">•••</span><small id="wUnit">kg</small></span>
             <label class="w-check"><input type="checkbox" id="wShowCheck"> 몸무게 보기</label>
           </div>
           <p class="w-note" id="wNote">몸무게는 비밀이에요 · 체크해야 팝업으로 보여요</p>
@@ -1567,7 +1591,7 @@
         <div class="weight-bg" id="weightBg"></div>
         <div class="weight-pop" role="dialog" aria-modal="true" aria-labelledby="weightPopTitle">
           <h3 id="weightPopTitle">내 몸무게</h3>
-          <p class="w-pop-num"><span id="wPopNow">•••</span><small>kg</small></p>
+          <p class="w-pop-num"><span id="wPopNow">•••</span><small id="wPopUnit">kg</small></p>
           <div class="rbtns w-pop-btns">
             <button class="rbtn" id="wMinus" aria-label="체중 0.1kg 줄이기">−</button>
             <button class="rbtn" id="wPlus" aria-label="체중 0.1kg 늘리기">+</button>
@@ -1629,7 +1653,31 @@
         <p class="reassure">히어로를 끄면 원본처럼 게임이 바로 떠요 · 바꾼 설정은 다음에 열어도 그대로예요</p>
       </section>
 
-      <p class="footer">Made by Kind Hour Studio · 보강본 0.1.8</p>
+
+      <!-- 언어 · 단위 (KO/EN · lbs/kg) + 미국 의료 면책 -->
+      <section class="card" id="langCard" aria-label="언어 · 단위 설정">
+        <div class="card-head"><h2>언어 · 단위</h2><span id="langState" data-no-i18n>KO · kg</span></div>
+        <div class="i18n-row">
+          <span>언어</span>
+          <div class="seg i18n-seg" id="langSeg" data-no-i18n>
+            <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+            <button type="button" data-lang="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <div class="i18n-row">
+          <span>체중 단위</span>
+          <div class="seg i18n-seg" id="wUnitSeg" data-no-i18n>
+            <button type="button" data-wunit="lbs" aria-pressed="false">lbs</button>
+            <button type="button" data-wunit="kg" aria-pressed="true">kg</button>
+          </div>
+        </div>
+        <p class="reassure" id="langNote" style="margin-top:10px">기기 언어를 자동으로 따라가요 · 기록은 그대로예요</p>
+        <p class="med-note" id="medNote" data-no-i18n hidden>Made to sit alongside GLP-1 routines like Wegovy&reg;, Zepbound&reg;, Mounjaro&reg;, or Ozempic&reg;. Your prescribed mg dose stays exactly as your clinician set it &mdash; Pacing just helps with the evening moment. No guilt, just your pace.</p>
+        <p class="med-disclaimer" data-no-i18n>For personal tracking only. Not medical advice. Always consult your healthcare provider.</p>
+      </section>
+
+      <p class="footer">Made by Kind Hour Studio · v0.1.8</p>
+      <p class="footer-news"><a href="https://0909lsy-rgb.github.io/" target="_blank" rel="noopener noreferrer">KindHour Studio 소식 · 업데이트</a></p>
     </div>
   </section>
 
@@ -2873,7 +2921,7 @@
     var dayNo = clampNum(Math.floor((today - start) / 86400000) + 1, 1, 84);
     var seen = defenseDaySet();
     var wins = Object.keys(seen).length;
-    /* P1 수정: 아직 끝나지 않은 오늘은 방어하지 않았어도 '패'로 세지 않는다.
+    /* P1: 아직 끝나지 않은 오늘은 방어하지 않았어도 '패'로 세지 않는다.
        오늘 방어했으면 오늘도 경기 수에 들어가고 그대로 승이 된다.
        → 첫 실행일 첫 방어 전에는 0경기 0승 0패, 첫 방어 뒤에는 1경기 1승 0패(승률 1.000). */
     var played = seen[dayKey(today)] ? dayNo : Math.max(0, dayNo - 1);
@@ -3108,7 +3156,17 @@
     if (wn) { wn.textContent = '•••'; }
     updateWeightLockUI();
     var pn = $('#wPopNow');
-    if (pn) { pn.textContent = (Math.round(state.weight * 10) / 10).toFixed(1); }
+    /* EN(Pacing): 표시 단위만 바꾼다. 저장(state.weight)은 kg 그대로라 기록·백업이 안 깨진다. */
+    var wUnitPref = 'kg';
+    try { wUnitPref = window.localStorage.getItem('keep12.dongji.weightUnit') === 'lbs' ? 'lbs' : 'kg'; } catch (e) { /* noop */ }
+    if (pn) {
+      var wDisp = wUnitPref === 'lbs' ? state.weight * 2.2046226218 : state.weight;
+      pn.textContent = (Math.round(wDisp * 10) / 10).toFixed(1);
+    }
+    var wu1 = $('#wUnit'); if (wu1) { wu1.textContent = wUnitPref; }
+    var wu2 = $('#wPopUnit'); if (wu2) { wu2.textContent = wUnitPref; }
+    var wm = $('#wMinus'); if (wm) { wm.setAttribute('aria-label', '체중 0.1' + wUnitPref + ' 줄이기'); }
+    var wp = $('#wPlus'); if (wp) { wp.setAttribute('aria-label', '체중 0.1' + wUnitPref + ' 늘리기'); }
     /* 몸무게 차트·변화는 안 보여준다: 목표·경고선 대비 여유/초과 문구(wPopNote)를
        없앴다. 팝업에는 몸무게 숫자만 최소한으로 보인다. 목표·경고선 값은
        저장(state.target/warn)에만 남고 화면에는 노출하지 않는다. */
@@ -3906,7 +3964,11 @@
     haptic(8);
   });
   function stepWeight(d) {
-    state.weight = clampNum(Math.round((state.weight + d) * 10) / 10, 30, 200);
+    /* lbs 표시일 때는 0.1lb씩 움직인다(저장은 kg로 환산해 정밀하게 유지). */
+    var wUnitPref = 'kg';
+    try { wUnitPref = window.localStorage.getItem('keep12.dongji.weightUnit') === 'lbs' ? 'lbs' : 'kg'; } catch (e) { /* noop */ }
+    var dKg = wUnitPref === 'lbs' ? d / 2.2046226218 : d;
+    state.weight = clampNum(Math.round((state.weight + dKg) * 1000) / 1000, 30, 200);
     /* 처음 체중을 조절하면 지금 적힌 체중을 기준으로 목표·경고선을 현실적으로 다시 잡는다.
        단, 그 사실은 토스트로 알리지 않는다. 목표·경고선은 화면에 안 보여준다. */
     if (!state.weightTouched) {
@@ -6303,5 +6365,693 @@
 
 })();
 </script>
+<script>
+/* ============================================================
+   Pacing (EN) — 미국 출시용 영문 버전
+   원칙: 기존 한국어 로직·저장(keep12.dongji.v1)·백업 형식은 그대로 두고,
+   표시 문구만 번역 오버레이로 바꾼다. KO로 되돌리면 원문이 복원된다.
+   언어/체중 단위 선호는 별도 키에 저장해 기록 데이터와 섞지 않는다.
+   ============================================================ */
+(function () {
+  'use strict';
+  var LANG_KEY = 'keep12.dongji.lang';
+  var UNIT_KEY = 'keep12.dongji.weightUnit';
+  var LB = 2.2046226218;
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* noop */ } }
+
+  var storedLang = lsGet(LANG_KEY);
+  var lang = (storedLang === 'ko' || storedLang === 'en') ? storedLang
+    : ((navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+  var storedUnit = lsGet(UNIT_KEY);
+  var unitExplicit = lsGet(UNIT_KEY + '.explicit') === '1';
+  var wUnit = unitExplicit ? storedUnit : (lang === 'en' ? 'lbs' : 'kg');
+
+  /* ---------- 금액 표시: 저장값(원 단위 숫자)은 그대로, EN에선 $5/$10/$20 단위로만 표시 ---------- */
+  function fmtMoney(won) {
+    var v = Number(won) / 1000;
+    if (!isFinite(v)) { return '$0'; }
+    var r = Math.round(v * 100) / 100;
+    return '$' + (r % 1 === 0 ? String(r) : r.toFixed(2).replace(/0$/, ''));
+  }
+  function parseNum(t) { return Number(String(t).replace(/,/g, '')); }
+  function fmtTime12(h, m) {
+    h = Number(h); m = Number(m);
+    var ap = h < 12 ? 'AM' : 'PM';
+    var h12 = h % 12; if (h12 === 0) { h12 = 12; }
+    return h12 + ':' + (m < 10 ? '0' + m : m) + ' ' + ap;
+  }
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* ---------- 번역 사전 (미국 웰니스 컴패니언 톤, 직역 아님) ---------- */
+  var DICT = {
+    /* 홈 · 히어로 */
+    '다른 게임': 'More games',
+    '원': '',
+    '오늘 밤 9시까지': 'Until tonight at 9',
+    '내일 밤 9시까지': 'Until tomorrow at 9',
+    '계산 중…': 'One sec…',
+    '오늘 밤 9시, 게임 3분으로 야식 방어': 'Tonight at 9, a 3-minute game instead of a snack',
+    '🎉 12주 완주!': '🎉 12 weeks done!',
+    '🎮 게임 시작하기': '🎮 Start playing',
+    '멍냥 선 잇기 · 3분 방어': 'Paw Link · No guilt, just your pace',
+    '확인 ›': 'See it ›',
+    '배고픈지 먼저 확인하기': 'Check in: am I actually hungry?',
+    '💧 물 한 잔 먼저 마시기': '💧 Water first',
+    '힌트': 'Hint',
+    '섞기': 'Shuffle',
+    '새 판': 'New board',
+    '다음 게임': 'Next game',
+    '게임으로 돌아가기': 'Back to the game',
+    '며칠 쉬었어도 괜찮아요. 오늘부터 다시 시작해요.': 'Took a few days off? No guilt. Today is a fresh start.',
+    '오늘 밤 9시가 지났어요. 내일 밤 9시에 다시 만나요.': 'Past 9 tonight — see you tomorrow at 9. Rest easy.',
+    '오늘 밤 9시를 놓치면 오늘 방어 기회를 놓쳐요. 그래도 내일 다시 오면 돼요.': 'Your 9 PM moment is coming up. Miss it? Tomorrow works too.',
+    '오늘 적립 3회는 모두 채웠어요! 편하게 놀다 주무세요': 'All 3 wins banked today! Play easy, sleep well.',
+    '게임 3분 시작! 밤 9시 방어 중': '3 minutes, just for you. You’ve got this.',
+    '조금만 더 놀면': 'Almost there',
+    '한 번 더 누르면 종료돼요': 'Tap once more to exit',
+    /* 주간 · 시즌 */
+    '이번 주 3승 달성! 🎉': '3 wins this week! 🎉',
+    '이번 주 3승 달성! 🎉 · 이번 주는 성공이에요': '3 wins this week! 🎉 Steady wins the week.',
+    '2승! 1승만 더 하면 이번 주 성공!': '2 wins! One more and the week is yours.',
+    '1승! 2승 남았어요': '1 win down — small wins count.',
+    '이번 주 0승 · 3승까지 3번 남았어요': '0 wins yet · 3 small wins to go this week',
+    '방어 성공! 이번 주도 차곡차곡': 'Evening win! Stacking up, one night at a time.',
+    '방어 성공!': 'Evening win!',
+    '하루 빠져도 통장은 안 날아가요 · 이번 주 3번만 막아도 성공!': 'Miss a day? No guilt. Three small wins this week still counts — steady wins the week.',
+    '이번 주': 'This week',
+    '3승': '3 wins',
+    '▼ 방어 시즌 보기 · 새로 생겼어요': '▼ See your Evening Season · new',
+    '⚾ 방어 시즌 · 야구처럼': '⚾ Evening Season · like baseball',
+    '84일을 84경기로 봐요 · 방어한 날이 승리, 연승은 계속 이어져요': '84 days, 84 games. A win is any evening you showed up — streaks carry on.',
+    '⚾ 방어 시즌이 새로 생겼어요 · 아래로 내려서 확인해요': '⚾ Your Evening Season is here · scroll down to peek',
+    '승': 'W', '패': 'L',
+    '일': 'Sun', '월': 'Mon', '화': 'Tue', '수': 'Wed', '목': 'Thu', '금': 'Fri', '토': 'Sat',
+    /* 통장 · 기록 */
+    '방어 통장': 'Wins bank',
+    '동지 방어 통장': 'Pacing wins bank',
+    'DONGJI PASS': 'PACING PASS',
+    '12주 목표 100만원': '12-week goal · $1,000',
+    '5천': '$5', '1만': '$10', '2만': '$20',
+    '🎁 기프트 달성! 다음은 💅 젤네일': '🎁 First treat unlocked! Next up: 💅 gel nails',
+    '세이브되는 기준': 'How wins bank',
+    '게임 1판을 깨도 돈이 바로 안 쌓여요 · 3분 누적 방어가 끝나야 방어 1회·1만원이 쌓여요 · 야구 시즌은 가계부 날짜만으로 계산하고, 기록은 이 기기에만 저장돼요': 'Clearing one board doesn’t bank it right away · 3 minutes of play banks one evening win · your season counts ledger days only, and everything stays on this device',
+    '자동 가계부': 'Wins ledger',
+    '내 통장 한 줄 자랑하기': 'Share my wins in one line',
+    '기록 백업': 'Backup',
+    '파일로 저장': 'Save to a file',
+    '기록은 이 브라우저에만 저장돼요 · 파일로 백업해 두면 브라우저를 바꿔도 가져올 수 있어요': 'Your records live only in this browser · back them up to a file and bring them anywhere',
+    '기록 내보내기': 'Export records',
+    '기록 가져오기': 'Import records',
+    '알림 · 물 · 12주 여정 설정': 'Reminders · water · 12-week journey',
+    'KindHour Studio 소식 · 업데이트': 'KindHour Studio News & Updates',
+    '기록을 파일로 내보냈어요': 'Records exported to a file',
+    '내보내기에 실패했어요': 'Export didn’t go through',
+    '동지 백업 파일이 아니에요 · 파일을 다시 확인해 주세요': 'That’s not a Pacing backup file · please check and try again',
+    '기록을 가져왔어요': 'Records imported — welcome back',
+    '파일을 읽을 수 없어요 · JSON 백업 파일을 선택해 주세요': 'Couldn’t read that file · please pick a JSON backup',
+    '파일을 읽을 수 없어요 · 다시 선택해 주세요': 'Couldn’t read that file · please pick again',
+    '0.1.4에서 이어받음': 'Carried over from 0.1.4',
+    '0.1.4 기록 이어받기': 'Carried over from 0.1.4',
+    '3분 놀면 오늘 방어 내역이 자동으로 적혀요': 'Play 3 minutes tonight and your win lands here automatically',
+    /* 루틴 · 알림 · 물 */
+    '알림 · 내 루틴': 'Reminders · my routine',
+    '야식 방어 알림': 'Evening reminder',
+    '직접': 'Custom',
+    '에 알려드릴게요': '— we’ll nudge you then',
+    '화면 밝기': 'Screen brightness',
+    '자동': 'Auto', '밝게': 'Bright', '밤눈': 'Night',
+    '야식 알림 받기': 'Evening reminder',
+    '준비 알림 · 10분 전': 'Heads-up · 10 min before',
+    '꺼짐': 'Off', '앱 전용': 'App only', '연결 대기': 'Connecting',
+    '웹 체험판 · 준비 알림은 Android 앱에서 지원해요.': 'Web preview · heads-up reminders live in the Android app.',
+    '웹 체험판 · 야식 알림은 Android 앱에서 지원해요.': 'Web preview · evening reminders live in the Android app.',
+    '앱에서 야식 알림 10분 전에 준비 알림을 보내요.': 'The app sends a gentle heads-up 10 minutes before your evening reminder.',
+    '알림 설정을 확인하려면 앱을 다시 열어 주세요.': 'Reopen the app to check reminder settings.',
+    'Android 설정에서 동지 알림을 허용해 주세요.': 'Please allow Pacing notifications in Android settings.',
+    '등록된 예약이 없어요.': 'No reminder scheduled yet.',
+    '알림이 꺼져 있어요.': 'Reminders are off.',
+    '물 마시기 루틴': 'Water routine',
+    '(꺼짐)': '(off)', '(식전 3잔)': '(3 before meals)', '(하루 6잔)': '(6 a day)',
+    '식전 3잔': '3 before meals', '하루 6잔': '6 a day',
+    '시간 직접 조정 ›': 'Adjust times ›',
+    '오늘 물 6잔 다 마셨어요 💧': 'All 6 glasses today 💧 nicely done',
+    '물 마시는 시간을 바꿨어요': 'Water times updated',
+    '알림 시간을 직접 골라 주세요': 'Pick your reminder time',
+    '준비 알림을 껐어요': 'Heads-up reminder off',
+    '소리 켜짐': 'Sound on', '소리 꺼짐': 'Sound off',
+    '소리 끄기': 'Mute sound', '소리 켜기': 'Unmute sound',
+    /* 여정 · 몸무게 · 락 */
+    '12주 여정': '12-week journey',
+    '일차 / 84일': 'of 84 days',
+    '12주 여정을 함께 가는 중이에요. 혼자가 아니에요.': 'Small wins count. You’re not doing this alone.',
+    '🎉 12주 완주! 야식 방어 84일': '🎉 12 weeks complete! 84 evenings, your pace',
+    '밤 9시 게임 3분, 12주를 끝까지 왔어요': '3 minutes at 9 PM, all the way through 12 weeks',
+    '완주 문구 복사하기': 'Copy my finish line',
+    '완주 문구를 복사했어요': 'Finish line copied',
+    '몸무게 보기': 'Show my weight',
+    '몸무게는 비밀이에요 · 체크해야 팝업으로 보여요': 'Your weight stays private · check to peek in a small pop-up',
+    '몸무게는 비밀이에요 · 비번을 쳐야 팝업으로 보여요': 'Your weight stays private · PIN opens the small pop-up',
+    '🔒 몸무게 락 설정하기': '🔒 Set a weight PIN',
+    '🔒 몸무게 락 있음 · 바꾸기 / 제거': '🔒 Weight PIN on · change / remove',
+    '쉬는 날이 있어도 괜찮아요. 오늘부터 다시 1일차예요.': 'Rest days are part of it. Today can be day 1 again.',
+    '오늘부터 다시 1일차로 시작하기': 'Restart at day 1, gently',
+    '오늘부터 다시 1일차예요. 가볍게 시작해요': 'Day 1 again — easy does it',
+    '내 몸무게': 'My weight',
+    '닫기': 'Close',
+    '옆에서 안 보이게 작게 보여요 · 닫으면 다시 숨겨요': 'Kept small and private · closing hides it again',
+    '몸무게 락': 'Weight PIN',
+    '몸무게 락 설정': 'Set weight PIN',
+    '비번 4자리를 눌러 주세요': 'Enter your 4-digit PIN',
+    '새 비번 4자리를 눌러 주세요': 'Choose a new 4-digit PIN',
+    '한 번 더 눌러 주세요': 'One more time to confirm',
+    '락 제거': 'Remove PIN',
+    '지금 비번 4자리를 눌러 주세요': 'Enter your current 4-digit PIN',
+    '비번 바꾸기': 'Change PIN',
+    '락이 걸려 있어요 · 비번을 아는 본인만 바꿀 수 있어요': 'PIN is on · only you can change it',
+    '락 초기화': 'Reset PIN',
+    '비번을 잊었을 때만 써요': 'Only if you forgot your PIN',
+    '취소': 'Cancel',
+    '락 제거하기 (비번 필요)': 'Remove PIN (PIN required)',
+    '비번 바꾸기 (비번 필요)': 'Change PIN (PIN required)',
+    '비번을 잊었어요 · 락 초기화': 'Forgot my PIN · reset',
+    '락을 초기화할까요?': 'Reset your PIN?',
+    '락을 초기화하면 몸무게 기록(몸무게·목표·경고선)이 지워지고, 락도 없어져요. 이건 되돌릴 수 없어요.': 'Resetting clears your weight record and removes the PIN. This can’t be undone.',
+    '초기화할게요 · 기록 지우기': 'Reset and clear record',
+    '돌아가기': 'Go back',
+    '비번은 이 기기에만 저장해요 · 서버로 보내지 않아요': 'Your PIN stays on this device · never sent to a server',
+    '비번이 달라요 · 처음부터 다시 눌러 주세요': 'PINs didn’t match · let’s try again',
+    '비번을 바꿨어요': 'PIN updated',
+    '락을 걸었어요 · 이제 비번을 쳐야 몸무게가 보여요': 'PIN set · your weight now opens with your PIN',
+    '락을 제거했어요': 'PIN removed',
+    '락을 초기화했어요 · 몸무게 기록을 지웠어요': 'PIN reset · weight record cleared',
+    /* 리셋 · 처음 화면 · 언어 설정 */
+    '3일 리셋 체크': '3-day reset check-in',
+    '날짜별 체크 보기': 'See checks by day',
+    '틈날 때 물 챙기기': 'Sip water when you can',
+    '저녁에 잠깐 쉬어가기': 'Take a breather this evening',
+    '잠들기 전 여유 갖기': 'Wind down before bed',
+    '처음 화면': 'Welcome screen',
+    '· 설정': '· settings',
+    '히어로 먼저': 'Welcome first',
+    '게임 먼저': 'Game first',
+    '히어로 표시': 'Show welcome screen',
+    '히어로 끔 · 게임 바로 시작': 'Welcome off · straight to the game',
+    '히어로를 끄면 원본처럼 게임이 바로 떠요 · 바꾼 설정은 다음에 열어도 그대로예요': 'Turn it off and the game opens right away · your choice sticks next time',
+    '처음 화면을 게임 먼저로 바꿨어요': 'Opening screen set to game first',
+    '처음 화면을 히어로 먼저로 바꿨어요': 'Opening screen set to welcome first',
+    '히어로를 켰어요': 'Welcome screen on',
+    '히어로를 껐어요 · 게임이 바로 떠요': 'Welcome screen off · game opens right away',
+    '언어 · 단위': 'Language · units',
+    '언어': 'Language',
+    '체중 단위': 'Weight unit',
+    '기기 언어를 자동으로 따라가요 · 기록은 그대로예요': 'Follows your device language automatically · your records stay put',
+    /* 게임 시트 · 배고픔 체크 */
+    '1탭이면 바로 시작해요': 'One tap and you’re in',
+    '배고픈지 먼저 확인하기': 'Check in: am I actually hungry?',
+    '3개만 물어볼게요 · 10초면 돼요': 'Just 3 quick questions · 10 seconds',
+    '확인 끝!': 'Check-in done!',
+    '게임 3분 시작하기': 'Play 3 minutes',
+    '마지막으로 먹은 지 3시간 지났나요?': 'Has it been 3 hours since you last ate?',
+    '네, 3시간 넘었어요': 'Yes, over 3 hours',
+    '아니요, 아직 안 지났어요': 'Not yet',
+    '지금 심심하거나 스트레스 받았나요?': 'Feeling bored or stressed right now?',
+    '네, 심심해요 / 스트레스예요': 'Yes, bored / stressed',
+    '아니요, 그냥 배고파요': 'No, just hungry',
+    '물 한 잔 마셔볼래요?': 'Want a glass of water first?',
+    '네, 물 마실게요': 'Yes, water first',
+    '아니요, 바로 게임할게요': 'No, straight to the game',
+    '진짜 배고플 수 있어요. 가볍게 먹는 것도 괜찮아요. 그래도 게임 3분 해볼게요?': 'You might genuinely be hungry — a light snack is okay. Want to try a 3-minute game first?',
+    '심심하거나 습관일 수 있어요. 게임 3분으로 넘겨봐요!': 'Sounds like boredom or habit. Let’s ride it out with a 3-minute game!',
+    /* 게임 이름 · 설명 */
+    '멍냥 선 잇기': 'Paw Link',
+    '60패 · 두 번까지 꺾어 잇기': '60 tiles · link with up to two turns',
+    '멍냥 겹겹이': 'Layered Paws',
+    '밝은 패만 골라 같은 그림 2개 없애기': 'Pick bright tiles, clear matching pairs',
+    '열 만들기': 'Make Ten',
+    '7열 · 합 10 두 칸 지우기': '7 columns · clear pairs that make 10',
+    '무한 뽁뽁이': 'Bubble Pop',
+    '톡톡 · 한 판 완판': 'Pop, pop · clear the board',
+    '색깔 길 잇기': 'Color Paths',
+    '같은 색 두 끝을 이어요': 'Connect each pair of colors',
+    '과일 합치기': 'Fruit Merge',
+    '같은 과일끼리 합치기': 'Merge matching fruit',
+    '멍냥 선 잇기 60패': 'Paw Link · 60 tiles',
+    '멍냥 겹겹이 72패': 'Layered Paws · 72 tiles',
+    '열 만들기 7칸': 'Make Ten · 7 columns',
+    '탭 스루': 'Tap through',
+    '오늘도 잘 버텼어요': 'You showed up tonight',
+    '혼자가 아니에요': 'You’re not alone in this',
+    '조금씩 쌓이고 있어요': 'It’s adding up, little by little',
+    '내일도 같이 해요': 'Same time tomorrow?',
+    '괜찮아요, 다시 하면 돼요': 'No guilt — just your pace',
+    '다음 게임으로 가기': 'Next game',
+    '다음 게임으로 가기 ▸': 'Next game ▸',
+    '잠깐만요…': 'One moment…',
+    '⚡ 초고속!': '⚡ Speedy!',
+    '다음 게임으로 넘어왔어요': 'Next game, fresh board',
+    '이 게임은 그냥 톡톡 즐겨요 · 힌트 없음': 'Just tap and enjoy · no hints here',
+    '이 게임엔 섞기가 없어요 · 편하게 이어서!': 'No shuffle in this one · keep going easy',
+    '게임을 여는 중 문제가 생겼어요': 'Something hiccuped opening the game',
+    '‘다음 게임’을 눌러 이어서 놀아요': 'Tap “Next game” to keep playing',
+    /* 콤보 · 칭찬 */
+    '잘했어요!': 'Look at you go!',
+    '2콤보 · 정말 잘하고 있어요': '2 in a row · small wins count',
+    '대단해요!': 'That’s the spirit!',
+    '3콤보 · 계속 이렇게만 해요': '3 in a row · steady wins the week',
+    '정말 잘했어요!': 'You’re on a roll!',
+    '5콤보 · 밤 9시 방어의 달인이에요!': '5 in a row · evening pro status',
+    ' 최고!!': ' — best yet!!',
+    ' 피버!': ' — on fire!',
+    ' 좋아요!': ' — nice!',
+    '콤보': ' combo',
+    '콤보!': ' combo!',
+    '콤보 피버!': ' combo — on fire!',
+    '콤보 좋아요!': ' combo — nice!',
+    '콤보 최고!!': ' combo — best yet!!',
+    /* 게임 안 안내 */
+    '같은 그림 둘을 두 번까지 꺾어 이어요 · 바깥으로 돌아가도 돼요': 'Link matching tiles with up to two turns · going around the edge counts',
+    '이을 짝이 없어 자동으로 섞었어요 · 괜찮아요, 다시 하면 돼요': 'No moves left, so we shuffled · no guilt, keep going',
+    '섞었어요': 'Shuffled',
+    '다시 섞었어요': 'Shuffled again',
+    '이을 짝이 없어요 · 섞기를 눌러 보세요': 'No pairs left · try Shuffle',
+    '밝은 패만 골라요': 'Bright tiles only',
+    '같은 그림 2개 골라요 · 밝은 패만 · 다 없애면 끝!': 'Pick two matching bright tiles · clear them all to finish',
+    '위에 덮였거나 양옆이 막힌 패예요': 'That tile is covered or blocked on both sides',
+    '지울 짝이 없어 자동으로 섞었어요 · 괜찮아요, 다시 하면 돼요': 'No pairs left, so we shuffled · no guilt, keep going',
+    '지울 짝이 없어요 · 섞기를 눌러 보세요': 'No pairs left · try Shuffle',
+    '96패 · 5층': '96 tiles · 5 layers',
+    '72패 · 4층 · 성곽 모양': '72 tiles · 4 layers · castle layout',
+    '7열 완주! 🎉': 'All 7 columns cleared! 🎉',
+    '한 줄을 더 놓았어요': 'Added one more row',
+    '이전 판': 'Previous board',
+    '다음 판': 'Next board',
+    '같은 색 두 끝을 끌어 이어요 · 모든 색을 이으면 한 판 완료': 'Drag to connect each color · link them all to clear the board',
+    '모든 길 연결! 🎉': 'All paths connected! 🎉',
+    '이미 모든 길이 이어져 있어요': 'Every path is already connected',
+    '새 판을 섞었어요 · 다시 이어요': 'Fresh board shuffled · connect away',
+    '이번 판을 처음부터 다시': 'Restarting this board',
+    '첫 번째 판이에요': 'This is the first board',
+    '마지막 판이에요': 'This is the last board',
+    '뽁뽁이를 톡톡 눌러 터뜨려요 · 한 판 다 터뜨리면 새 판': 'Tap to pop every bubble · clear the board for a fresh one',
+    '판 완판!': 'Board cleared!',
+    '한 판 완판! 🎉': 'Board cleared! 🎉',
+    '그냥 톡톡 · 실패가 없어요': 'Just pop away · no way to fail',
+    '새 판을 깔았어요': 'Fresh board, ready when you are',
+    '좌우로 움직여 탭! 같은 과일이 만나면 합쳐져요 · 400점이면 한 판': 'Move and tap to drop · matching fruit merges · 400 points clears it',
+    '🍉 한 판 완료! 🎉': '🍉 Board complete! 🎉',
+    '같은 과일을 겹쳐 떨어뜨려 보세요': 'Drop matching fruit together to merge',
+    '보드를 비웠어요': 'Board cleared for a fresh start',
+    '가득 찼어! 새 판으로 이어서!': 'Board filled up! Fresh one, keep going!',
+    '치즈태비': 'Orange tabby', '턱시도': 'Tuxedo cat', '러시안블루': 'Russian blue',
+    '푸들': 'Poodle', '리본토끼': 'Ribbon bunny', '비숑': 'Bichon', '발바닥': 'Paw print',
+    '뼈다귀': 'Bone', '생선': 'Fish', '털실공': 'Yarn ball', '리본쿠션': 'Ribbon cushion', '나비': 'Butterfly',
+    '로즈': 'Rose', '라벤더': 'Lavender', '민트': 'Mint', '피치': 'Peach', '레몬': 'Lemon', '스카이': 'Sky',
+    /* aria-label */
+    '동지 게임': 'Pacing game',
+    '다른 게임 열기': 'Open more games',
+    '방어 통장과 가계부 열기': 'Open wins bank and ledger',
+    '화면 밝기 전환': 'Switch screen brightness',
+    '알림 설정 열기': 'Open reminder settings',
+    '오늘 밤 9시 야식 방어': 'Tonight at 9, your 3-minute pause',
+    '히어로 화면으로 돌아가기': 'Back to welcome screen',
+    '방어 통장과 가계부': 'Wins bank and ledger',
+    '3분 보상 단가 설정': 'Set reward per win',
+    '이번 주 3승': '3 wins this week',
+    '방어 시즌': 'Evening Season',
+    '자동 가계부': 'Wins ledger',
+    '백업 파일 선택': 'Choose backup file',
+    '알림 및 내 루틴': 'Reminders and my routine',
+    '알림 시간 직접 선택': 'Pick reminder time',
+    '야식 방어 알림 켜기 끄기': 'Toggle evening reminder',
+    '준비 알림 켜기 끄기': 'Toggle heads-up reminder',
+    '야식 방어 알림 — Android 앱에서 지원': 'Evening reminder — available in the Android app',
+    '히어로 표시 켜기 끄기': 'Toggle welcome screen',
+    '언어 · 단위 설정': 'Language and unit settings',
+    '새 판 시작': 'Start a new board',
+    '패 섞기': 'Shuffle tiles',
+    '복사했어요 · 카톡에 붙여 넣어 보세요': 'Copied · paste it anywhere to share'
+  };
+
+  /* ---------- 패턴 변환 (숫자·날짜·금액·단위) ---------- */
+  var PATTERNS = [
+    [/^(\d+)시간 (\d+)분$/, function (m) { return Number(m[1]) > 0 ? m[1] + 'h ' + m[2] + 'm' : m[2] + ' min'; }],
+    [/^(\d+)일차 \/ 84일$/, function (m) { return 'Day ' + m[1] + ' of 84'; }],
+    [/^(\d+)일차$/, function (m) { return 'Day ' + m[1]; }],
+    [/^([\d,]+)원 \/ 100만원$/, function (m) { return fmtMoney(parseNum(m[1])) + ' of $1,000'; }],
+    [/^방어 성공! \+([\d,]+)원 입금$/, function (m) { return 'Small win banked · +' + fmtMoney(parseNum(m[1])); }],
+    [/^3분 놀면 오늘 \+([\d,]+)원!$/, function (m) { return '3 min = +' + fmtMoney(parseNum(m[1])) + ' tonight'; }],
+    [/^조금만 더 놀면 \+([\d,]+)원! 한 번 더 누르면 종료돼요$/, function (m) { return 'Almost there — +' + fmtMoney(parseNum(m[1])) + ' soon. Tap once more to exit'; }],
+    [/^\+([\d,]+)원$/, function (m) { return '+' + fmtMoney(parseNum(m[1])); }],
+    [/^([\d,]+)원$/, function (m) { return fmtMoney(parseNum(m[1])); }],
+    [/^🎁 기프트까지 ([\d,]+)원 남았어요$/, function (m) { return '🎁 ' + fmtMoney(parseNum(m[1])) + ' to your first treat'; }],
+    [/^💅 젤네일 (\d+)번 값 · 다음은 👜 위시백$/, function (m) { return '💅 Gel nails ×' + m[1] + ' · next up: 👜 wishlist bag'; }],
+    [/^👜 위시백 적립 중 · 기프트 (\d+)번 값$/, function (m) { return '👜 Saving toward your wishlist bag · treats ×' + m[1]; }],
+    [/^방어 ([\d,]+)번$/, function (m) { return m[1] + (m[1] === '1' ? ' evening win' : ' evening wins'); }],
+    [/^1회 (5천|1만|2만)원$/, function (m) { return ({ '5천': '$5', '1만': '$10', '2만': '$20' })[m[1]] + ' per win'; }],
+    [/^3분 보상 ([\d,]+)원으로 바꿨어요$/, function (m) { return 'Reward set to ' + fmtMoney(parseNum(m[1])) + ' per win'; }],
+    [/^84경기 중 (\d+)승 (\d+)패 · 승률 ([\d.]+)$/, function (m) { return m[1] + 'W–' + m[2] + 'L in 84 games · ' + m[3]; }],
+    [/^(\d+)경기째$/, function (m) { return 'game ' + m[1]; }],
+    [/^(\d+)주차$/, function (m) { return 'Week ' + m[1]; }],
+    [/^연승 (\d+) · 최다 연승 (\d+)$/, function (m) { return m[1] + '-day streak · best ' + m[2]; }],
+    [/^최근 (\d+)건$/, function (m) { return 'Last ' + m[1]; }],
+    [/^(\d+)잔 기준 · (\d+)잔 마심$/, function (m) { return m[2] + ' of ' + m[1] + ' glasses'; }],
+    [/^물 1잔 마셨어요 💧 · 오늘 (\d+)잔$/, function (m) { return 'One glass down 💧 · ' + m[1] + ' today'; }],
+    [/^물 마시기 루틴 · (.+)$/, function (m) { return 'Water routine · ' + translateText(m[1]); }],
+    [/^(\d+)번째 잔$/, function (m) { return 'Glass ' + m[1]; }],
+    [/^잔 (\d+)$/, function (m) { return 'Glass ' + m[1]; }],
+    [/^(오전|오후) (\d+):(\d{2})$/, function (m) { return fmtTime12(m[1] === '오후' ? Number(m[2]) % 12 + 12 : Number(m[2]) % 12, m[3]); }],
+    [/^야식 알림 (\d{1,2}):(\d{2})$/, function (m) { return 'Evening reminder ' + fmtTime12(m[1], m[2]); }],
+    [/^준비 알림 (\d{1,2}):(\d{2})$/, function (m) { return 'Heads-up ' + fmtTime12(m[1], m[2]); }],
+    [/^준비 알림을 켰어요 · (\d{1,2}):(\d{2})에 알려드릴게요$/, function (m) { return 'Heads-up on · we’ll nudge you at ' + fmtTime12(m[1], m[2]); }],
+    [/^다음 예약 (\d{4})\. (\d{1,2})\. (\d{1,2})\. (오전|오후) (\d+):(\d{2})(?::\d{2})?$/, function (m) {
+      return 'Next reminder ' + MONTHS[Number(m[2]) - 1] + ' ' + Number(m[3]) + ' · ' +
+        fmtTime12(m[4] === '오후' ? Number(m[5]) % 12 + 12 : Number(m[5]) % 12, m[6]);
+    }],
+    [/^(\d{1,2})\.(\d{2}) (\d{2}):(\d{2})$/, function (m) { return MONTHS[Number(m[1]) - 1] + ' ' + Number(m[2]) + ' · ' + fmtTime12(m[3], m[4]); }],
+    [/^(\d+)판 · (.+)$/, function (m) { return 'Round ' + m[1] + ' · ' + translateText(m[2]); }],
+    [/^(.+) (\d+)판$/, function (m) { return translateText(m[1]) + ' · round ' + m[2]; }],
+    [/^(\d+)패 · 남은 (\d+)$/, function (m) { return m[1] + ' tiles · ' + m[2] + ' left'; }],
+    [/^남은 (\d+) · 짝 (\d+)$/, function (m) { return m[1] + ' left · ' + m[2] + ' pairs'; }],
+    [/^(\d+)패 완주! 🎉$/, function (m) { return m[1] + ' tiles cleared! 🎉'; }],
+    [/^7열 · 남은 (\d+) · 짝 (\d+)$/, function (m) { return '7 columns · ' + m[1] + ' left · ' + m[2] + ' pairs'; }],
+    [/^(\d+)×(\d+) · 연결 (\d+)\/(\d+) · 채움 (\d+)%$/, function (m) { return m[1] + '×' + m[2] + ' · ' + m[3] + '/' + m[4] + ' connected · ' + m[5] + '% filled'; }],
+    [/^뽁뽁이 · (\d+) \/ (\d+) · (\d+)개$/, function (m) { return 'Bubbles · ' + m[1] + ' / ' + m[2] + ' · ' + m[3] + ' popped'; }],
+    [/^🍉 합치기 (\d+) \/ (\d+)$/, function (m) { return '🍉 Merge ' + m[1] + ' / ' + m[2]; }],
+    [/^타일 (\d+)$/, function (m) { return 'Tile ' + m[1]; }],
+    [/^겹겹이 패 (\d+)$/, function (m) { return 'Layered tile ' + m[1]; }],
+    [/^뽁뽁이 (\d+)$/, function (m) { return 'Bubble ' + m[1]; }],
+    [/^화면 밝기 (자동|밝게|밤눈) \(([a-z]+)\) · 눌러서 전환$/, function (m) { return 'Brightness ' + DICT[m[1]] + ' · tap to switch'; }],
+    [/^화면 밝기 · (자동|밝게|밤눈)( \(지금은 (밤눈|낮) 톤\))?$/, function (m) { return 'Brightness · ' + DICT[m[1]] + (m[3] ? (m[3] === '밤눈' ? ' (night tone now)' : ' (day tone now)') : ''); }],
+    [/^체중 0\.1(kg|lbs) (줄이기|늘리기)$/, function (m) { return (m[2] === '줄이기' ? 'Decrease' : 'Increase') + ' weight by 0.1 ' + (m[1] === 'lbs' ? 'lb' : 'kg'); }],
+    [/^잠깐 쉬어요 · (\d+)초 뒤에 다시 해 주세요$/, function (m) { return 'Quick pause · try again in ' + m[1] + 's'; }],
+    [/^5번 틀렸어요 · 30초 뒤에 다시 해 주세요$/, function () { return '5 tries missed · try again in 30s'; }],
+    [/^비번이 틀렸어요 · 다시 눌러 주세요 \((\d+)\/5\)$/, function (m) { return 'PIN didn’t match · try again (' + m[1] + '/5)'; }],
+    [/^(\d) \/ 3 · 10초면 돼요$/, function (m) { return m[1] + ' of 3 · 10 seconds'; }],
+    [/^복사가 막혔어요 · (.+)$/, function (m) { return 'Copy was blocked · ' + translateText(m[1]); }]
+  ];
+
+  function translateText(t) {
+    if (!t) { return t; }
+    var lead = (t.match(/^\s*/) || [''])[0];
+    var trail = (t.match(/\s*$/) || [''])[0];
+    var core = t.trim();
+    if (!core) { return t; }
+    if (Object.prototype.hasOwnProperty.call(DICT, core)) { return lead + DICT[core] + trail; }
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var m = core.match(PATTERNS[i][0]);
+      if (m) { return lead + PATTERNS[i][1](m) + trail; }
+    }
+    if (!/[가-힣]/.test(core)) { return t; }
+    /* 부분 치환 폴백: 긴 문구부터 */
+    var out = core;
+    var keys = Object.keys(DICT).filter(function (k) { return k.length >= 3 && DICT[k]; })
+      .sort(function (a, b) { return b.length - a.length; });
+    for (var j = 0; j < keys.length; j++) {
+      if (out.indexOf(keys[j]) >= 0) { out = out.split(keys[j]).join(DICT[keys[j]]); }
+    }
+    return lead + out + trail;
+  }
+
+  /* ---------- DOM 오버레이: 원문 보관 → EN 표시 → KO 복원 ---------- */
+  var textOrig = new Map(); /* TextNode -> {ko, en} */
+  var attrOrig = new Map(); /* Element -> {attr: {ko, en}} */
+  var applying = false;
+
+  function ignored(node) {
+    var el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el) { return true; }
+    if (el.closest && el.closest('script,style,[data-no-i18n]')) { return true; }
+    return false;
+  }
+  function specialText(node, ko) {
+    var p = node.parentElement;
+    if (!p) { return null; }
+    if (p.id === 'moneyBadge' || p.id === 'bankAmt') {
+      var n = parseNum(ko.trim());
+      return isFinite(n) ? fmtMoney(n) : null;
+    }
+    if (p.id === 'waterMl') {
+      var m = ko.trim().match(/^([\d,]+) \/ 1,000mL$/);
+      if (m) { return Math.round(parseNum(m[1]) / 29.5735) + ' / 34 oz'; }
+    }
+    if (p.id === 'notiState' || p.hasAttribute('data-noti')) {
+      var tm = ko.trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (tm) { return fmtTime12(tm[1], tm[2]); }
+    }
+    return null;
+  }
+  function translateNode(node) {
+    if (ignored(node)) { return; }
+    var cur = node.nodeValue;
+    var rec = textOrig.get(node);
+    if (rec && cur === rec.en) { return; }
+    var ko = cur;
+    var en = specialText(node, ko);
+    if (en == null) {
+      /* 날짜·시간처럼 한글 없는 노드도 패턴 변환 대상이다 (예: 12.14 21:03 → Dec 14 · 9:03 PM) */
+      en = translateText(ko);
+      if (en === ko) { if (rec) { textOrig.delete(node); } return; }
+    }
+    if (en === ko) { return; }
+    textOrig.set(node, { ko: ko, en: en });
+    applying = true;
+    node.nodeValue = en;
+    applying = false;
+  }
+  var ATTRS = ['aria-label', 'title', 'placeholder'];
+  function translateAttrs(el) {
+    if (!el || el.nodeType !== 1 || ignored(el)) { return; }
+    ATTRS.forEach(function (attr) {
+      var cur = el.getAttribute && el.getAttribute(attr);
+      if (!cur) { return; }
+      var recs = attrOrig.get(el) || {};
+      if (recs[attr] && cur === recs[attr].en) { return; }
+      if (!/[가-힣]/.test(cur)) { return; }
+      var en = translateText(cur);
+      if (en === cur) { return; }
+      recs[attr] = { ko: cur, en: en };
+      attrOrig.set(el, recs);
+      applying = true;
+      el.setAttribute(attr, en);
+      applying = false;
+    });
+  }
+  function walk(root) {
+    if (!root) { return; }
+    if (root.nodeType === 3) { translateNode(root); return; }
+    if (root.nodeType !== 1) { return; }
+    translateAttrs(root);
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null);
+    var n;
+    var nodes = [];
+    while ((n = walker.nextNode())) { nodes.push(n); }
+    nodes.forEach(function (x) {
+      if (x.nodeType === 3) { translateNode(x); } else { translateAttrs(x); }
+    });
+  }
+  function restoreAll() {
+    applying = true;
+    textOrig.forEach(function (rec, node) {
+      if (node.isConnected && node.nodeValue === rec.en) { node.nodeValue = rec.ko; }
+    });
+    attrOrig.forEach(function (recs, el) {
+      if (!el.isConnected) { return; }
+      Object.keys(recs).forEach(function (attr) {
+        if (el.getAttribute(attr) === recs[attr].en) { el.setAttribute(attr, recs[attr].ko); }
+      });
+    });
+    applying = false;
+    textOrig.clear();
+    attrOrig.clear();
+  }
+
+  var observer = null;
+  function startObserver() {
+    if (observer || !window.MutationObserver) { return; }
+    observer = new MutationObserver(function (muts) {
+      if (applying || lang !== 'en') { return; }
+      muts.forEach(function (mu) {
+        if (mu.type === 'characterData') { translateNode(mu.target); }
+        else if (mu.type === 'attributes') { translateAttrs(mu.target); }
+        else if (mu.type === 'childList') {
+          Array.prototype.forEach.call(mu.addedNodes, function (n) { walk(n); });
+        }
+      });
+    });
+    observer.observe(document.body, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ATTRS
+    });
+  }
+  function stopObserver() {
+    if (observer) { observer.disconnect(); observer = null; }
+  }
+
+  /* ---------- 제목 · 메타 ---------- */
+  var metaOrig = null;
+  function applyMeta() {
+    if (!metaOrig) {
+      metaOrig = { title: document.title, metas: [] };
+      document.querySelectorAll('meta[name="description"],meta[property^="og:"]').forEach(function (mt) {
+        metaOrig.metas.push({ el: mt, v: mt.getAttribute('content') });
+      });
+    }
+    if (lang === 'en') {
+      document.title = 'Pacing · 12-week evening companion';
+      var desc = 'Pacing — at 9 PM, play 3 minutes instead of snacking. No guilt, just your pace, across a gentle 12-week maintenance journey.';
+      metaOrig.metas.forEach(function (r) {
+        var key = r.el.getAttribute('name') || r.el.getAttribute('property');
+        if (key === 'description' || key === 'og:description') { r.el.setAttribute('content', desc); }
+        if (key === 'og:title') { r.el.setAttribute('content', 'Pacing · 3 minutes at 9 PM'); }
+      });
+    } else {
+      document.title = metaOrig.title;
+      metaOrig.metas.forEach(function (r) { r.el.setAttribute('content', r.v); });
+    }
+  }
+
+  /* ---------- 몸무게 단위 표시 (저장은 kg 그대로) ---------- */
+  function applyWeightUnit() {
+    lsSet(UNIT_KEY, wUnit);
+    document.querySelectorAll('#wUnitSeg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-wunit') === wUnit));
+    });
+    var u1 = document.getElementById('wUnit'); if (u1) { u1.textContent = wUnit; }
+    var u2 = document.getElementById('wPopUnit'); if (u2) { u2.textContent = wUnit; }
+    /* 팝업 숫자는 저장된 kg에서 다시 계산해 표시만 바꾼다(기록 무수정). */
+    try {
+      var st = JSON.parse(lsGet('keep12.dongji.v1') || '{}');
+      var kg = Number(st.weight);
+      var pn = document.getElementById('wPopNow');
+      if (pn && isFinite(kg) && kg > 0) {
+        var disp = wUnit === 'lbs' ? kg * LB : kg;
+        pn.textContent = (Math.round(disp * 10) / 10).toFixed(1);
+      }
+    } catch (e) { /* noop */ }
+    var wm = document.getElementById('wMinus');
+    var wp = document.getElementById('wPlus');
+    if (wm) { wm.setAttribute('aria-label', lang === 'en' ? 'Decrease weight by 0.1 ' + (wUnit === 'lbs' ? 'lb' : 'kg') : '체중 0.1' + wUnit + ' 줄이기'); }
+    if (wp) { wp.setAttribute('aria-label', lang === 'en' ? 'Increase weight by 0.1 ' + (wUnit === 'lbs' ? 'lb' : 'kg') : '체중 0.1' + wUnit + ' 늘리기'); }
+    syncLangState();
+  }
+  function syncLangState() {
+    var el = document.getElementById('langState');
+    if (el) { el.textContent = (lang === 'en' ? 'EN' : 'KO') + ' · ' + wUnit; }
+  }
+
+  /* ---------- 언어 적용 ---------- */
+  function applyLang(next, persist) {
+    lang = next;
+    if (persist) { lsSet(LANG_KEY, lang); }
+    if (!unitExplicit) { wUnit = lang === 'en' ? 'lbs' : 'kg'; }
+    document.documentElement.lang = lang;
+    document.querySelectorAll('#langSeg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    var med = document.getElementById('medNote');
+    if (med) { med.hidden = lang !== 'en'; }
+    applyMeta();
+    if (lang === 'en') {
+      walk(document.body);
+      startObserver();
+    } else {
+      stopObserver();
+      restoreAll();
+    }
+    applyWeightUnit();
+  }
+
+  /* ---------- 설정 버튼 ---------- */
+  var langSeg = document.getElementById('langSeg');
+  if (langSeg) {
+    langSeg.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button[data-lang]') : null;
+      if (!b) { return; }
+      applyLang(b.getAttribute('data-lang'), true);
+    });
+  }
+  var wUnitSeg = document.getElementById('wUnitSeg');
+  if (wUnitSeg) {
+    wUnitSeg.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button[data-wunit]') : null;
+      if (!b) { return; }
+      wUnit = b.getAttribute('data-wunit');
+      unitExplicit = true; lsSet(UNIT_KEY + '.explicit', '1');
+      applyWeightUnit();
+    });
+  }
+
+  /* ---------- 공유 문구 EN (클립보드도 미국식 톤으로) ---------- */
+  function copyEn(text, doneMsg) {
+    function done() {
+      var t = document.getElementById('toast');
+      if (t) {
+        t.textContent = doneMsg;
+        t.classList.add('is-on');
+        setTimeout(function () { t.classList.remove('is-on'); }, 2200);
+      }
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { /* noop */ }
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  var btnShare = document.getElementById('btnShare');
+  if (btnShare) {
+    btnShare.addEventListener('click', function (ev) {
+      if (lang !== 'en') { return; }
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      var bank = 0, today = 0;
+      try {
+        var st = JSON.parse(lsGet('keep12.dongji.v1') || '{}');
+        bank = Number(st.bank) || 0;
+        var now = new Date();
+        (st.ledger || []).forEach(function (r) {
+          var d = new Date(r.t);
+          if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) { today++; }
+        });
+      } catch (e) { /* noop */ }
+      copyEn('Pacing · ' + today + (today === 1 ? ' evening win' : ' evening wins') + ' today · ' + fmtMoney(bank) + ' banked — small wins count',
+        'Copied · paste it anywhere to share');
+    }, true);
+  }
+  var btnComplete = document.getElementById('btnCompleteCopy');
+  if (btnComplete) {
+    btnComplete.addEventListener('click', function (ev) {
+      if (lang !== 'en') { return; }
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      copyEn('I finished 12 weeks with Pacing · 3 minutes at 9 PM — steady wins the week',
+        'Finish line copied');
+    }, true);
+  }
+
+  /* 초기 적용: 기기 언어 자동 감지(저장된 선택이 있으면 그걸 우선) */
+  applyLang(lang, false);
+
+  /* 검증용 최소 노출 (기록 데이터는 건드리지 않음) */
+  window.__pacingI18n = {
+    get lang() { return lang; },
+    get wUnit() { return wUnit; },
+    setLang: function (l) { applyLang(l, true); },
+    setUnit: function (u) { wUnit = u; unitExplicit = true; lsSet(UNIT_KEY + '.explicit', '1'); applyWeightUnit(); },
+    translate: translateText,
+    fmtMoney: fmtMoney,
+    kgToLb: function (kg) { return Math.round(kg * LB * 10) / 10; }
+  };
+})();
+</script>
+
 </body>
 </html>
