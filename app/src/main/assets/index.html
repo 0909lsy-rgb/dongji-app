@@ -688,6 +688,21 @@
   .hero-start{display:block;width:100%;min-height:64px;margin-top:36px;padding:14px 16px;border:none;border-radius:16px;background:linear-gradient(135deg,#D96B84,#B84A66);color:#fff;font-size:20px;font-weight:800;letter-spacing:-.01em;box-shadow:0 12px 26px rgba(200,90,115,.4)}
   .hero-start:active{transform:scale(.98)}
   .hero-start small{display:block;margin-top:2px;font-size:12px;font-weight:700;opacity:.9}
+  .night-tools{width:100%;margin-top:12px;display:grid;gap:8px;text-align:left}
+  .ate-btn{width:100%;min-height:46px;border:.5px solid rgba(185,78,104,.25);border-radius:15px;background:rgba(255,255,255,.72);color:#8C3F55;font-size:15px;font-weight:800}
+  .ate-btn[aria-pressed="true"]{background:#F6DDD8}
+  .ate-note{margin:0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.78);color:#6E5559;font-size:13px;font-weight:700;line-height:1.45;text-align:center}
+  .morning-card{padding:12px;border-radius:17px;background:rgba(255,255,255,.68);border:.5px solid rgba(255,255,255,.95)}
+  .morning-card>b{display:block;color:#4B2E33;font-size:14px;letter-spacing:-.01em}
+  .morning-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+  .morning-opts button{min-height:42px;padding:6px 4px;border:.5px solid rgba(185,78,104,.18);border-radius:12px;background:rgba(255,255,255,.82);color:#8C3F55;font-size:12px;font-weight:800;line-height:1.25}
+  .morning-opts button[aria-pressed="true"]{background:linear-gradient(135deg,#D96B84,#B84A66);color:#fff;border-color:transparent}
+  .week-shape{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:11px}
+  .week-shape i{display:grid;place-items:center;min-height:34px;border-radius:11px;background:rgba(253,238,242,.9);color:#A89A9C;font-style:normal;font-size:15px}
+  .week-shape i small{display:block;font-size:9px;font-weight:800;line-height:1}
+  .week-shape i.is-today{outline:2px solid rgba(185,78,104,.45);outline-offset:1px}
+  .week-shape-note{margin:7px 0 0;color:#8A5560;font-size:12px;font-weight:700;text-align:center}
+  #pageGame[data-view="game"] .night-tools{display:none}
   #pageGame[data-view="home"]{overflow-y:auto}
   #pageGame[data-view="home"] .board-wrap,
   #pageGame[data-view="home"] .thumb,
@@ -1302,6 +1317,18 @@
   html[lang="en"] .season-record small{margin-left:6px}
   /* EN: 'N' + 'of 84 days'가 붙어 '1of 84 days'로 읽히지 않게 한 칸 띄운다 */
   html[lang="en"] .journey-top b small{margin-left:6px}
+  /* 짧은 화면(높이 720px 이하): 히어로 카드에 야식 도구가 더해져 아래 한 줄이 잘렸다.
+     여백·버튼 높이만 조금 줄여 360x640에서도 '이번 주 모양' 안내까지 다 보이게 한다. */
+  @media (max-height:720px){
+    #pageGame[data-view="home"] .hero{padding:18px 16px 16px;flex:0 0 auto;justify-content:flex-start}
+    #pageGame[data-view="home"] .night-tools{margin-top:8px;gap:6px}
+    .morning-card{padding:10px}
+    .morning-opts{margin-top:7px}
+    .morning-opts button{min-height:38px}
+    .week-shape{margin-top:9px}
+    .week-shape i{min-height:30px}
+  }
+
 </style>
 </head>
 <body>
@@ -1352,6 +1379,20 @@
       <span class="hero-meta"><span id="heroDay">1일차 / 84일</span> · <span id="heroBank">0원 / 100만원</span></span>
       <span class="hero-fomo" id="heroFomo" hidden></span>
       <button type="button" class="hero-start" id="btnStartGame">🎮 게임 시작하기<small>멍냥 선 잇기 · 3분 방어</small></button>
+      <div class="night-tools" id="nightTools">
+        <button type="button" class="ate-btn" id="btnAte" aria-pressed="false">먹었어요 · 괜찮아요</button>
+        <p class="ate-note" id="ateNote" hidden>괜찮아요. 오늘 밤은 기록만 남기고, 내일 다시 같이 해요.</p>
+        <div class="morning-card" aria-label="아침 체크인과 이번 주 모양">
+          <b>아침 체크인 · 어젯밤 어땠어요?</b>
+          <div class="morning-opts" id="morningOpts">
+            <button type="button" data-morning="steady" aria-pressed="false">잘 넘겼어요</button>
+            <button type="button" data-morning="ate" aria-pressed="false">먹었지만 괜찮아요</button>
+            <button type="button" data-morning="rough" aria-pressed="false">힘들었어요</button>
+          </div>
+          <div class="week-shape" id="weekShape" aria-label="이번 주 모양"></div>
+          <p class="week-shape-note" id="weekShapeNote">이번 주 모양이 여기에 쌓여요</p>
+        </div>
+      </div>
     </div>
 
     <button class="reward" id="reward" hidden aria-live="polite">
@@ -1800,7 +1841,8 @@
     firstScreen: 'hero',
     heroOn: true,
     weightLockHash: '',
-    weightLockSalt: ''
+    weightLockSalt: '',
+    nightNotes: {}
   };
   function defaultWater() {
     return { mode: 'off', day: dayKey(), cups: [false, false, false, false, false, false],
@@ -1808,6 +1850,19 @@
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function validTime(value) { return typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value); }
+  function sanitizeNightNotes(p) {
+    var out = {};
+    if (!p || typeof p !== 'object') { return out; }
+    Object.keys(p).slice(0, 180).forEach(function (key) {
+      var v = p[key];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !v || typeof v !== 'object') { return; }
+      var note = {};
+      if (v.ate === true) { note.ate = true; note.ateAt = Number(v.ateAt) || 0; }
+      if (['steady', 'ate', 'rough'].indexOf(v.morning) >= 0) { note.morning = v.morning; }
+      if (note.ate || note.morning) { out[key] = note; }
+    });
+    return out;
+  }
 
   function loadState() {
     var s = clone(DEFAULTS);
@@ -1840,6 +1895,7 @@
           s.heroOn = p.heroOn !== false;
           s.notiTime = validTime(p.notiTime) ? p.notiTime : '21:00';
           s.notiCustom = p.notiCustom === true || ['21:00', '22:00', '23:00'].indexOf(s.notiTime) < 0;
+          s.nightNotes = sanitizeNightNotes(p.nightNotes);
           s.notiEnabled = p.notiEnabled === true;
           s.prepEnabled = p.prepEnabled !== false;
           s.resetMode = p.resetMode === true;
@@ -1944,6 +2000,7 @@
     s.heroOn = p.heroOn !== false;
     s.notiTime = validTime(p.notiTime) ? p.notiTime : '21:00';
     s.notiCustom = p.notiCustom === true || ['21:00', '22:00', '23:00'].indexOf(s.notiTime) < 0;
+    s.nightNotes = sanitizeNightNotes(p.nightNotes);
     s.notiEnabled = p.notiEnabled === true;
     s.prepEnabled = p.prepEnabled !== false;
     s.resetMode = p.resetMode === true;
@@ -1987,7 +2044,7 @@
         if (!s) { toast('동지 백업 파일이 아니에요 · 파일을 다시 확인해 주세요', 2600); return; }
         state = s;
         save();
-        renderBank(); renderLedger(); renderWater(); renderNoti(); renderJourney(); renderResetRecords(); renderFirstScreen(); applyFirstScreen();
+        renderBank(); renderLedger(); renderWater(); renderNoti(); renderJourney(); renderResetRecords(); renderFirstScreen(); applyFirstScreen(); renderNightTools();
         toast('기록을 가져왔어요', 2200);
       } catch (e) { toast('파일을 읽을 수 없어요 · JSON 백업 파일을 선택해 주세요', 2600); }
       haptic(8);
@@ -2444,6 +2501,53 @@
     var hh = Math.floor(mins / 60);
     var mm = mins % 60;
     return (hh < 10 ? '0' + hh : '' + hh) + ':' + (mm < 10 ? '0' + mm : '' + mm);
+  }
+  function noteFor(key) {
+    if (!state.nightNotes || typeof state.nightNotes !== 'object') { state.nightNotes = {}; }
+    if (!state.nightNotes[key]) { state.nightNotes[key] = {}; }
+    return state.nightNotes[key];
+  }
+  function yesterdayKey() {
+    var d = new Date();
+    d.setDate(d.getDate() - 1);
+    return dayKey(d);
+  }
+  function renderNightTools() {
+    var today = dayKey();
+    var yday = yesterdayKey();
+    var ateBtn = $('#btnAte');
+    var ateNote = $('#ateNote');
+    var ateToday = !!(state.nightNotes && state.nightNotes[today] && state.nightNotes[today].ate);
+    if (ateBtn) { ateBtn.setAttribute('aria-pressed', String(ateToday)); }
+    if (ateNote) { ateNote.hidden = !ateToday; }
+    var morning = state.nightNotes && state.nightNotes[yday] ? state.nightNotes[yday].morning : '';
+    $$('#morningOpts button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-morning') === morning));
+    });
+    var shape = $('#weekShape');
+    if (!shape) { return; }
+    var start = startOfWeek();
+    var wins = {};
+    state.ledger.forEach(function (r) { wins[dayKey(new Date(r.t))] = true; });
+    var labels = ['월', '화', '수', '목', '금', '토', '일'];
+    var winCount = 0, ateCount = 0, checkCount = 0, html = '';
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(start);
+      d.setDate(start.getDate() + i);
+      var key = dayKey(d);
+      var note = (state.nightNotes && state.nightNotes[key]) || {};
+      var symbol = '·';
+      if (wins[key]) { symbol = '🌙'; winCount++; }
+      else if (note.ate || note.morning === 'ate') { symbol = '🍽'; }
+      else if (note.morning === 'rough') { symbol = '☁'; }
+      else if (note.morning === 'steady') { symbol = '✓'; }
+      if (note.ate || note.morning === 'ate') { ateCount++; }
+      if (note.morning) { checkCount++; }
+      html += '<i class="' + (key === today ? 'is-today' : '') + '" title="' + key + '"><span>' + symbol + '<small>' + labels[i] + '</small></span></i>';
+    }
+    shape.innerHTML = html;
+    var wn = $('#weekShapeNote');
+    if (wn) { wn.textContent = '이번 주 방어 ' + winCount + '번 · 먹은 밤 ' + ateCount + '번 · 체크인 ' + checkCount + '번'; }
   }
   function updateHero() {
     var el = $('#heroCount');
@@ -3695,6 +3799,35 @@
   if (hungerGo) { hungerGo.addEventListener('click', function () { closeHunger(); showGameView(); toast('게임 3분 시작! 밤 9시 방어 중', 2200); haptic(8); }); }
   var btnStartGame = $('#btnStartGame');
   if (btnStartGame) { btnStartGame.addEventListener('click', function () { showGameView(); haptic(8); }); }
+  var btnAte = $('#btnAte');
+  if (btnAte) {
+    btnAte.addEventListener('click', function () {
+      var note = noteFor(dayKey());
+      note.ate = true;
+      note.ateAt = Date.now();
+      save();
+      renderNightTools();
+      toast('괜찮아요. 오늘 밤은 기록만 남기고, 내일 다시 같이 해요.', 3200);
+      haptic(8);
+    });
+  }
+  var morningOpts = $('#morningOpts');
+  if (morningOpts) {
+    morningOpts.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button[data-morning]') : null;
+      if (!b) { return; }
+      var value = b.getAttribute('data-morning');
+      var note = noteFor(yesterdayKey());
+      note.morning = value;
+      if (value === 'ate') { note.ate = true; }
+      save();
+      renderNightTools();
+      toast(value === 'steady' ? '어젯밤 잘 넘겼어요. 오늘도 가볍게 가요.'
+        : value === 'ate' ? '먹었어도 괜찮아요. 기록했으니 오늘은 새로 시작해요.'
+        : '힘든 밤이었네요. 오늘은 더 가볍게 가요.', 3200);
+      haptic(8);
+    });
+  }
   var btnHeroNotiOn = $('#btnHeroNotiOn');
   if (btnHeroNotiOn) { btnHeroNotiOn.addEventListener('click', function () {
     if (reminderReady) { sendReminder('on'); }
@@ -6356,6 +6489,7 @@
   checkReward();
   showFirstTip();
   renderResetRecords();
+  renderNightTools();
   requestAnimationFrame(function () {
     paintSeg('#unitSeg', [5000, 10000, 20000].indexOf(state.unit));
     paintSeg('#brightSeg', ['auto', 'light', 'night'].indexOf(state.brightMode));
@@ -6468,6 +6602,19 @@
     '기록 가져오기': 'Import records',
     '알림 · 물 · 12주 여정 설정': 'Reminders · water · 12-week journey',
     'KindHour Studio 소식 · 업데이트': 'KindHour Studio News & Updates',
+    /* 야식 도구 · 아침 체크인 · 이번 주 모양 */
+    '먹었어요 · 괜찮아요': 'I ate · and that’s okay',
+    '괜찮아요. 오늘 밤은 기록만 남기고, 내일 다시 같이 해요.': 'That’s okay. We’ll just note tonight and start fresh tomorrow.',
+    '아침 체크인 · 어젯밤 어땠어요?': 'Morning check-in · how was last night?',
+    '아침 체크인과 이번 주 모양': 'Morning check-in and your week at a glance',
+    '잘 넘겼어요': 'I got through it',
+    '먹었지만 괜찮아요': 'I ate, and I’m okay',
+    '힘들었어요': 'It was rough',
+    '이번 주 모양': 'Your week at a glance',
+    '이번 주 모양이 여기에 쌓여요': 'Your week will take shape here',
+    '어젯밤 잘 넘겼어요. 오늘도 가볍게 가요.': 'You got through last night. Easy does it today.',
+    '먹었어도 괜찮아요. 기록했으니 오늘은 새로 시작해요.': 'Eating doesn’t erase your progress. Noted — today is a fresh start.',
+    '힘든 밤이었네요. 오늘은 더 가볍게 가요.': 'That sounds like a rough night. Let’s keep today extra gentle.',
     '기록을 파일로 내보냈어요': 'Records exported to a file',
     '내보내기에 실패했어요': 'Export didn’t go through',
     '동지 백업 파일이 아니에요 · 파일을 다시 확인해 주세요': 'That’s not a Pacing backup file · please check and try again',
@@ -6751,7 +6898,8 @@
     [/^5번 틀렸어요 · 30초 뒤에 다시 해 주세요$/, function () { return '5 tries missed · try again in 30s'; }],
     [/^비번이 틀렸어요 · 다시 눌러 주세요 \((\d+)\/5\)$/, function (m) { return 'PIN didn’t match · try again (' + m[1] + '/5)'; }],
     [/^(\d) \/ 3 · 10초면 돼요$/, function (m) { return m[1] + ' of 3 · 10 seconds'; }],
-    [/^복사가 막혔어요 · (.+)$/, function (m) { return 'Copy was blocked · ' + translateText(m[1]); }]
+    [/^복사가 막혔어요 · (.+)$/, function (m) { return 'Copy was blocked · ' + translateText(m[1]); }],
+    [/^이번 주 방어 (\d+)번 · 먹은 밤 (\d+)번 · 체크인 (\d+)번$/, function (m) { return m[1] + ' evening wins · ' + m[2] + ' ate nights · ' + m[3] + ' check-ins this week'; }]
   ];
 
   function translateText(t) {
