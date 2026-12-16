@@ -15,8 +15,9 @@ def hasReleaseKeystore = keystorePath != null && file(keystorePath).exists()
 
 android {
     namespace "com.kindhour.dongji"
-    // compileSdk/targetSdk 35: required by Play Store policy for new apps.
-    compileSdk 35
+    // compileSdk/targetSdk 36: required by Play Store policy for new apps and
+    // updates (API 36 / Android 16). AGP 8.9+ is needed to compile against 36.
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.kindhour.dongji"
@@ -24,8 +25,9 @@ android {
         // keeping notification channels / adaptive icons behind simple
         // version checks. WebViewAssetLoader needs API 19+.
         minSdk 24
-        targetSdk 35
-        versionCode 3
+        targetSdk 36
+        // versionCode: 1 → 2 (글로벌판) → 3 (0.1.8 vc3) → 4 (targetSdk 36 재빌드)
+        versionCode 4
         versionName "0.1.8"
     }
 

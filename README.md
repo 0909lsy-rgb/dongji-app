@@ -5,18 +5,18 @@ WebView 기반 Android(Kotlin) 앱으로 감싼 프로젝트입니다.
 
 - 패키지명: `com.kindhour.dongji`
 - 앱 이름: 동지
-- versionCode: `1` / versionName: `0.1.8`
-- compileSdk / targetSdk: `35` (Play Store 정책) / minSdk: `24` (Android 7.0+)
+- versionCode: `4` / versionName: `0.1.8`
+- compileSdk / targetSdk: `36` (Play Store 정책, API 36 / Android 16) / minSdk: `24` (Android 7.0+)
 
 ## 프로젝트 구조
 
 ```
 dongji-android/
 ├── .github/workflows/android-build.yml   # GitHub에서 .aab/.apk 자동 빌드
-├── settings.gradle / build.gradle        # Gradle (AGP 8.7.3, Kotlin 2.0.21)
+├── settings.gradle / build.gradle        # Gradle (AGP 8.9.3, Kotlin 2.0.21) — AGP 8.9+ 필요 (compileSdk 36)
 ├── gradle/wrapper/gradle-wrapper.properties
 └── app/
-    ├── build.gradle                      # targetSdk 35, 버전, 서명 설정
+    ├── build.gradle                      # targetSdk 36, 버전, 서명 설정
     └── src/main/
         ├── AndroidManifest.xml           # 권한, 리시버
         ├── assets/index.html             # 동지 0.1.8 HTML (원본 그대로)
