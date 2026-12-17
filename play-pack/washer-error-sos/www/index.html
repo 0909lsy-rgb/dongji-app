@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a7d8c'/%3E%3Crect x='14' y='10' width='36' height='44' rx='6' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='37' r='11' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='43' cy='17' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<title>Washer Error SOS</title>
+<meta name="description" content="Washer error code or symptom? Get the first 10 seconds, a safe order of owner checks, and a clear summary for service.">
+<style>
+:root{
+  --bg:#f5f5f7; --panel:#ffffff; --ink:#1d1d1f; --muted:#6e6e73;
+  --accent:#0a7d8c; --accent-ink:#ffffff; --danger:#c81e1e;
+  --ok:#177245; --okbg:#eef6f1; --bad:#b42318; --badbg:#fdf1f0;
+  --warn:#8a5b00; --warnbg:#fbf3df;
+  --line:rgba(0,0,0,.09); --chip:#ececef; --tint:#eef5f6;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a0a0c;--panel:#1c1c1e;--ink:#f5f5f7;--muted:#a1a1a6;--accent:#2fb3c4;
+  --danger:#ff6961;--ok:#5ec98d;--okbg:#14291e;--bad:#ff8a80;--badbg:#2e1714;
+  --warn:#e8b64c;--warnbg:#2b2110;--line:rgba(255,255,255,.12);--chip:#2c2c2e;--tint:#12262b}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:44px;color:inherit}
+input,select{font:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:18px 20px 56px}
+@media(max-width:480px){.wrap{padding:14px 16px 48px}.hero{padding:16px 0 0}.hero h1{font-size:34px}.hero p{margin-top:8px;font-size:16px}.code-count{display:none}.safety{margin-top:16px;padding:14px 16px}.safety .s-line{font-size:16px}.entry{margin-top:18px}.legal summary{font-size:12px}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.code-msg{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--warn);min-height:20px}
+.brand-pick{display:none;margin-top:12px;background:var(--warnbg);border-radius:16px;padding:14px 16px}
+.brand-pick.show{display:block}
+.brand-pick p{margin:0 0 10px;font-size:14.5px;font-weight:650;line-height:1.5}
+.brand-pick .row{display:flex;flex-wrap:wrap;gap:8px}
+.brand-pick button{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:9px 15px;font-weight:650;min-height:48px;text-align:left;line-height:1.35}
+.brand-pick button .mean{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.brand-pick button .sel{color:var(--warn);font-size:12.5px;font-weight:700}
+.nextmove .nm-copy{margin-top:12px;border:0;border-radius:13px;background:var(--ink);color:var(--bg);font-weight:650;padding:12px 18px;min-height:48px;display:block}
+.quiz-opts button:disabled{opacity:.85;cursor:default}
+.mine-as{margin-top:10px;font-size:13.5px;font-weight:650;color:var(--accent)}
+
+/* top bar: name + language, nothing else */
+.topbar{display:flex;align-items:center;gap:10px}
+.mark{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center}
+.mark svg{width:24px;height:24px}
+.wordmark{font-size:16.5px;font-weight:700;letter-spacing:-.015em;white-space:nowrap}
+.spacer{flex:1}
+.lang{display:flex;background:var(--chip);border-radius:999px;padding:2px}
+.lang button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13.5px;padding:5px 13px;border-radius:999px;min-height:44px}
+.lang button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+
+/* legal line: short form visible, full text one tap away */
+.legal{margin-top:10px}
+.legal summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:5px;min-height:44px}
+.legal summary::-webkit-details-marker{display:none}
+.legal summary:after{content:"›";font-size:15px;line-height:1;transition:transform .2s}
+.legal[open] summary:after{transform:rotate(90deg)}
+.legal .legal-body{font-size:13px;line-height:1.6;color:var(--muted);padding:6px 0 2px;max-width:62ch}
+.legal .legal-body b{color:var(--ink)}
+
+/* hero: one line, one sub-line */
+.hero{padding:40px 0 4px}
+.hero h1{margin:0;font-size:clamp(34px,8.5vw,50px);line-height:1.08;font-weight:700;letter-spacing:-.025em}
+.hero p{margin:12px 0 0;font-size:17px;line-height:1.5;color:var(--muted);max-width:46ch}
+.code-count{margin-top:14px!important;font-size:13.5px!important;font-weight:600}
+
+/* safety: one big line, detail folds open */
+.safety{margin-top:26px;background:var(--badbg);border-radius:18px;padding:16px 18px}
+.safety summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;min-height:44px}
+.safety summary::-webkit-details-marker{display:none}
+.safety .ic{flex:none;margin-top:2px}
+.safety .s-kicker{display:block;font-size:12.5px;font-weight:700;color:var(--danger);margin-bottom:3px}
+.safety .s-line{display:block;font-size:17px;font-weight:650;line-height:1.4;letter-spacing:-.01em}
+.safety .chev{flex:none;margin-left:auto;color:var(--muted);font-size:20px;line-height:1.2;transition:transform .2s}
+.safety[open] .chev{transform:rotate(90deg)}
+.safety .s-body{margin:10px 0 0 36px;font-size:14.5px;line-height:1.6;color:var(--ink);max-width:58ch}
+@media(max-width:480px){.safety .s-body{margin-left:0}}
+
+/* one entry: symptom | code */
+.entry{margin-top:30px}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:15.5px;padding:9px 10px;border-radius:10px;min-height:44px}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.14)}
+.panel{margin-top:20px}
+.panel .sub{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.step-label{font-size:13.5px;font-weight:650;color:var(--muted);margin:0 0 10px}
+.sub{color:var(--muted);font-size:14.5px;line-height:1.55}
+
+/* symptoms: quiet tiles */
+.sym-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.sym-grid{grid-template-columns:repeat(2,1fr)}}
+.sym{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:15px 14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:96px}
+.sym svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sym b{font-size:15px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.sym span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.sym.on{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.sym.danger svg{stroke:var(--danger)}
+
+/* code entry */
+.brands{display:flex;flex-wrap:wrap;gap:8px}
+.brands button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;min-height:44px}
+.brands button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.type-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.type-btn{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:13px 15px;display:flex;gap:12px;align-items:center;text-align:left}
+.type-btn svg{width:32px;height:32px;flex:none}
+.type-btn b{display:block;font-size:15px;font-weight:650}
+.type-btn span span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+.type-btn.on{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.code-row{display:flex;gap:10px}
+.code-row input{flex:1;min-width:0;min-height:56px;border:1px solid var(--line);border-radius:16px;padding:10px 16px;font-size:20px;font-weight:650;letter-spacing:.03em;text-transform:uppercase;background:var(--panel);color:var(--ink)}
+.code-row input:focus{outline:3px solid var(--tint);border-color:var(--accent)}
+.find{border:0;border-radius:16px;background:var(--accent);color:var(--accent-ink);font-weight:650;padding:10px 22px;font-size:16px;flex:none}
+@media(prefers-color-scheme:dark){.find{color:#06222a}}
+.codes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.codes button{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:9px 13px;text-align:left;line-height:1.3;min-height:48px}
+.codes button b{font-size:15.5px;display:block;font-weight:700}
+.codes button span{font-size:12px;color:var(--muted)}
+.codes button.on{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.codes button.got b:after{content:" ✓";color:var(--ok);font-size:13px}
+.brand-scope{margin-top:14px;font-size:13px;line-height:1.55;color:var(--muted)}
+
+/* result */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:28px}
+@media(max-width:480px){.card{padding:20px 18px;border-radius:20px}}
+.card h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+.result-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.bigcode{font-weight:700;font-size:clamp(40px,10vw,58px);line-height:1;letter-spacing:-.02em;color:var(--accent);max-width:100%;overflow-wrap:anywhere}
+.result-head .meaning{flex:1;min-width:210px;padding-top:4px}
+.result-head .meaning .sub{margin:6px 0 0}
+.tag{display:inline-block;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:650;margin-top:10px;margin-right:6px;background:var(--chip);color:var(--muted)}
+.tag.check{background:var(--okbg);color:var(--ok)}
+.tag.stop{background:var(--badbg);color:var(--bad)}
+.tag.watch{background:var(--warnbg);color:var(--warn)}
+.codenote{margin-top:18px;border-radius:16px;padding:14px 16px;background:var(--warnbg);font-size:14.5px;line-height:1.6}
+.codenote b{color:var(--warn)}
+.code-source{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.55;color:var(--muted);max-width:58ch}
+.code-source b{color:var(--ink);font-weight:650}
+.code-source .alias{color:var(--warn);font-weight:650}
+.first10{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+@media(max-width:560px){.first10{grid-template-columns:1fr}}
+.do,.dont{border-radius:18px;padding:16px}
+.do{background:var(--okbg)} .dont{background:var(--badbg)}
+.do h3,.dont h3{margin:0 0 7px;font-size:13.5px;font-weight:700}
+.do h3{color:var(--ok)} .dont h3{color:var(--bad)}
+.do p,.dont p{margin:0;font-size:15.5px;line-height:1.55}
+.typenote{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.typenote b{color:var(--ink)}
+.result .step-label,.card .step-label{margin-top:26px}
+.steps{margin:6px 0 0;padding:0;list-style:none}
+.steps li+li{border-top:1px solid var(--line)}
+.steps li button{width:100%;display:flex;gap:13px;align-items:flex-start;text-align:left;border:0;background:transparent;padding:14px 2px;font-size:15.5px;line-height:1.55;min-height:52px}
+.steps .n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);display:grid;place-items:center;font-weight:650;font-size:13px;margin-top:1px}
+.steps li.done .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.steps li.done .txt{color:var(--muted);text-decoration:line-through}
+.progress-line{margin-top:10px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.timer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.clock{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:36px;font-weight:600;line-height:1;min-width:104px;letter-spacing:-.02em}
+.timer .tlabel{font-size:13.5px;color:var(--muted);max-width:26ch;line-height:1.45}
+.timer .btns{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.timer .btns button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;min-height:44px}
+.timer .btns button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:5px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--accent);width:0%;transition:width .5s linear}
+.outcome{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+.outcome button{flex:1;min-width:132px;border-radius:16px;border:1px solid var(--line);background:transparent;font-weight:650;padding:13px 10px;font-size:15px;min-height:52px}
+.outcome button.on{box-shadow:inset 0 0 0 2px var(--accent);background:var(--tint)}
+.outcome button.fixed.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media(prefers-color-scheme:dark){.outcome button.fixed.on{color:#06222a}}
+.nextmove{margin-top:14px;border-radius:16px;padding:15px 16px;background:var(--tint);font-size:15px;line-height:1.6;display:none}
+.nextmove.show{display:block}
+.sharewrap{margin-top:22px;display:none}
+.sharewrap.show{display:block}
+.sharecard{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:20px;position:relative}
+.sharecard .sc-code{font-size:42px;font-weight:700;color:var(--accent);line-height:1;overflow-wrap:anywhere;letter-spacing:-.02em}
+.sharecard .sc-title{font-size:17px;font-weight:650;margin-top:8px;line-height:1.35;max-width:34ch}
+.sharecard .sc-meta{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.65}
+.sharecard .sc-brand{font-size:12px;font-weight:650;color:var(--muted);margin-bottom:10px}
+.sc-stamp{position:absolute;right:16px;top:16px;width:92px;height:92px;border:2px solid var(--accent);border-radius:50%;
+  color:var(--accent);display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.25;
+  transform:rotate(-8deg);padding:7px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.sc-stamp small{display:block;font-size:9px;letter-spacing:.04em}
+@media(max-width:460px){.sc-stamp{width:84px;height:84px;font-size:10.5px}}
+.sharebtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.sharebtns button{border:1px solid var(--line);background:transparent;border-radius:14px;font-weight:650;padding:11px 17px;min-height:48px}
+.sharebtns button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* everything else folds away */
+.more{margin-top:44px}
+.more-label{font-size:13.5px;font-weight:650;color:var(--muted);margin:0 0 10px;padding-left:4px}
+.fold-group{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.fold+.fold{border-top:1px solid var(--line)}
+.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:17px 20px;font-size:16.5px;font-weight:650;letter-spacing:-.01em;min-height:56px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary:after{content:"›";margin-left:auto;color:var(--muted);font-size:22px;line-height:1;transition:transform .2s}
+.fold[open] summary:after{transform:rotate(90deg)}
+.fold-body{padding:2px 20px 22px}
+.fold-body>.sub{margin:0 0 6px}
+@media(max-width:480px){.fold summary{padding:16px 18px}.fold-body{padding:2px 18px 20px}}
+
+.mine-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:10px;margin-top:14px;align-items:end}
+@media(max-width:640px){.mine-grid{grid-template-columns:1fr 1fr}.mine-grid .savecell{grid-column:1/-1}}
+.field label{display:block;font-size:12.5px;font-weight:650;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:13px;padding:9px 13px;background:var(--bg);color:var(--ink);font-weight:600}
+.savebtn{border:0;border-radius:13px;background:var(--accent);color:var(--accent-ink);font-weight:650;padding:12px 18px;min-height:50px;width:100%}
+@media(prefers-color-scheme:dark){.savebtn{color:#06222a}}
+.mine-saved{margin-top:14px;background:var(--tint);border-radius:16px;padding:14px 16px;display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.mine-saved .drum{width:42px;height:42px;display:grid;place-items:center;flex:none}
+.mine-saved .drum svg{width:34px;height:34px}
+.mine-saved b{font-size:16px;display:block}
+.mine-saved span{font-size:13px;color:var(--muted)}
+.mine-saved button{margin-left:auto;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;min-height:44px;font-size:13.5px}
+
+.stage-row{display:flex;flex-wrap:wrap;gap:8px}
+.stage-row button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 15px;font-weight:600;font-size:14.5px;min-height:44px}
+.stage-row button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.checklist{margin:0;padding:0;list-style:none}
+.checklist li+li{border-top:1px solid var(--line)}
+.checklist li button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;background:transparent;padding:13px 2px;font-size:15px;line-height:1.5;min-height:50px}
+.checklist .box{flex:none;width:23px;height:23px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;font-weight:700;font-size:13px;margin-top:1px}
+.checklist li button[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.summary-preview{margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:15px 16px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.copybtn{margin-top:14px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:650;padding:13px 20px;font-size:15px;min-height:50px}
+
+.hist{margin:8px 0 0;padding:0;list-style:none}
+.hist li{display:flex;gap:12px;align-items:center;padding:12px 2px;flex-wrap:wrap}
+.hist li+li{border-top:1px solid var(--line)}
+.hist .hcode{font-weight:700;color:var(--accent);font-size:15px;min-width:44px}
+.hist .hmeta{flex:1;min-width:150px;font-size:13.5px;line-height:1.45}
+.hist .hmeta b{display:block;font-size:14.5px}
+.hist .hmeta span{color:var(--muted)}
+.hist .hout{font-size:12.5px;font-weight:650;border-radius:999px;padding:4px 11px;background:var(--chip);color:var(--muted)}
+.hout.fixed{background:var(--okbg);color:var(--ok)} .hout.still{background:var(--warnbg);color:var(--warn)} .hout.worse{background:var(--badbg);color:var(--bad)}
+.ghostbtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 15px;font-weight:600;font-size:13.5px;min-height:44px}
+
+.streak{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:999px;padding:5px 13px;font-weight:650;font-size:13px;margin-top:10px}
+.quiz-rewards{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.qr{flex:1;min-width:68px;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;color:var(--muted)}
+.qr .ic{font-size:19px;display:block;filter:grayscale(1);opacity:.5}
+.qr b{font-size:11.5px;display:block;line-height:1.3;margin-top:3px}
+.qr span{font-size:11px;font-weight:600}
+.qr.got{border-color:var(--warn);background:var(--warnbg);color:var(--ink)}
+.qr.got .ic{filter:none;opacity:1}
+.qr.next{border-color:var(--accent)}
+.quiz-next{margin-top:10px;font-size:13.5px;font-weight:600;color:var(--accent)}
+.quiz-opts{display:grid;gap:9px;margin-top:14px}
+.quiz-opts button{text-align:left;border:1px solid var(--line);background:transparent;border-radius:16px;padding:13px 15px;font-size:15px;line-height:1.5;min-height:52px}
+.quiz-opts button.right{background:var(--okbg);border-color:var(--ok)}
+.quiz-opts button.wrong{background:var(--badbg);border-color:var(--bad)}
+.quiz-msg{margin-top:12px;font-size:14.5px;font-weight:600;line-height:1.55;min-height:22px}
+
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+@media(max-width:420px){.stamps{grid-template-columns:repeat(2,1fr)}}
+.stamp{border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;color:var(--muted)}
+.stamp .ic{font-size:23px;display:block;margin-bottom:5px;filter:grayscale(1);opacity:.45}
+.stamp b{font-size:13px;display:block;line-height:1.35}
+.stamp span{font-size:11.5px}
+.stamp.got{border-color:var(--accent);background:var(--tint);color:var(--ink)}
+.stamp.got .ic{filter:none;opacity:1}
+.praise-tray{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+.praise-tray .empty{color:var(--muted);font-size:14px}
+.praise{background:var(--okbg);color:var(--ok);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600}
+.plus-list{margin:10px 0 0;padding-left:19px;line-height:1.7;font-size:14.5px;color:var(--muted)}
+/* same home SOS family: quiet intro cards, no links */
+.family{margin-top:34px}
+.family-label{font-size:13.5px;font-weight:650;color:var(--muted);margin:0 0 10px;padding-left:4px}
+.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.family-grid{grid-template-columns:1fr}}
+.family-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.family-card h3{margin:0;font-size:16.5px;font-weight:650;letter-spacing:-.01em}
+.family-card p{margin:7px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.family-card.featured{grid-column:1/-1;display:flex;gap:15px;align-items:flex-start;background:var(--tint);border-color:transparent}
+.family-card.featured .ficon{flex:none;width:46px;height:46px;border-radius:14px;background:var(--panel);display:grid;place-items:center}
+.family-card.featured .ficon svg{width:30px;height:30px}
+.family-card.featured .fbody{min-width:0}
+.family-card .fmeta{margin-top:9px;font-size:12.5px;font-weight:650;color:var(--accent);line-height:1.5;overflow-wrap:anywhere}
+.hist li button.hrow{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;background:transparent;padding:2px;min-height:48px;flex-wrap:wrap}
+.hist .hrepeat{font-size:12px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.foot{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.65;max-width:64ch}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i,.legal summary:after,.safety .chev,.fold summary:after{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="14" y="8" width="36" height="48" rx="7" stroke="#fff" stroke-width="4.5"/><circle cx="32" cy="38" r="11.5" stroke="#fff" stroke-width="4.5"/><circle cx="43" cy="17" r="3" fill="#fff"/></svg></span>
+    <span class="wordmark">Washer Error SOS</span>
+    <div class="spacer"></div>
+    <div class="lang" id="langGroup" role="group" aria-label="Language">
+      <button id="langEn" class="on" type="button">EN</button>
+      <button id="langKo" type="button">한국어</button>
+    </div>
+  </div>
+
+  <details class="legal">
+    <summary data-i="independentShort"></summary>
+    <div class="legal-body" data-i="independent"></div>
+  </details>
+
+  <section class="hero">
+    <h1 data-i="heroH"></h1>
+    <p data-i="heroP"></p>
+    <p class="code-count" id="codeCount"></p>
+  </section>
+
+  <details class="safety">
+    <summary>
+      <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L22 20H2L12 3Z" stroke="var(--danger)" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5" stroke="var(--danger)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="var(--danger)"/></svg></span>
+      <span><span class="s-kicker" data-i="safetyT"></span><span class="s-line" data-i="safetyShort"></span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </summary>
+    <p class="s-body" data-i="safetyP"></p>
+  </details>
+
+  <section class="entry" id="entrySection" aria-label="Start">
+    <div class="seg" id="segGroup" role="group" aria-label="Start">
+      <button id="tabSym" type="button" aria-pressed="true" class="on" data-i="tabSym"></button>
+      <button id="tabCode" type="button" aria-pressed="false" data-i="tabCode"></button>
+    </div>
+
+    <div class="panel" id="panelSym">
+      <p class="sub" data-i="symP"></p>
+      <div class="sym-grid" id="symGrid"></div>
+    </div>
+
+    <div class="panel hidden" id="panelCode">
+      <p class="step-label" data-i="step2"></p>
+      <div class="code-row">
+        <input id="codeInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder="OE · 5C · F9E1 · E21…" aria-label="Error code">
+        <button class="find" id="findBtn" type="button" data-i="find"></button>
+      </div>
+      <p class="code-msg" id="codeMsg" aria-live="polite"></p>
+      <div class="brand-pick" id="brandPick" aria-live="polite"></div>
+      <p class="step-label" style="margin-top:20px" data-i="step1"></p>
+      <div class="brands" id="brands"></div>
+      <p class="step-label" style="margin-top:22px" data-i="stepType"></p>
+      <div class="type-row" id="typeRow"></div>
+      <p class="step-label" style="margin-top:22px" data-i="tapCode"></p>
+      <div class="codes" id="codes"></div>
+      <p class="brand-scope" id="brandScope"></p>
+    </div>
+  </section>
+
+  <section class="card result hidden" id="result" aria-live="polite">
+    <div class="result-head">
+      <div class="bigcode" id="rCode">OE</div>
+      <div class="meaning">
+        <h2 id="rTitle"></h2>
+        <p class="sub" id="rSub"></p>
+        <span class="tag check" id="rTag"></span><span class="tag type" id="rTypeTag"></span>
+        <p class="code-source" id="codeSource"></p>
+      </div>
+    </div>
+    <div class="codenote hidden" id="codeNote"></div>
+    <div class="first10">
+      <div class="do"><h3 data-i="doT"></h3><p id="rDo"></p></div>
+      <div class="dont"><h3 data-i="dontT"></h3><p id="rDont"></p></div>
+    </div>
+    <div class="typenote" id="typeNote"></div>
+    <p class="step-label" data-i="safeOrder"></p>
+    <ol class="steps" id="rSteps"></ol>
+    <p class="progress-line" id="stepProgress"></p>
+    <div class="timer">
+      <div class="clock" id="clock">3:00</div>
+      <div class="tlabel" id="tLabel"></div>
+      <div class="btns">
+        <button type="button" data-min="1">1:00</button>
+        <button type="button" data-min="3">3:00</button>
+        <button type="button" data-min="5">5:00</button>
+        <button type="button" class="primary" id="tToggle" data-i="start"></button>
+      </div>
+    </div>
+    <div class="bar"><i id="tBar"></i></div>
+    <p class="step-label" data-i="resultQ"></p>
+    <div class="outcome">
+      <button type="button" class="fixed" id="outFixed" data-i="fixed"></button>
+      <button type="button" id="outStill" data-i="still"></button>
+      <button type="button" id="outWorse" data-i="worse"></button>
+    </div>
+    <div class="nextmove" id="nextMove"></div>
+    <div class="sharewrap" id="shareWrap">
+      <p class="step-label" data-i="shareT"></p>
+      <div class="sharecard" id="shareCard"></div>
+      <div class="sharebtns">
+        <button type="button" class="primary" id="shareDl" data-i="shareDl"></button>
+        <button type="button" id="shareCopy" data-i="shareCopy"></button>
+      </div>
+      <p class="sub" id="shareMsg" style="margin-top:8px"></p>
+    </div>
+  </section>
+
+  <div class="more">
+    <p class="more-label" data-i="moreT"></p>
+    <div class="fold-group">
+      <details class="fold" id="serviceCard">
+        <summary data-i="svcT"></summary>
+        <div class="fold-body">
+          <p class="sub" data-i="svcP"></p>
+          <p class="step-label" style="margin-top:18px" data-i="stageT"></p>
+          <div class="stage-row" id="stageRow"></div>
+          <p class="step-label" style="margin-top:20px" data-i="flagsT"></p>
+          <ul class="checklist" id="flagList"></ul>
+          <p class="step-label" style="margin-top:20px" data-i="summaryT"></p>
+          <div class="summary-preview" id="summaryPreview"></div>
+          <button class="copybtn" id="copyBtn" type="button" data-i="copy"></button>
+          <p class="sub" id="copyMsg" style="margin-top:8px"></p>
+        </div>
+      </details>
+
+      <details class="fold" id="mineCard">
+        <summary data-i="mineT"></summary>
+        <div class="fold-body">
+          <p class="sub" data-i="mineP"></p>
+          <p class="mine-as" id="mineAs"></p>
+          <div id="mineSaved"></div>
+          <div class="mine-grid">
+            <div class="field"><label for="mineModel" data-i="mineModelL"></label><input id="mineModel" type="text" autocomplete="off" placeholder="WM4000HWA"></div>
+            <div class="field"><label for="mineYear" data-i="mineYearL"></label><input id="mineYear" type="text" inputmode="numeric" autocomplete="off" placeholder="2021"></div>
+            <div class="field"><label for="mineWarranty" data-i="mineWarL"></label>
+              <select id="mineWarranty"><option value="unknown">?</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+            <div class="savecell"><button class="savebtn" id="mineSave" type="button" data-i="mineSave"></button></div>
+          </div>
+          <p class="sub" id="mineMsg" style="margin-top:9px"></p>
+        </div>
+      </details>
+
+      <details class="fold" id="historyCard">
+        <summary data-i="histT"></summary>
+        <div class="fold-body">
+          <p class="sub" data-i="histP"></p>
+          <ul class="hist" id="histList"></ul>
+          <div style="margin-top:14px">
+            <button class="ghostbtn" id="histClear" type="button" data-i="histClear"></button>
+          </div>
+        </div>
+      </details>
+
+      <details class="fold" id="quizCard">
+        <summary data-i="quizT"></summary>
+        <div class="fold-body">
+          <p class="sub" id="quizQ"></p>
+          <div><span class="streak" id="streakBadge"></span></div>
+          <div class="quiz-rewards" id="quizRewards"></div>
+          <p class="quiz-next" id="quizNext"></p>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <p class="quiz-msg" id="quizMsg"></p>
+        </div>
+      </details>
+
+      <details class="fold" id="dexCard">
+        <summary data-i="dexT"></summary>
+        <div class="fold-body">
+          <p class="sub" data-i="dexP"></p>
+          <div class="stamps" id="stamps"></div>
+        </div>
+      </details>
+
+      <details class="fold" id="praiseCard">
+        <summary data-i="praiseT"></summary>
+        <div class="fold-body">
+          <p class="sub" data-i="praiseP"></p>
+          <div class="praise-tray" id="praiseTray"></div>
+        </div>
+      </details>
+
+      <details class="fold" id="plusCard">
+        <summary>Plus · later — free for now</summary>
+        <div class="fold-body">
+          <p class="sub" data-i="plusP"></p>
+          <ul class="plus-list" id="plusList"></ul>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <section class="family" id="familySection" aria-label="Same home SOS family">
+    <p class="family-label" data-i="familyT"></p>
+    <div class="family-grid">
+      <article class="family-card featured">
+        <span class="ficon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="5" y="8" width="30" height="24" rx="3" stroke="var(--accent)" stroke-width="2.4"/><path d="M11 8v24M17 8v24M23 8v24M29 8v24" stroke="var(--accent)" stroke-width="1.7" opacity=".55"/><path d="M8 20h24" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="fbody">
+          <h3 data-i="filterT"></h3>
+          <p data-i="filterP"></p>
+          <p class="fmeta" data-i="filterMeta"></p>
+        </span>
+      </article>
+      <article class="family-card">
+        <h3 data-i="stainT"></h3>
+        <p data-i="stainP"></p>
+      </article>
+      <article class="family-card">
+        <h3 data-i="tidyT"></h3>
+        <p data-i="tidyP"></p>
+      </article>
+    </div>
+  </section>
+
+  <p class="foot" data-i="foot"></p>
+</div>
+<script>
+var LANG='en';
+var I={
+en:{tagline:"Independent guide · Not affiliated with manufacturers",safetyT:"Water + power first",
+independent:"<b>Independent guide · Not affiliated with manufacturers.</b> Brand names appear only to identify which code list you mean; all trademarks belong to their owners. Codes vary by model and year — <b>your owner's manual comes first</b>, always. This guide covers outside checks only (unplug, water valves, hoses, an owner-accessible filter your manual shows). Never remove panels or touch internal parts — that's a service-center job.",
+codeCount:function(n){return n+" common North American codes across 6 brands — a starting point, not every model."},
+codeNoteLabel:"Model note: ",
+sourceLabel:"Source & scope: ",
+sourceUnknown:"Not in this 6-brand list. Basis here is manufacturer consumer guidance for common North American models — codes outside that scope need the manual for your exact model.",
+sourceSymptom:"Symptom-based guidance, not a code lookup. If a code appears, enter it exactly as shown — meaning varies by brand and model.",
+aliasNote:function(a,c){return "You entered "+a+" — shown as "+c+", the alias/older display for this code on some models. "},
+safetyP:"If you see leaking water near outlets, sparks, or smell burning: stop. With dry hands only, unplug if you can reach safely, close the water valves, and call a pro. Never open the cabinet or reach inside a locked, water-filled drum.",
+heroH:'Washer stopped?',
+heroP:"Pick a symptom or enter the error code. First move first, then safe checks in order.",
+independentShort:"Independent guide · Not affiliated · Manual first",
+safetyShort:"Leak, sparks, or burning smell? Stop — unplug with dry hands, close the water valves.",
+tabSym:"Symptom",tabCode:"Error code",moreT:"More",
+familyT:"Same home SOS family",
+stainT:"Stain SOS",stainP:"A stain just happened? The first 10 seconds — what to do, and what never to do — by stain and fabric.",
+filterT:"FilterDue — HVAC filter reminder",filterP:"The repeat chore behind the SOS moments: know your filter size and MERV, get the next change date, and a calendar reminder before airflow drops.",filterMeta:"Size · MERV · next change date · calendar reminder",tidyT:"3-Min Tidy",tidyP:"One zone, three minutes. A calm reset for the corner that's been bothering you — no perfect-cleaning pressure.",
+trust1:"First 10 seconds, first",trust2:"Safe owner checks only",trust3:"Service summary ready",statFixed:"Recoveries",statStamps:"Collection",statStreak:"Quiz streak",statChecks:"Checks done",
+symStep:"Start with what you see",symT:"No code? Start from the symptom",
+symP:"Tap what's happening. You'll get the same first move and safe order — no code needed.",
+step1:"Brand — tap yours if the code list below looks wrong",stepType:"Front-load or top-load?",step2:"Code on the display — type it exactly as shown",find:"Find it",tapCode:"Or tap your code",emptyCode:"Type the code from the display first — letters and numbers, exactly as shown.",brandPickQ:function(c,cur){return c+" can mean different things on different brands. You're currently set to "+cur+" — tap your brand to confirm before we show steps."},brandSelected:"currently selected",mineAs:function(b,tp){return "Saving as: "+b+" · "+tp+" — change it in the Error code tab above."},histClearConfirm:"Tap again to clear the log",
+front:"Front-load",frontSub:"Door on the front, gasket seal",top:"Top-load",topSub:"Lid on top, agitator or impeller",
+doT:"✓ First 10 seconds — do",dontT:"✕ Don't",safeOrder:"Safe order — tap each as you check it",
+checksOf:function(a,b){return a+" of "+b+" checks done"},
+start:"Start",pause:"Pause",resume:"Resume",done:"Time's up — check the display.",
+resultQ:"How did it go?",fixed:"✓ Fixed — it runs",still:"Still showing",worse:"Got worse / leaking",
+shareT:"Your recovery card",shareDl:"Save / share card (PNG)",shareCopy:"Copy card text",
+shareCopied:"Card text copied.",shareSaved:"Download started — check your downloads.",shareShared:"Done — the image went where you sent it.",shareFailed:"Couldn't save the image here — try Copy card text instead.",
+recovered:"Recovered",notYetFixed:"Logged — next move ready",stoppedSafe:"Stopped safely",
+checksLine:function(n){return n+" checks done"},streakLine:function(n){return n+"-day quiz streak"},
+codeInputLabel:"Error code",codePlaceholder:"e.g. OE · 5C · F9E1 · E21…",languageLabel:"Language",startLabel:"Start",unknownCardTitle:"Unrecognized code · model label needed",
+mineT:"My washer",mineP:"Pick brand + type above, add the model here, save once. It fills your service summary automatically and stays on this device.",
+mineModelL:"Model # (door / lid label)",mineYearL:"Year bought",mineWarL:"Under warranty?",mineSave:"Save my washer",
+mineSavedMsg:"Saved. Your summary below now carries it.",mineEdit:"Edit",mineClear:"Remove",
+warYes:"Under warranty",warNo:"Out of warranty",warUnknown:"Warranty unknown",
+svcT:"Before you call for service",svcP:"Two minutes of notes can save a second visit. This summary builds itself as you tap — copy it into a text, note, or the booking form.",
+stageT:"When does it happen?",flagsT:"Anything else going on?",summaryT:"Your service summary",
+copy:"Copy summary for the technician",copied:"Copied — paste it into a text or note for the technician.",
+stages:{fill:"While filling",wash:"While washing",drain:"While draining",spin:"While spinning",start:"Right at start",unknown:"Not sure"},
+flags:{leak:"Water leaking",noise:"New noise (grinding / banging / humming)",smell:"Smell (musty / burning / electrical)",standing:"Standing water in the drum",photo:"Photo of the display taken"},
+histT:"Recovery log",histP:"Every result you record lands here and stays on this device — repeats stop being a mystery. Tap a row to reopen it.",
+histEmpty:"Nothing logged yet. Pick a symptom or code above, run the checks, and tap how it went.",
+histClear:"Clear log",histCleared:"Log cleared. Collection stamps stay.",
+quizT:"Today's code",quizStreak:function(s,b){return s+"-day streak · best "+b},
+quizDoneToday:"Counted for today — come back tomorrow to keep the streak alive.",
+stampRecovered:"FIXED",stampSub:"WASHER SOS ✓",
+quizRewardGot:function(name){return "Reward unlocked: "+name},
+quizNextIn:function(n,name){return n+" more day"+(n>1?"s":"")+" to "+name},
+quizAllRewards:"Every streak reward collected. Legend status.",
+dexT:"Recovery collection",dexP:"Fix one in each family to stamp it. Stamps, log and streak are kept on this device.",
+praiseT:"Praise pile",praiseP:"One line of credit each time you bring a washer back. It stays on this device.",
+praiseEmpty:"Nothing yet — recover a washer above and a line lands here.",
+plusP:"Everything above stays free. If Plus ever arrives, it would be the memory, not the rescue:",
+foot:"Independent guide — not affiliated with, endorsed by, or sponsored by any manufacturer. Brand names are used only to identify code lists; trademarks belong to their owners. Codes vary by model, year, and front-/top-load type, and some displays are marked unverified where official consumer documents could not confirm them — your owner's manual is the final word. Outside checks only: unplug, water valves, external hoses, and an owner-accessible filter only if your manual shows one. No panel removal, no internal parts, no part diagnosis, no promised fix. When in doubt, stop and call the manufacturer's service center or a qualified technician.",
+checkTag:"Owner checks first",stopTag:"Stop & call a pro",watchTag:"Watch closely",
+unknownT:"We don't know that code",
+unknownP:"We checked all 6 brands here. Don't guess — and neither will we. Check the model label (inside the door or under the lid) and the manual for that exact model. The safety steps and service summary below still work, and the symptom tiles above may match what you see.",
+unknownDo:"Pause the cycle. Note the exact code and what the washer was doing when it appeared.",
+unknownDont:"Don't keep restarting it, and don't open any panels.",
+plus:["Repeat-code alerts across your saved washer and a second machine","Maintenance nudges — filter, hoses, clean cycle — before codes happen","A printable one-page history to hand the technician"],
+quizRight:"Exactly. That's the one that saves a service call.",quizWrong:"Not quite — the highlighted one is it. Now you'll spot it in the wild.",
+nextUnknown:"Logged with the code exactly as you typed it. Check the model label and the manual for that model; if it keeps showing, copy the summary below and call with the code and model number ready.",
+nextFixed:"Stamped in your collection and logged below. Run one normal load and watch the first drain/spin — if it returns on an ordinary load, that's service territory, and your summary is ready.",
+nextStill:"One more safe pass: re-check the hose/valve/load items above with fresh eyes, then try a short Drain & Spin or Rinse & Spin with no detergent. Same code again? Stop restarting it — copy the summary below and call with your notes ready.",
+nextWorse:"Stop here. With dry hands, unplug if safely reachable and close both water valves. Towels down, keep people and pets off wet flooring near outlets, and call a qualified technician (or your landlord) now. Your log entry is saved for them.",
+timerDrain:"Drain watch — give it this long to empty after your checks.",timerFill:"Fill watch — water should be moving in steadily by now.",
+timerBalance:"Settle time — let the drum stop fully before you open and redistribute.",timerDoor:"Wait for the lock to release — never force it.",
+timerDooropen:"Unlock wait — most locks release 1–3 minutes after the drum stops.",timerSuds:"Foam settle — let suds collapse before a rinse-only run.",
+timerOverflow:"Overflow watch — no new water should enter with valves closed.",timerMotor:"Rest time — unplugged, load reduced. One retry only after this.",
+timerSensor:"Power-reset wait — unplugged, then one retry.",timerSmell:"Air-out time — door/lid open, dispenser out. Let it breathe.",
+timerGeneric:"Power-reset wait — unplugged, then one retry.",
+typeNoteFront:"Front-load note: ",typeNoteTop:"Top-load note: ",
+sumTitle:"Washer Error SOS — service summary",sumWasher:"Washer",sumCode:"Code / symptom",sumStage:"Happens",sumChecks:"Checks done",sumFlags:"Also noticed",sumResult:"Result",sumNone:"none yet",sumNotTried:"not tried yet",sumModelMissing:"model # not saved yet"},
+ko:{tagline:"독립 가이드 앱 · 공식 제조사 무관",safetyT:"물과 전기부터",
+independent:"<b>독립 가이드 앱 · 공식 제조사 무관.</b> 브랜드 이름은 어떤 코드 목록인지 구분하려고만 쓰며, 모든 상표는 각 소유자에게 있어요. 코드는 모델·연식마다 달라서 <b>사용설명서가 언제나 먼저</b>예요. 이 안내는 외부 점검까지만 다뤄요(전원 뽑기, 수도밸브, 호스, 설명서에 나온 사용자용 거름망). 본체 패널을 열거나 내부 부품을 만지지 마세요 — 그건 서비스센터 몫이에요.",
+codeCount:function(n){return "북미 대표 코드 "+n+"개 · 6개 브랜드 — 시작점일 뿐, 전 모델 목록은 아니에요."},
+codeNoteLabel:"모델 주의: ",
+sourceLabel:"출처·범위: ",
+sourceUnknown:"이 6개 브랜드 목록에 없어요. 여기는 북미 대표 모델의 제조사 소비자 안내 기준이라, 범위 밖 코드는 정확한 모델 설명서가 필요해요.",
+sourceSymptom:"코드 조회가 아니라 증상 기준 안내예요. 코드가 뜨면 보이는 그대로 입력하세요 — 브랜드·모델마다 뜻이 달라요.",
+aliasNote:function(a,c){return a+"로 입력하셨어요 — 일부 모델의 별칭·구형 표시라 "+c+"로 보여드려요. "},
+safetyP:"콘센트 근처 누수, 불꽃, 타는 냄새가 있으면 멈추세요. 마른 손으로만, 안전하게 닿을 때만 플러그를 뽑고 급수 밸브를 잠근 뒤 전문가를 부르세요. 본체를 열거나 물 찬 잠긴 드럼 안에 손을 넣지 마세요.",
+heroH:'세탁기가 멈췄나요?',
+heroP:"증상을 고르거나 에러코드를 입력하세요. 첫 행동부터, 안전한 확인 순서대로요.",
+independentShort:"독립 가이드 · 공식 제조사 무관 · 설명서가 먼저",
+safetyShort:"누수·불꽃·타는 냄새가 있으면 멈추세요 — 마른 손으로 플러그를 뽑고 급수 밸브를 잠그세요.",
+tabSym:"증상",tabCode:"에러코드",moreT:"더 보기",
+familyT:"같은 집안 SOS 계열",
+stainT:"Stain SOS · 얼룩",stainP:"얼룩이 방금 생겼다면 첫 10초 — 얼룩과 옷감별로 할 것과 절대 하지 말 것을 알려줘요.",
+filterT:"FilterDue · 에어컨 필터 교체 알림",filterP:"SOS 순간 뒤에 있는 반복 집안일이에요. 필터 사이즈와 MERV를 알고, 다음 교체일과 캘린더 알림을 바람이 약해지기 전에 받아요.",filterMeta:"사이즈 · MERV · 다음 교체일 · 캘린더 알림",tidyT:"3-Min Tidy · 집안 정리",tidyP:"한 구역, 3분. 신경 쓰이던 그곳만 차분히 리셋해요 — 완벽하게 치우라는 압박 없이요.",
+trust1:"첫 10초부터",trust2:"안전한 외부 점검만",trust3:"서비스 요약 준비",statFixed:"복구 횟수",statStamps:"도감",statStreak:"퀴즈 연속",statChecks:"완료한 확인",
+symStep:"보이는 것부터 시작",symT:"코드가 없어도 증상부터",
+symP:"지금 일어나는 일을 누르세요. 코드 없이도 첫 행동과 안전한 순서를 알려드려요.",
+step1:"브랜드 — 아래 코드 목록이 다르면 내 브랜드를 누르세요",stepType:"드럼식인가요, 통돌이인가요?",step2:"화면에 뜬 코드 — 보이는 그대로 입력하세요",find:"찾기",tapCode:"또는 코드를 눌러 고르기",emptyCode:"화면의 코드를 먼저 입력하세요 — 글자와 숫자를 보이는 그대로요.",brandPickQ:function(c,cur){return c+"는 브랜드마다 뜻이 다를 수 있어요. 지금은 "+cur+"로 선택돼 있어요 — 순서를 보기 전에 내 브랜드를 눌러 확인하세요."},brandSelected:"지금 선택됨",mineAs:function(b,tp){return "저장 기준: "+b+" · "+tp+" — 위 에러코드 탭에서 바꿀 수 있어요."},histClearConfirm:"한 번 더 누르면 기록이 지워져요",
+front:"드럼식 (앞문)",frontSub:"앞쪽 문, 고무 패킹",top:"통돌이 (윗문)",topSub:"위쪽 뚜껑, 날개·봉",
+doT:"✓ 첫 10초 — 할 것",dontT:"✕ 하지 말 것",safeOrder:"안전한 순서 — 확인하면 눌러주세요",
+checksOf:function(a,b){return b+"개 중 "+a+"개 확인 완료"},
+start:"시작",pause:"일시정지",resume:"계속",done:"시간 종료 — 화면을 확인하세요.",
+resultQ:"어떻게 됐나요?",fixed:"✓ 해결 — 돌아가요",still:"아직 떠요",worse:"악화 / 누수",
+shareT:"복구 카드",shareDl:"카드 이미지 저장·공유 (PNG)",shareCopy:"카드 문구 복사",
+shareCopied:"카드 문구를 복사했어요.",shareSaved:"다운로드를 시작했어요. 다운로드 폴더를 확인하세요.",shareShared:"완료 — 이미지가 보낸 곳으로 갔어요.",shareFailed:"여기서는 이미지를 저장하지 못했어요. 카드 문구 복사를 써보세요.",
+recovered:"복구 완료",notYetFixed:"기록 완료 — 다음 수 준비됨",stoppedSafe:"안전하게 멈춤",
+checksLine:function(n){return n+"개 확인 완료"},streakLine:function(n){return n+"일 퀴즈 연속"},
+codeInputLabel:"에러코드",codePlaceholder:"예: OE · 5C · F9E1 · E21…",languageLabel:"언어",startLabel:"시작",unknownCardTitle:"미확인 코드 · 모델 라벨 확인 필요",
+mineT:"내 세탁기",mineP:"위에서 브랜드·타입을 고르고 여기 모델을 적어 한 번만 저장하세요. 서비스 요약에 자동으로 채워지고 이 기기에만 남아요.",
+mineModelL:"모델번호 (문/뚜껑 라벨)",mineYearL:"구입 연도",mineWarL:"보증 기간 내?",mineSave:"내 세탁기 저장",
+mineSavedMsg:"저장했어요. 아래 요약에 자동으로 들어가요.",mineEdit:"수정",mineClear:"삭제",
+warYes:"보증 기간 내",warNo:"보증 만료",warUnknown:"보증 여부 모름",
+svcT:"서비스 부르기 전",svcP:"2분 메모가 두 번째 방문을 막아줘요. 누르는 대로 요약이 만들어져요 — 문자·메모·예약 폼에 붙여넣으세요.",
+stageT:"언제 일어나나요?",flagsT:"다른 증상도 있나요?",summaryT:"기사님께 보낼 요약",
+copy:"기사님께 보낼 요약 복사",copied:"복사했어요 — 문자나 메모에 붙여넣으세요.",
+stages:{fill:"급수 중",wash:"세탁 중",drain:"배수 중",spin:"탈수 중",start:"시작하자마자",unknown:"잘 모르겠어요"},
+flags:{leak:"물 샘",noise:"새 소음 (갈림/쿵쿵/웅웅)",smell:"냄새 (곰팡이/타는 냄새/전기 냄새)",standing:"드럼에 고인 물",photo:"화면 사진 찍어둠"},
+histT:"복구 기록",histP:"기록한 결과가 여기 쌓이고 이 기기에 남아요 — 반복되는 코드가 더 이상 미스터리가 아니에요. 줄을 누르면 다시 열려요.",
+histEmpty:"아직 기록이 없어요. 위에서 증상이나 코드를 골라 확인하고 결과를 눌러보세요.",
+histClear:"기록 지우기",histCleared:"기록을 지웠어요. 도감 도장은 남아요.",
+quizT:"오늘의 코드",quizStreak:function(s,b){return s+"일 연속 · 최고 "+b+"일"},
+quizDoneToday:"오늘 몫은 기록됐어요 — 내일 다시 와서 연속을 이어가세요.",
+stampRecovered:"복구 완료",stampSub:"WASHER SOS ✓",
+quizRewardGot:function(name){return "보상 획득: "+name},
+quizNextIn:function(n,name){return name+"까지 "+n+"일 더"},
+quizAllRewards:"연속 보상을 전부 모았어요. 전설 등급이에요.",
+dexT:"복구 도감",dexP:"계열마다 하나씩 해결하면 도장이 찍혀요. 도장·기록·연속은 이 기기에 보관돼요.",
+praiseT:"칭찬 더미",praiseP:"세탁기를 복구할 때마다 칭찬 한 줄이 쌓여요. 이 기기에 남아요.",
+praiseEmpty:"아직 없어요 — 위에서 복구에 성공하면 한 줄이 쌓여요.",
+plusP:"위 기능은 전부 무료로 남아요. Plus가 생긴다면 구조가 아니라 기억을 맡을 거예요:",
+foot:"독립 가이드이며 어떤 제조사의 공식 앱도, 제휴·후원 앱도 아니에요. 브랜드 이름은 코드 목록 구분용으로만 쓰고 상표는 각 소유자에게 있어요. 코드는 모델·연식·드럼식/통돌이에 따라 다르고, 공식 소비자 문서로 확인 못 한 표시는 미확인으로 표시했어요 — 사용설명서가 최종 기준이에요. 외부 점검까지만: 전원 뽑기, 수도밸브, 외부 호스, 설명서에 나온 경우에만 사용자용 거름망. 패널 분리·내부 부품·부품 진단·수리 보장은 없어요. 의심되면 멈추고 제조사 서비스센터나 자격 있는 기사를 부르세요.",
+checkTag:"사용자 확인 먼저",stopTag:"멈추고 전문가 호출",watchTag:"가까이 지켜보기",
+unknownT:"그 코드는 모르겠어요",
+unknownP:"여기 6개 브랜드를 다 찾아봤어요. 추측하지 마세요 — 저희도 안 해요. 모델 라벨(문 안쪽/뚜껑 아래)과 해당 모델 설명서를 확인하세요. 아래 안전 순서와 서비스 요약은 그대로 쓸 수 있고, 위 증상 타일이 지금 상황과 맞을 수도 있어요.",
+unknownDo:"사이클을 멈추세요. 정확한 코드와 뜬 시점(급수·세탁·배수·탈수)을 적어두세요.",
+unknownDont:"계속 재시작하지 말고, 패널을 열지 마세요.",
+plus:["저장한 세탁기와 두 번째 기계까지 반복 코드 알림","코드 뜨기 전 필터·호스·통세척 알림","기사님께 건넬 한 장짜리 기록 인쇄"],
+quizRight:"정확해요. 서비스 콜을 막는 그 코드예요.",quizWrong:"아쉬워요 — 표시된 게 정답이에요. 이제 실물에서 바로 알아보실 거예요.",
+nextUnknown:"입력한 코드 그대로 기록했어요. 모델 라벨과 해당 모델 설명서를 확인하세요. 계속 뜨면 아래 요약을 복사해 코드와 모델번호를 준비해 전화하세요.",
+nextFixed:"도감에 도장 찍히고 아래에 기록됐어요. 평소 세탁 한 번 돌리며 첫 배수·탈수를 지켜보세요. 평범한 세탁에서 또 뜨면 서비스 영역이고, 요약은 준비돼 있어요.",
+nextStill:"안전하게 한 번 더: 위 호스·밸브·세탁물 항목을 새 눈으로 다시 보고, 세제 없이 짧은 배수·탈수나 헹굼·탈수를 해보세요. 같은 코드가 또 뜨면 재시작을 멈추고 아래 요약을 복사해 서비스를 부르세요.",
+nextWorse:"여기서 멈추세요. 마른 손으로 안전하게 닿으면 플러그를 뽑고 급수 밸브 둘 다 잠그세요. 수건을 깔고 콘센트 근처 젖은 바닥에 사람·반려동물이 가지 않게 한 뒤 자격 있는 기사(또는 집주인)를 지금 부르세요. 기록은 기사님 몫으로 저장됐어요.",
+timerDrain:"배수 지켜보기 — 확인 후 비워지는 데 이만큼 주세요.",timerFill:"급수 지켜보기 — 이제 물이 꾸준히 들어와야 해요.",
+timerBalance:"멈춤 시간 — 드럼이 완전히 멈춘 뒤 열어 재배치하세요.",timerDoor:"잠금 해제 대기 — 절대 힘으로 열지 마세요.",
+timerDooropen:"잠금 해제 대기 — 대부분 드럼이 멈춘 뒤 1~3분이면 풀려요.",timerSuds:"거품 가라앉히기 — 헹굼만 돌리기 전 거품을 죽이세요.",
+timerOverflow:"넘침 지켜보기 — 밸브를 잠그면 새 물이 들어오면 안 돼요.",timerMotor:"휴식 시간 — 플러그 뽑고 세탁물 줄인 상태로. 이후 재시도는 한 번만.",
+timerSensor:"전원 리셋 대기 — 뽑아두고, 이후 재시도는 한 번만.",timerSmell:"환기 시간 — 문/뚜껑 열고 세제통 빼서 숨 쉬게 하세요.",
+timerGeneric:"전원 리셋 대기 — 뽑아두고, 이후 재시도는 한 번만.",
+typeNoteFront:"드럼식 메모: ",typeNoteTop:"통돌이 메모: ",
+sumTitle:"Washer Error SOS — 서비스 요약",sumWasher:"세탁기",sumCode:"코드/증상",sumStage:"발생 시점",sumChecks:"확인한 것",sumFlags:"함께 관찰",sumResult:"결과",sumNone:"아직 없음",sumNotTried:"아직 시도 안 함",sumModelMissing:"모델번호 미저장"}
+};
+</script>
+<script>
+/* Category templates: owner-level checks only. No disassembly, no part diagnosis. */
+var CAT={
+drain:{icon:"🌀",mins:3,tag:"check",
+ en:{name:"Not draining",do:"Pause the cycle. Look behind the washer: is the drain hose kinked, crushed, or pushed too far into the standpipe?",
+ dont:"Don't open the door/lid against standing water, and don't yank the hose out while the tub is full.",
+ steps:["Pause/cancel. If water is visible, keep the door closed.","Check the drain hose behind the machine — straighten kinks, make sure it isn't sealed airtight into the standpipe.","If your manual shows a user pump filter (front-loaders, small lower panel): power off, let hot water cool, shallow pan + towel down, drain via the small hose first, then check the filter for coins/socks.","Plug back in and run Drain & Spin only. Watch the hose end — water should flow out in a strong stream."],
+ front:"Your pump filter (if the manual shows one) is behind the small lower-front panel. Drain the little hose into a pan first — expect more water than you think.",
+ top:"Top-loaders usually have no user pump filter. Focus on the hose behind the machine and check pockets/socks haven't slipped over the tub edge."},
+ ko:{name:"배수 안 됨",do:"사이클을 멈추세요. 세탁기 뒤 배수 호스가 꺾였거나 눌렸거나 배수구에 너무 깊이 들어갔는지 보세요.",
+ dont:"고인 물이 있는데 문을 열지 말고, 통이 찬 상태에서 호스를 잡아빼지 마세요.",
+ steps:["일시정지/취소. 물이 보이면 문은 닫아두세요.","뒤쪽 배수 호스 확인 — 꺾임 펴고, 배수구에 공기 안 통하게 밀봉되지 않았는지 보세요.","설명서에 사용자용 펌프 필터가 있으면(드럼식 하단 작은 패널): 전원 끄고 뜨거운 물이 식은 뒤, 얕은 그릇+수건 깔고 작은 호스로 먼저 빼낸 뒤 동전·양말이 있는지 보세요.","다시 꽂고 배수·탈수만 실행. 호스 끝에서 물이 세게 나오는지 보세요."],
+ front:"펌프 필터가 있다면(설명서 확인) 하단 앞쪽 작은 패널 뒤에 있어요. 작은 호스로 그릇에 먼저 빼세요 — 생각보다 물이 많이 나와요.",
+ top:"통돌이는 보통 사용자용 펌프 필터가 없어요. 뒤쪽 호스와, 양말이 통 가장자리 너머로 넘어가지 않았는지를 보세요."}},
+fill:{icon:"🚰",mins:2,tag:"check",
+ en:{name:"Not filling",do:"Check both water valves behind the washer — hot and cold fully open — and that no hose is kinked.",
+ dont:"Don't run cycle after cycle dry, and don't disconnect hoses under pressure.",
+ steps:["Pause. Confirm both supply valves are fully open (many washers need hot + cold connected even for cold washes).","Straighten any kinked inlet hose; check the house water is on (try a nearby faucet).","Make sure the drain hose isn't siphoning — its end should sit at the height your manual specifies, not sealed deep in the standpipe.","Restart one short cycle and listen/watch for steady filling."],
+ front:"Watch the dispenser drawer: water should sheet through it, not pool or dribble from one corner. A clogged drawer comes out by hand for a rinse — no tools.",
+ top:"Inlet screens where hoses meet the machine: only if your manual shows them as user-cleanable, and only after closing both water valves with a towel ready — otherwise note slow fill for service."},
+ ko:{name:"급수 안 됨",do:"뒤쪽 급수 밸브 둘 다(냉·온수) 완전히 열렸는지, 호스가 꺾이지 않았는지 확인하세요.",
+ dont:"물 없이 사이클을 반복하지 말고, 압력 걸린 호스를 분리하지 마세요.",
+ steps:["일시정지. 급수 밸브 둘 다 완전히 열렸는지 확인하세요(냉수 세탁도 냉·온수 연결이 필요한 모델이 많아요).","꺾인 급수 호스 펴고, 집 물이 나오는지 가까운 수도꼭지로 확인하세요.","배수 호스가 사이펀으로 물을 빼가지 않는지 — 끝 높이는 설명서대로, 배수구에 깊이 밀봉 금지.","짧은 사이클 한 번 다시 돌려 꾸준히 차는지 보세요."],
+ front:"세제 서랍을 보세요: 물이 고루 흘러야지 한쪽 구석에서 졸졸 새면 안 돼요. 막힌 서랍은 손으로 빼서 헹굴 수 있어요 — 도구 불필요.",
+ top:"호스 연결부 거름망은 설명서에 사용자 청소가 있을 때만, 급수 밸브 둘 다 먼저 잠그고 수건을 준비한 뒤 보세요. 아니면 급수가 느리다고 메모해 서비스를 부르세요."}},
+balance:{icon:"⚖️",mins:1,tag:"check",
+ en:{name:"Shaking / unbalanced",do:"Let it stop on its own, wait for the unlock, then untangle and spread the load evenly around the drum.",
+ dont:"Don't hold the machine down, sit on it, or force a spin with one heavy item (a single bath mat is a classic).",
+ steps:["Wait for the drum to stop and the door/lid to unlock by itself.","Untangle sleeves and sheets; spread items evenly. One heavy item alone? Add a couple of towels to balance it.","Push each top corner: the washer shouldn't rock. All four feet firmly down; a new machine still on its shipping bolts will bang violently — check the manual.","Run Spin only. A normal mixed load should reach full spin without walking across the floor."],
+ front:"Front-loaders spin fastest, so one soaked hoodie balled in a sheet is enough. Break up the ball and re-spread around the drum wall.",
+ top:"Spread items around the agitator/impeller like a donut, not piled on one side. Waterproof items trap water — wash them with towels, never alone."},
+ ko:{name:"흔들림 / 불균형",do:"스스로 멈추게 두고 잠금이 풀리면, 엉킨 세탁물을 풀어 드럼 둘레에 고르게 펴세요.",
+ dont:"기계를 눌러 잡거나 올라타지 말고, 무거운 것 하나만으로 탈수를 강행하지 마세요(발매트 하나가 대표적이에요).",
+ steps:["드럼이 멈추고 문 잠금이 스스로 풀릴 때까지 기다리세요.","소매·시트 엉킴 풀고 고르게 펴세요. 무거운 것 하나뿐이면 수건 몇 장을 더해 균형을 맞추세요.","위쪽 모서리를 눌러보세요: 흔들리면 안 돼요. 네 발이 단단히 닿아야 하고, 새 기계의 운송 볼트가 남아 있으면 심하게 쿵쿵거려요 — 설명서 확인.","탈수만 실행. 평범한 혼합 세탁은 바닥을 걸어 다니지 않고 최고 탈수까지 가야 해요."],
+ front:"드럼식은 탈수가 가장 빨라서, 시트에 뭉친 젖은 후디 하나로도 충분해요. 뭉치를 풀어 드럼 벽 둘레에 다시 펴세요.",
+ top:"날개·봉 둘레에 도넛처럼 펴세요, 한쪽에 쌓지 말고요. 방수 제품은 물을 가둬요 — 혼자 말고 수건과 함께 빨아요."}},
+door:{icon:"🚪",mins:1,tag:"check",
+ en:{name:"Door / lid won't lock",do:"Open it fully, clear any fabric caught in the seal or latch, then close firmly in one motion.",
+ dont:"Don't slam it, pry it, or bypass the lock — the washer won't (and shouldn't) spin unlocked.",
+ steps:["Open fully. Check the seal/latch area for trapped clothing, strings, or detergent crust.","Make sure the drum isn't overpacked against the door.","Close firmly once and press Start. Listen for the lock click.","If it clicks but the code returns, note that for service — the lock itself may need a technician."],
+ front:"Run a finger (machine off) around the gasket fold — a sock or bra wire hiding there stops the door seating flat.",
+ top:"Check the lid strike and the little latch hole for lint, a coin, or detergent crust. Wipe, don't poke with tools."},
+ ko:{name:"문/뚜껑 잠금 안 됨",do:"완전히 열고 패킹이나 걸쇠에 낀 옷감을 치운 뒤, 한 번에 단단히 닫으세요.",
+ dont:"쾅 닫거나 비집어 열거나 잠금을 우회하지 마세요 — 잠기지 않으면 탈수하면 안 돼요.",
+ steps:["완전히 여세요. 패킹·걸쇠에 낀 옷, 끈, 세제 찌꺼기가 있는지 보세요.","세탁물이 문 쪽으로 과하게 밀려 있지 않은지 확인하세요.","한 번 단단히 닫고 시작을 누르세요. 잠금 클릭 소리를 들으세요.","클릭은 나는데 코드가 또 뜨면 메모해두세요 — 잠금 장치 자체는 기사가 봐야 할 수 있어요."],
+ front:"전원을 끄고 패킹 접힌 부분을 손가락으로 훑어보세요 — 숨은 양말이나 브래지어 와이어가 문을 평평하게 못 닫게 해요.",
+ top:"뚜껑 걸쇠와 작은 잠금 구멍에 보풀·동전·세제 찌꺼기가 있는지 보세요. 도구로 찌르지 말고 닦아내세요."}},
+dooropen:{icon:"🔓",mins:3,tag:"watch",
+ en:{name:"Door / lid won't open",do:"Cancel the cycle and wait. Most locks release 1–3 minutes after the drum fully stops — and never while water sits above the door line.",
+ dont:"Don't pry, pull hard, or reach for a manual release unless your manual shows one for owners. Forcing it breaks the lock you need.",
+ steps:["Cancel/power off. Start the wait timer — patience fixes most of these.","Check for Child Lock (CL or a padlock icon): hold the button combo your panel/manual shows to release it.","If water is visible above the door bottom, it must drain first — run Drain & Spin, or use the manual's owner drain steps.","Still locked after the wait, no water, no child lock? That's service — note whether you hear clicking."],
+ front:"A front door under water pressure is doing its job. Drain first (Drain & Spin or the manual's filter-hose drain), then wait for the click.",
+ top:"Top lids usually release once the tub stops and drains. If it clicks repeatedly but won't lift, stop — that's a lock a technician should see."},
+ ko:{name:"문/뚜껑이 안 열림",do:"사이클을 취소하고 기다리세요. 대부분 드럼이 완전히 멈춘 뒤 1~3분이면 풀리고, 문 높이 위로 물이 있으면 절대 안 풀려요.",
+ dont:"비집거나 세게 당기지 말고, 설명서에 사용자용 수동 해제가 있을 때만 쓰세요. 힘으로 열면 필요한 잠금장치가 부서져요.",
+ steps:["취소/전원 끄기. 대기 타이머를 시작하세요 — 대부분 기다리면 풀려요.","아동 잠금(CL 또는 자물쇠 아이콘) 확인: 패널·설명서의 버튼 조합을 길게 눌러 해제하세요.","문 아래쪽 위로 물이 보이면 먼저 빼야 해요 — 배수·탈수를 돌리거나 설명서의 사용자 배수 순서를 쓰세요.","기다려도 잠기고, 물도 없고, 아동 잠금도 아니면 서비스 영역이에요 — 클릭 소리가 나는지 적어두세요."],
+ front:"물 압력을 받는 앞문은 제 일을 하는 거예요. 먼저 빼고(배수·탈수 또는 설명서의 필터 호스 배수), 클릭을 기다리세요.",
+ top:"통돌이 뚜껑은 보통 통이 멈추고 빠지면 풀려요. 클릭만 반복되고 안 들리면 멈추세요 — 기사가 봐야 할 잠금이에요."}},
+suds:{icon:"🫧",mins:5,tag:"check",
+ en:{name:"Too many suds",do:"Pause and let the foam settle. Then run Rinse & Spin with no detergent at all.",
+ dont:"Don't add more detergent, fabric softener, or vinegar hacks mid-foam — and never non-HE detergent in an HE machine.",
+ steps:["Pause. Look through the door: foam filling the drum means too much or wrong detergent.","Let it settle with the timer below.","Run Rinse & Spin, no detergent. Repeat once if foam is still thick.","Next loads: HE detergent only, measured to the line — usually far less than you think."],
+ front:"Front-loaders use so little water that a full cap can foam for hours. Two tablespoons of HE is a normal load for many models — check your manual.",
+ top:"HE top-loaders also sip water. If yours has a deep-fill option, suds clear faster with more water — but the fix is still less detergent next time."},
+ ko:{name:"거품 과다",do:"멈추고 거품을 가라앉히세요. 그다음 세제 없이 헹굼·탈수만 돌리세요.",
+ dont:"거품 중에 세제·섬유유연제·식초 요법을 더하지 말고, HE 기계에 일반 세제를 쓰지 마세요.",
+ steps:["일시정지. 문으로 보세요: 드럼 가득 거품이면 세제가 많거나 종류가 틀린 거예요.","아래 타이머로 가라앉히세요.","세제 없이 헹굼·탈수 실행. 거품이 여전히 두꺼우면 한 번 더.","다음부터: HE 세제만, 눈금만큼만 — 보통 생각보다 훨씬 적어요."],
+ front:"드럼식은 물을 적게 써서 한 컵 가득이면 몇 시간 거품이 가요. 많은 모델에서 HE 두 큰술이면 보통 세탁이에요 — 설명서 확인.",
+ top:"HE 통돌이도 물을 아껴 써요. 깊은 급수 옵션이 있으면 거품이 빨리 빠지지만, 진짜 해결은 다음번 세제를 줄이는 거예요."}},
+overflow:{icon:"🌊",mins:1,tag:"stop",
+ en:{name:"Leaking / overflow",do:"First move, always: close BOTH water valves and switch power off / unplug with dry hands if safely reachable. Do that before any reset or restart.",
+ dont:"Don't reset or restart it first, don't start another cycle to 'see if it happens again', and don't leave it filling unattended.",
+ steps:["Close hot + cold water valves AND turn power off (unplug with dry hands if safely reachable). Mop standing water away from outlets.","Look (don't reach inside): hose connections, door seal, dispenser drawer — where is water coming from?","Note whether water kept entering with the machine off — that points to a valve a technician should handle.","Keep valves closed and call for service with your notes. Don't run it again until it's checked."],
+ front:"Check the gasket fold and the dispenser drawer first — both leak down the front and both are owner-visible. A torn gasket is a technician job.",
+ top:"Top-load leaks often show at the back (hoses) or underneath. Note front/back/under for the technician — don't tip the machine to look."},
+ ko:{name:"물 샘 / 넘침",do:"첫 행동은 고정이에요: 급수 밸브 둘 다 잠그고, 마른 손으로 안전하게 닿으면 전원을 끄거나 플러그를 뽑으세요. 리셋·재시작보다 이게 먼저예요.",
+ dont:"먼저 리셋·재시작하지 말고, '또 그런지 보자'고 다시 돌리지 말고, 물 차는 걸 두고 자리를 비우지 마세요.",
+ steps:["냉·온수 밸브 잠그기 + 전원 끄기(마른 손으로 안전하게 닿으면 플러그 뽑기). 고인 물은 콘센트에서 멀리 닦으세요.","손 넣지 말고 눈으로: 호스 연결부, 문 패킹, 세제 서랍 — 어디서 새나요?","꺼진 상태에서도 물이 계속 들어왔는지 적어두세요 — 밸브 문제라 기사가 봐야 해요.","밸브 잠근 채 메모와 함께 서비스를 부르세요. 점검 전엔 다시 돌리지 마세요."],
+ front:"패킹 접힌 부분과 세제 서랍을 먼저 보세요 — 둘 다 앞쪽으로 새고 눈으로 확인돼요. 찢어진 패킹은 기사 몫이에요.",
+ top:"통돌이 누수는 뒤쪽(호스)이나 아래쪽에 나타나는 경우가 많아요. 앞/뒤/아래 중 어디인지 적어두고, 보려고 기계를 기울이지 마세요."}},
+motor:{icon:"🔌",mins:5,tag:"watch",
+ en:{name:"Drum won't turn / spin",do:"Cancel, unplug, and let it rest with the timer below. Reduce an overloaded drum once it unlocks normally.",
+ dont:"Don't force the drum by hand against resistance, and don't keep restarting it back-to-back.",
+ steps:["Cancel and unplug. Wait out the rest timer — overloads and heat need it.","When it unlocks on its own, remove part of an oversized load; check for an obvious trapped item you can see.","Plug in and try one short Spin with the smaller load.","Same code on a small load = stop and call for service. Note any grinding or humming."],
+ front:"A front drum should turn smoothly by hand (empty, off, unlocked) with slight resistance. Scraping or a trapped clunk is service information — write it down.",
+ top:"Check nothing is wedged between agitator/impeller and tub wall that you can simply lift out. Anything requiring tools is a technician's."},
+ ko:{name:"드럼이 안 돌아감 / 탈수 안 됨",do:"취소하고 플러그를 뽑은 뒤 아래 타이머만큼 쉬게 하세요. 정상적으로 열리면 과한 세탁물을 줄이세요.",
+ dont:"저항 있는데 드럼을 손으로 억지로 돌리지 말고, 연달아 재시작하지 마세요.",
+ steps:["취소 후 플러그 뽑기. 휴식 타이머를 다 기다리세요 — 과부하와 열이 식어야 해요.","스스로 열리면 세탁물을 일부 덜어내고, 눈에 보이는 낀 물건이 있는지 보세요.","꽂고 줄어든 세탁물로 짧은 탈수 한 번 시도하세요.","적은 세탁물에서도 같은 코드면 멈추고 서비스를 부르세요. 갈리는 소리·웅웅거림을 적어두세요."],
+ front:"드럼은 비우고 끄고 열린 상태에서 손으로 부드럽게 돌아야 해요(약간의 저항은 정상). 긁히는 소리나 걸리는 느낌은 기사에게 줄 정보예요 — 적어두세요.",
+ top:"날개·봉과 통 벽 사이에 그냥 들어낼 수 있는 게 끼었는지 보세요. 도구가 필요한 건 기사 몫이에요."}},
+sensor:{icon:"📟",mins:2,tag:"watch",
+ en:{name:"Sensor / control code",do:"Cancel, unplug for the timer below, then one retry on a short cycle. Note exactly when the code returns.",
+ dont:"Don't open panels, reseat wires, or run a heated cycle if there's any burning or electrical smell.",
+ steps:["Cancel and unplug. Wait out the reset timer.","Check the obvious owners' items: valves open, hoses unkinked, load not oversized, door/lid fully closed.","Plug in, run one short cycle, and watch which stage brings the code back (fill / wash / drain / spin).","Returns at the same stage? Stop — that's the detail that makes the service visit one trip instead of two."],
+ front:"Water-level sensing on front-loaders depends on the drain path being clear — if drain checks above are clean and it still codes, it's service.",
+ top:"On top-loaders, an oversized load pressing the lid or a suds-heavy tub can trip sensing. One smaller, no-detergent retry tells you a lot."},
+ ko:{name:"센서 / 제어 코드",do:"취소하고 아래 타이머만큼 플러그를 뽑은 뒤, 짧은 사이클로 한 번만 재시도하세요. 코드가 정확히 언제 돌아오는지 적어두세요.",
+ dont:"패널을 열거나 배선을 만지지 말고, 타는 냄새·전기 냄새가 있으면 가열 사이클을 돌리지 마세요.",
+ steps:["취소 후 플러그 뽑기. 리셋 타이머를 다 기다리세요.","사용자 확인 항목 점검: 밸브 열림, 호스 꺾임 없음, 세탁물 과다 아님, 문/뚜껑 완전히 닫힘.","꽂고 짧은 사이클 한 번 돌리며 어느 단계(급수/세탁/배수/탈수)에서 코드가 돌아오는지 보세요.","같은 단계에서 또 뜨면 멈추세요 — 그 디테일이 서비스 방문을 두 번에서 한 번으로 줄여줘요."],
+ front:"드럼식 수위 감지는 배수 경로가 막히지 않아야 해요 — 배수 확인이 깨끗한데도 코드가 뜨면 서비스 영역이에요.",
+ top:"통돌이는 뚜껑을 누르는 과한 세탁물이나 거품 많은 통이 감지를 건드릴 수 있어요. 적게, 세제 없이 한 번 재시도하면 많이 알 수 있어요."}},
+smell:{icon:"👃",mins:5,tag:"check",
+ en:{name:"Smells musty / off",do:"First: musty or burning? Burning/electrical smell = stop, unplug with dry hands, call a pro. Musty = moisture living in seals and the dispenser.",
+ dont:"Don't mask it with scent beads or extra detergent — that feeds the film that causes the smell.",
+ steps:["Open the door/lid and pull the dispenser drawer out. Air it with the timer below.","Wipe the gasket fold (front) or lid underside + tub rim (top) with a cloth; check for trapped socks and grey film.","Run the machine's Clean cycle (or hottest empty cycle your manual allows) with a washer cleaner or as the manual directs.","Habits that keep it gone: door/lid ajar between loads, HE detergent measured small, drawer left cracked open."],
+ front:"The gasket fold is the usual home of the smell. Wipe it dry after the last load of the day and leave the door cracked — that one habit beats any product.",
+ top:"Top-loaders hide film under the tub rim and in the dispenser. Leave the lid up between loads and don't let wet laundry sit overnight."},
+ ko:{name:"퀴퀴한 냄새",do:"먼저 구분하세요: 곰팡이 냄새인가요, 타는 냄새인가요? 타는 냄새·전기 냄새면 멈추고 마른 손으로 플러그를 뽑아 전문가를 부르세요. 퀴퀴하면 패킹과 세제통에 습기가 사는 거예요.",
+ dont:"향기 비즈나 세제를 더 넣어 가리지 마세요 — 냄새의 원인인 막을 더 먹이는 거예요.",
+ steps:["문/뚜껑을 열고 세제 서랍을 빼세요. 아래 타이머만큼 환기하세요.","패킹 접힌 부분(드럼식) 또는 뚜껑 아래·통 가장자리(통돌이)를 천으로 닦고, 숨은 양말과 회색 막을 확인하세요.","통세척 사이클(또는 설명서가 허용하는 가장 뜨거운 빈 사이클)을 세탁조 클리너나 설명서대로 돌리세요.","사라지게 유지하는 습관: 세탁 사이 문/뚜껑 열어두기, HE 세제 적게, 서랍 살짝 열어두기."],
+ front:"냄새의 단골 집은 패킹 접힌 부분이에요. 하루 마지막 세탁 뒤 닦아 말리고 문을 살짝 열어두세요 — 그 습관 하나가 어떤 제품보다 나아요.",
+ top:"통돌이는 통 가장자리 아래와 세제통에 막이 숨어요. 세탁 사이 뚜껑을 열어두고, 젖은 빨래를 밤새 두지 마세요."}}
+};
+
+var SYMPTOMS=[
+ {cat:"drain",danger:false,icon:'<path d="M4 14c2.5-2 5 2 7.5 0S16.5 12 20 14" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 19c2.5-2 5 2 7.5 0S16.5 17 20 19" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 3v7M8.5 7L12 10.5L15.5 7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  en:{t:"Won't drain",s:"Water sitting in the drum"},ko:{t:"물이 안 빠져요",s:"드럼에 물이 고여 있어요"}},
+ {cat:"motor",danger:false,icon:'<circle cx="12" cy="12" r="7.5" stroke-width="2" fill="none"/><path d="M12 4.5v3M19.5 12h-3" stroke-width="2" stroke-linecap="round"/><path d="M5 5l3 3" stroke-width="2.4" stroke-linecap="round"/>',
+  en:{t:"Won't spin / turn",s:"Hums, clicks, or just sits"},ko:{t:"안 돌아가요",s:"웅웅거리거나 멈춰 있어요"}},
+ {cat:"overflow",danger:true,icon:'<path d="M12 3.5c3.5 4.2 6 7.3 6 10.3a6 6 0 1 1-12 0c0-3 2.5-6.1 6-10.3Z" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M9.5 14a2.6 2.6 0 0 0 2.5 2.7" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  en:{t:"Leaking water",s:"Puddle, drip, or overflow"},ko:{t:"물이 새요",s:"웅덩이·방울·넘침"}},
+ {cat:"balance",danger:false,icon:'<rect x="5" y="4" width="14" height="16" rx="2.5" stroke-width="2" fill="none"/><path d="M2.5 8l-1 2M21.5 8l1 2M2.5 16l-1-2M21.5 16l1-2" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="4" stroke-width="2" fill="none"/>',
+  en:{t:"Shaking / banging",s:"Walking across the floor"},ko:{t:"흔들리고 쿵쿵거려요",s:"바닥을 걸어 다녀요"}},
+ {cat:"smell",danger:false,icon:'<path d="M7 20c-2-3 2-4.5 0-7.5S5 8 7 5M12.5 20c-2-3 2-4.5 0-7.5s-2-4.5 0-7.5M18 20c-2-3 2-4.5 0-7.5s-2-4.5 0-7.5" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  en:{t:"Smells off",s:"Musty — or burning?"},ko:{t:"냄새가 나요",s:"퀴퀴한지, 타는 냄새인지"}},
+ {cat:"dooropen",danger:false,icon:'<rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke-width="2" fill="none"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/>',
+  en:{t:"Door won't open",s:"Locked with laundry inside"},ko:{t:"문이 안 열려요",s:"빨래가 안에 잠겼어요"}},
+ {cat:"fill",danger:false,icon:'<path d="M5 5h9a4 4 0 0 1 4 4v1" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 13.5c1.2 1.5 2 2.6 2 3.7a2 2 0 1 1-4 0c0-1.1.8-2.2 2-3.7Z" stroke-width="1.8" fill="none"/><path d="M5 9v11" stroke-width="2" stroke-linecap="round"/>',
+  en:{t:"Won't fill",s:"Dry drum, cycle waiting"},ko:{t:"물이 안 들어와요",s:"마른 드럼, 사이클 대기 중"}},
+ {cat:"suds",danger:false,icon:'<circle cx="8" cy="15" r="4.5" stroke-width="2" fill="none"/><circle cx="16.5" cy="10" r="3.2" stroke-width="2" fill="none"/><circle cx="17" cy="17.5" r="2.4" stroke-width="2" fill="none"/><circle cx="6.5" cy="7" r="1.8" stroke-width="2" fill="none"/>',
+  en:{t:"Foam everywhere",s:"Suds filling the drum"},ko:{t:"거품이 넘쳐요",s:"드럼 가득 거품"}}
+];
+</script>
+<script>
+var BRANDS=["LG","Samsung","Whirlpool","GE","Maytag","Frigidaire"];
+/* code, category, meaning en, meaning ko — common NA codes; manual is final word */
+var CODES={
+LG:[["OE","drain","Water isn't draining out","물이 빠지지 않아요"],["IE","fill","Water isn't coming in fast enough","물이 충분히 들어오지 않아요"],
+["UE","balance","Load is unbalanced for spin","탈수하기엔 세탁물이 한쪽으로 쏠렸어요"],["dE","door","Door isn't closed/locked properly","문이 제대로 닫히거나 잠기지 않았어요"],
+["LE","motor","Drum can't turn — overload or something stuck","드럼이 못 돌아요 — 과부하 또는 낀 물건"],["FE","overflow","Overflow — water level too high (overfill, not necessarily a leak)","넘침 — 수위가 너무 높아요 (과다 급수, 누수와는 달라요)"],
+["PE","sensor","Water-level (pressure) sensing problem","수위(압력) 감지 문제예요"],["tE","sensor","Temperature/heating sensing problem on most models — some older documents list it as a control error, so check your manual","대부분 모델은 온도·가열 감지 문제예요 — 일부 구형 문서는 제어 오류로 표기하니 설명서를 확인하세요"],
+["CL","dooropen","Child Lock is on — not a fault. Hold the Child Lock button combo your panel/manual shows to release it.","아동 잠금이 켜진 거예요 — 고장이 아니에요. 패널·설명서의 아동 잠금 버튼 조합을 길게 눌러 해제하세요.","Child Lock on","아동 잠금 켜짐"],["PF","sensor","Power was interrupted mid-cycle","사이클 중 전원이 끊겼어요"]],
+Samsung:[["5C","drain","Water isn't draining (also 5E / nd)","물이 빠지지 않아요 (5E·nd도 같아요)"],["4C","fill","Water isn't being supplied properly (also 4E / nF)","물이 제대로 공급되지 않아요 (4E·nF도 같아요)"],
+["Ub","balance","Load is unbalanced (also UE / Ur)","세탁물이 한쪽으로 쏠렸어요 (UE·Ur도 같아요)"],["dC","door","Model-dependent: door not closed/locked on some models, unbalanced load (dc) on others — if it appeared during spin, treat balance as likely too","모델 따라 갈려요: 어떤 모델은 문 닫힘/잠금, 다른 모델은 불균형(dc)이에요 — 탈수 중에 떴다면 불균형도 의심하세요","Door — or balance?","문 — 또는 불균형?"],
+["LC","overflow","Water-level / leak family (also LE, LC1) — Samsung groups LC, 1C, 1E and LE together on some models, so check your manual for which one yours means","수위·누수 계열이에요 (LE·LC1도 같아요) — Samsung은 모델에 따라 LC·1C·1E·LE를 한 묶음으로 보기도 하니 설명서로 확인하세요"],["Sud","suds","Too many suds detected","거품이 너무 많아요"],
+["3C","motor","Motor drive problem — drum can't turn properly","모터 구동 문제예요 — 드럼이 제대로 못 돌아요"],["1C","sensor","Water-level sensing — but on some models 1C sits in the same level/leak group as LC, so if there is any water where it shouldn't be, close the valves and power off first","수위 감지예요 — 다만 모델에 따라 LC와 같은 수위·누수 묶음이라, 물이 새는 흔적이 있으면 밸브 잠그고 전원부터 끄세요"],
+["HC","sensor","Heating problem on US models; some regional documents use HC for a water-temperature / swapped-hose problem — model and region decide, check your manual","미국 모델은 가열 문제예요. 일부 지역 문서는 급수 온도·호스 바뀜 문제로 안내해요 — 모델·지역 따라 다르니 설명서를 확인하세요"],["CL","dooropen","Child Lock is on — not a fault. Hold the Child Lock button combo your panel/manual shows to release it.","아동 잠금이 켜진 거예요 — 고장이 아니에요. 패널·설명서의 아동 잠금 버튼 조합을 길게 눌러 해제하세요.","Child Lock on","아동 잠금 켜짐"]],
+Whirlpool:[["F9E1","drain","Drain taking too long (older: F21 / Ld)","배수가 너무 오래 걸려요 (구형 F21·Ld)"],["F8E1","fill","Fill taking too long (also LF / Lo FL)","급수가 너무 오래 걸려요 (LF·Lo FL도 같아요)"],
+["F0E5","balance","Off-balance load (also uL)","세탁물 불균형이에요 (uL도 같아요)"],["F5E2","door","Lid/door won't lock (older: F22)","뚜껑/문이 잠기지 않아요 (구형 F22)"],
+["Sd","suds","Excess suds detected","거품 과다 감지"],["F8E3","overflow","Overflow — too much water or foam","넘침 — 물이나 거품이 너무 많아요"],
+["F7E1","motor","Motor speed sensing problem","모터 속도 감지 문제예요"],["F3E1","sensor","Sensor family — water-level (pressure) on many models, but numbering shifts by generation (newer docs: F3E2 pressure, F3E3 fill temperature), so confirm in your manual","센서 계열이에요 — 많은 모델은 수위(압력)이지만 세대마다 번호가 밀려요(신형 문서: F3E2 압력, F3E3 급수 온도). 설명서로 확인하세요"],
+["F5E3","dooropen","Lid/door lock problem — won't lock or won't unlock, depending on model","뚜껑/문 잠금 문제예요 — 모델에 따라 안 잠기거나 안 풀려요"],["F9E2","drain","Drain family — pump electrical problem in technical documents; not confirmed in official consumer guidance, so treat repeats as service","배수 계열이에요 — 기술문서상 펌프 전기 문제이나 공식 소비자 안내로는 미확인이라, 반복되면 서비스로 넘기세요","Drain family · unverified","배수 계열 · 미확인"]],
+GE:[["FE","overflow","Water reached a dangerous level — GE's stop-now display. Close the water valves, turn power off, and call for service","물이 위험 수위에 도달했어요 — GE의 즉시 중단 표시예요. 급수 밸브를 잠그고 전원을 끈 뒤 서비스를 부르세요"],
+["H2O","fill","Water supply problem (displayed as H2O SUPPLY; IE means the same on some models)","급수 문제예요 (표시는 H2O SUPPLY, 모델에 따라 IE도 같은 뜻)"],
+["Po","drain","Long drain — tub emptying too slowly (mainly top-load models from about 2015)","배수 지연 — 통이 너무 천천히 비워져요 (주로 2015년 이후 통돌이)"],
+["UE","balance","Unbalanced load","세탁물 불균형이에요"],
+["dE","door","Lid opened / not closed (also E2)","뚜껑이 열렸거나 안 닫혔어요 (E2도 같아요)"],
+["CAnCELEd","door","Cycle was cancelled — often the lid was opened or the cycle was stopped; not always a fault","사이클이 취소됐어요 — 뚜껑을 열었거나 중단한 경우가 많고, 항상 고장은 아니에요","Cycle cancelled","사이클 취소됨"]],
+Maytag:[["F9E1","drain","Water taking too long to drain (older: F21 / Ld)","배수가 너무 오래 걸려요 (구형 F21·Ld)"],["F8E1","fill","Not enough water coming in (also LF / Lo FL)","물이 충분히 들어오지 않아요 (LF·Lo FL도 같아요)"],
+["uL","balance","Off-balance load (also F0E5 / OFb)","세탁물 불균형이에요 (F0E5·OFb도 같아요)"],["F5E2","door","Door/lid won't lock (older: F22)","문/뚜껑이 잠기지 않아요 (구형 F22)"],
+["Sud","suds","Too much foam (also Sd)","거품이 너무 많아요 (Sd도 같아요)"],["F8E3","overflow","Overflow — too much water or foam","넘침 — 물이나 거품이 너무 많아요"],
+["F7E1","motor","Motor speed sensing problem","모터 속도 감지 문제예요"],["F3E1","sensor","Sensor family — water-level (pressure) on many models, but numbering shifts by generation (newer docs: F3E2 pressure, F3E3 fill temperature), so confirm in your manual","센서 계열이에요 — 많은 모델은 수위(압력)이지만 세대마다 번호가 밀려요(신형 문서: F3E2 압력, F3E3 급수 온도). 설명서로 확인하세요"],
+["F5E3","dooropen","Door/lid lock problem — won't lock or won't unlock, depending on model","문/뚜껑 잠금 문제예요 — 모델에 따라 안 잠기거나 안 풀려요"]],
+Frigidaire:[["E21","drain","Water isn't draining properly","물이 제대로 빠지지 않아요"],["E11","fill","Fill taking too long","급수가 너무 오래 걸려요"],
+["E41","door","Control thinks the door is open","제어부가 문이 열린 것으로 봐요"],["E42","door","Door lock problem in some documents — meaning varies by model/product line and is unverified in official consumer guidance, so your manual decides","일부 문서에서는 문 잠금 문제예요 — 모델·제품군마다 의미가 갈리고 공식 소비자 안내로는 미확인이라 설명서가 기준이에요","Door lock? · unverified","문 잠금? · 미확인"],
+["E31","sensor","Water-level (pressure) sensing problem","수위(압력) 감지 문제예요"],["E57","motor","Motor current problem (inverter/phase overcurrent in technical documents) — service territory, not an owner fix","모터 전류 문제예요 (기술문서상 인버터·위상 과전류) — 사용자 수리가 아니라 서비스 영역이에요"],
+["E23","drain","Drain pump relay / wiring problem in technical documents — not a clogged filter, and not an owner fix","기술문서상 배수 펌프 릴레이·배선 문제예요 — 필터 막힘이 아니고 사용자 수리도 아니에요","Relay/wiring · service","릴레이·배선 · 서비스"]]
+};
+var ALIAS={LG:{E03:"OE",E21:"OE",E02:"IE",E10:"IE",DE1:"dE",DE2:"dE",E01:"dE",E04:"FE",E12:"FE",UB:"UE"},
+Samsung:{"5E":"5C",ND:"5C",SC:"5C","4E":"4C",NF:"4C",UE:"Ub",UR:"Ub",U6:"Ub",LE:"LC",LC1:"LC",SD:"Sud",SUD:"Sud",OE:"LC",OC:"LC"},
+Whirlpool:{F21:"F9E1",LD:"F9E1",DRN:"F9E1",LF:"F8E1",LOFL:"F8E1",F20:"F8E1",UL:"F0E5",OFB:"F0E5",F22:"F5E2",LDL:"F5E2",SUD:"Sd",F0E2:"Sd"},
+GE:{E2:"dE",LID:"dE",IE:"H2O",H2OSUPPLY:"H2O",CANCELED:"CAnCELEd",CANCELLED:"CAnCELEd"},
+Maytag:{F21:"F9E1",LD:"F9E1",DRN:"F9E1",LF:"F8E1",LOFL:"F8E1",F20:"F8E1",F0E5:"uL",OFB:"uL",F22:"F5E2",SD:"Sud",F0E2:"Sd"},
+Frigidaire:{E13:"E11",E43:"E42"}};
+
+/* Scope per brand: what this list does and does not cover. Manual is final. */
+var BRAND_SCOPE={
+LG:{en:"Common North American LG front- and top-load codes. dE wording differs by type; CL release buttons differ by model.",
+    ko:"북미 LG 드럼식·통돌이 대표 코드예요. dE는 타입마다 표현이 다르고, CL 해제 버튼은 모델마다 달라요."},
+Samsung:{en:"Common North American Samsung codes. LC/1C overlap and dC (door vs balance) depend on the model — the note on each code says so.",
+    ko:"북미 Samsung 대표 코드예요. LC/1C 겹침과 dC(문 vs 불균형)는 모델 따라 갈려서 코드마다 표시했어요."},
+Whirlpool:{en:"F-code generation matters: sensor numbering (F3E1/F3E2/F3E3) shifts between generations. Older aliases like F21/F22 are shown in each code.",
+    ko:"F코드 세대가 중요해요: 센서 번호(F3E1/F3E2/F3E3)가 세대마다 밀려요. F21·F22 같은 구형 표기는 코드마다 적어뒀어요."},
+GE:{en:"Core displays for GE electronic-control washers (about 2017 and newer; Po mainly top-load from about 2015). Older Ld/LF/UL/Sd displays could not be confirmed in GE's official consumer guidance, so they are not listed — check your manual if you see one.",
+    ko:"GE 전자제어 세탁기(약 2017년 이후, Po는 주로 2015년 이후 통돌이)의 핵심 표시예요. 구형 Ld·LF·UL·Sd는 GE 공식 소비자 안내에서 확인 못 해 목록에서 뺐어요 — 보이면 설명서를 확인하세요."},
+Maytag:{en:"F-code generation matters, same as Whirlpool: sensor numbering shifts between generations, and Maytag itself notes a model may not use every code.",
+    ko:"Whirlpool과 마찬가지로 F코드 세대가 중요해요: 센서 번호가 세대마다 밀리고, Maytag도 모델마다 없는 코드가 있다고 안내해요."},
+Frigidaire:{en:"E21-style codes are mainly technician/datasheet codes. Top-load consumer displays (E1 fill, E2 drain, E3 lid, E4 balance, E5 level, F2 suds) are a different system — if you see those, your manual is the source.",
+    ko:"E21 같은 코드는 주로 기술자·데이터시트 코드예요. 통돌이 소비자 표시(E1 급수, E2 배수, E3 뚜껑, E4 불균형, E5 수평, F2 거품)는 다른 체계라, 그게 보이면 설명서가 기준이에요."}};
+/* Per-code overrides where the category template would mislead. */
+var CODE_OVR={
+"Frigidaire|E23":{tag:"stop",excludeQuiz:true,
+ en:{note:"E23 means the drain pump relay/wiring in technical documents. Cleaning a filter does not fix a relay — skip the filter steps and go to service.",
+     do:"Cancel the cycle. If water is leaking or near outlets, close both water valves and unplug with dry hands if safely reachable.",
+     dont:"Don't open panels, touch wiring, or keep restarting it hoping the pump catches.",
+     steps:["Cancel/power off. Note the stage when E23 appeared and whether water is standing in the drum.","Outside check only: drain hose kinked or crushed behind the machine? Straighten it if so — that is the only owner check here.","Copy the service summary below and call the service center. Tell them E23 — relay/wiring is their job, not yours."]},
+ ko:{note:"E23은 기술문서상 배수 펌프 릴레이·배선 문제예요. 필터를 청소해도 릴레이는 안 고쳐져요 — 필터 단계를 건너뛰고 서비스로 가세요.",
+     do:"사이클을 취소하세요. 물이 새거나 콘센트 근처면 급수 밸브 둘 다 잠그고 마른 손으로 안전하게 닿으면 플러그를 뽑으세요.",
+     dont:"패널을 열거나 배선을 만지지 말고, 펌프가 잡히길 바라며 재시작을 반복하지 마세요.",
+     steps:["취소/전원 끄기. E23이 뜬 단계와 드럼에 물이 고였는지 적어두세요.","외부 확인만: 뒤쪽 배수 호스가 꺾이거나 눌렸나요? 그렇다면 펴세요 — 사용자 확인은 여기까지예요.","아래 서비스 요약을 복사해 서비스센터에 전화하세요. E23이라고 말하면 돼요 — 릴레이·배선은 기사 몫이에요."]}},
+"Frigidaire|E42":{tag:"watch",excludeQuiz:true,
+ en:{note:"Unverified: E42 is listed as a door-lock problem in some documents, but the meaning varies by model/product line and official consumer guidance does not confirm it. Your manual decides.",
+     do:"Open the door fully, clear fabric from the seal/latch, close firmly once — then check your manual for E42 on your exact model.",
+     dont:"Don't force, pry, or bypass the lock, and don't keep restarting it.",
+     steps:["Clear the seal/latch area and close the door firmly once.","Look up E42 in the manual for your exact model number (door label).","Still showing, or the manual calls it a lock fault? Copy the summary below and call for service."]},
+ ko:{note:"미확인: E42는 일부 문서에서 문 잠금 문제로 나오지만 모델·제품군마다 의미가 갈리고 공식 소비자 안내로 확인되지 않았어요. 설명서가 기준이에요.",
+     do:"문을 완전히 열고 패킹·걸쇠의 옷감을 치운 뒤 한 번 단단히 닫으세요 — 그다음 정확한 모델 설명서에서 E42를 확인하세요.",
+     dont:"힘으로 열거나 비집거나 잠금을 우회하지 말고, 재시작을 반복하지 마세요.",
+     steps:["패킹·걸쇠 주변을 치우고 문을 한 번 단단히 닫으세요.","모델번호(문 라벨)에 맞는 설명서에서 E42를 찾아보세요.","계속 뜨거나 설명서가 잠금 고장이라고 하면, 아래 요약을 복사해 서비스를 부르세요."]}},
+"Whirlpool|F9E2":{tag:"watch",excludeQuiz:true,
+ en:{note:"Unverified in official consumer guidance: F9E2 is a drain-pump electrical code in technical documents. One outside hose check is fine; repeats mean service."},
+ ko:{note:"공식 소비자 안내로는 미확인: F9E2는 기술문서상 배수 펌프 전기 코드예요. 외부 호스 확인 한 번은 괜찮지만 반복되면 서비스예요."}},
+"GE|FE":{tag:"stop",
+ en:{note:"GE's own guidance for FE is: turn off water and power, then call for service. Do not run it again to test."},
+ ko:{note:"GE 공식 안내도 FE는 물과 전원을 끄고 서비스 호출이에요. 시험 삼아 다시 돌리지 마세요."}},
+"GE|CAnCELEd":{excludeQuiz:true,
+ en:{note:"CAnCELEd usually just reports that the cycle was cancelled (lid opened, cycle stopped). GE note: after this display appears, the controls may stay locked for about 4 minutes — wait it out before pressing buttons; no response in that window does not by itself mean a new fault. If it appears on its own mid-cycle again and again, that repeat is service information.",
+     do:"Wait about 4 minutes for the control lockout to clear, close the lid fully, then restart the cycle once, the way your manual describes.",
+     dont:"Don't keep restarting it load after load if it cancels by itself every time.",
+     steps:["Wait about 4 minutes — GE controls may stay locked that long after CAnCELEd appears.","Lid fully closed, nothing trapped in the latch. Restart one normal cycle and watch whether it cancels by itself.","Cancels on its own again? Note the stage, copy the summary below, and call for service."]},
+ ko:{note:"CAnCELEd는 보통 사이클이 취소됐다는 표시예요(뚜껑 열림, 중단). GE 안내: 이 표시가 뜬 뒤 약 4분간 조작이 잠길 수 있어요 — 버튼을 누르기 전에 기다리세요. 그 시간에 반응이 없다고 새 고장은 아니에요. 혼자서 사이클 중 반복해서 뜨면 그 반복 자체가 서비스 정보예요.",
+     do:"조작 잠금이 풀릴 때까지 약 4분 기다리고, 뚜껑을 완전히 닫은 뒤 설명서 방식대로 사이클을 한 번 다시 시작하세요.",
+     dont:"매번 혼자 취소되는데 세탁마다 재시작을 반복하지 마세요.",
+     steps:["약 4분 기다리세요 — CAnCELEd가 뜬 뒤 GE 조작이 그만큼 잠길 수 있어요.","뚜껑 완전히 닫힘, 걸쇠에 낀 것 없음 확인. 평범한 사이클 한 번 다시 돌리며 혼자 취소되는지 보세요.","또 혼자 취소되면 단계를 적고 아래 요약을 복사해 서비스를 부르세요."]}},
+"GE|H2O":{
+ en:{note:"GE note: after H2O SUPPLY appears, the controls may stay locked for about 4 minutes — wait it out before pressing buttons; no response in that window does not by itself mean a new fault. Use the wait to check both water valves and hoses below."},
+ ko:{note:"GE 안내: H2O SUPPLY가 뜬 뒤 약 4분간 조작이 잠길 수 있어요 — 버튼을 누르기 전에 기다리세요. 그 시간에 반응이 없다고 새 고장은 아니에요. 기다리는 동안 아래 급수 밸브와 호스를 확인하세요."}},
+"Samsung|dC":{excludeQuiz:true,
+ en:{note:"Samsung states dC can mean door on some models and unbalanced load (dc) on others. Door steps are below; if it showed during spin with a lopsided load, also redistribute the load evenly."},
+ ko:{note:"Samsung 안내상 dC는 모델에 따라 문이기도, 불균형(dc)이기도 해요. 아래는 문 확인 순서예요. 탈수 중 쏠린 세탁물과 함께 떴다면 세탁물도 고르게 다시 펴세요."}}
+};
+function codeOvr(){return state.code?CODE_OVR[state.codeBrand+"|"+state.code[0]]:null}
+
+
+/* Per-code source & scope: shown on every code result. Basis is the
+   manufacturer's own consumer guidance unless a code is flagged as
+   technical/unverified below. Meaning can always vary by model/year. */
+var BRAND_SOURCE={
+LG:{en:"Manufacturer consumer guidance for common North American LG models. Wording and button combos vary by model and front-/top-load type — your manual decides.",
+    ko:"북미 대표 LG 모델의 제조사 소비자 안내 기준이에요. 표현과 버튼 조합은 모델·드럼식/통돌이마다 달라서 설명서가 기준이에요."},
+Samsung:{en:"Manufacturer consumer guidance for common North American Samsung models. Older aliases (5E, 4E, UE…) mean the same family on some models — your manual decides.",
+    ko:"북미 대표 Samsung 모델의 제조사 소비자 안내 기준이에요. 구형 별칭(5E·4E·UE 등)은 모델에 따라 같은 계열이라 설명서가 기준이에요."},
+Whirlpool:{en:"Manufacturer F-code consumer guidance. Numbering shifts by generation, and older aliases (F21, F22…) map to this code on some models — confirm in your manual.",
+    ko:"제조사 F코드 소비자 안내 기준이에요. 번호가 세대마다 밀리고 구형 별칭(F21·F22 등)이 이 코드로 이어지는 모델도 있어 설명서로 확인하세요."},
+GE:{en:"GE official consumer guidance for electronic-control models (about 2017 and newer). Older displays outside that scope are not listed here — your manual decides.",
+    ko:"GE 전자제어 모델(약 2017년 이후)의 공식 소비자 안내 기준이에요. 범위 밖 구형 표시는 여기 없어서 설명서가 기준이에요."},
+Maytag:{en:"Manufacturer F-code consumer guidance. Numbering shifts by generation, and a model may not use every code — confirm in your manual.",
+    ko:"제조사 F코드 소비자 안내 기준이에요. 번호가 세대마다 밀리고 모델마다 없는 코드도 있어 설명서로 확인하세요."},
+Frigidaire:{en:"Mainly a technician/datasheet code, not a consumer display list. Top-load E1–E5/F2 displays are a different system — your manual decides.",
+    ko:"소비자 표시 목록이 아니라 주로 기술자·데이터시트 코드예요. 통돌이 E1~E5·F2 표시는 다른 체계라 설명서가 기준이에요."}};
+var CODE_SOURCE={
+"LG|tE":{en:"Manufacturer consumer guidance, but some older documents list tE as a control error — model/year decide, manual first.",
+         ko:"제조사 소비자 안내 기준이나 일부 구형 문서는 tE를 제어 오류로 표기해요 — 모델·연식이 기준이라 설명서가 먼저예요."},
+"LG|CL":{en:"Status display in manufacturer consumer guidance, not a fault code. Release button combo varies by model.",
+         ko:"고장 코드가 아니라 제조사 소비자 안내의 상태 표시예요. 해제 버튼 조합은 모델마다 달라요."},
+"LG|PF":{en:"Status display in manufacturer consumer guidance (power interrupted), not a part fault by itself.",
+         ko:"부품 고장이 아니라 제조사 소비자 안내의 상태 표시(전원 중단)예요."},
+"Samsung|dC":{en:"Manufacturer guidance itself splits dC by model: door on some, unbalanced load (dc) on others. Brand + model decide — manual first.",
+         ko:"제조사 안내 자체가 dC를 모델 따라 나눠요: 어떤 모델은 문, 다른 모델은 불균형(dc)이에요. 브랜드·모델이 기준이라 설명서가 먼저예요."},
+"Samsung|LC":{en:"Manufacturer consumer guidance groups LC with 1C/1E/LE on some models — which one yours means is model-specific.",
+         ko:"제조사 소비자 안내는 모델에 따라 LC를 1C·1E·LE와 한 묶음으로 봐요 — 내 모델 뜻은 설명서로 확인하세요."},
+"Samsung|1C":{en:"Manufacturer consumer guidance, but 1C sits in the level/leak group with LC on some models — model decides.",
+         ko:"제조사 소비자 안내 기준이나 모델에 따라 1C가 LC와 같은 수위·누수 묶음이에요 — 모델이 기준이에요."},
+"Samsung|HC":{en:"US manufacturer guidance: heating. Some regional documents use HC differently — region/model decide.",
+         ko:"미국 제조사 안내 기준 가열 문제예요. 일부 지역 문서는 HC를 다르게 써서 지역·모델이 기준이에요."},
+"Samsung|CL":{en:"Status display in manufacturer consumer guidance, not a fault code. Release button combo varies by model.",
+         ko:"고장 코드가 아니라 제조사 소비자 안내의 상태 표시예요. 해제 버튼 조합은 모델마다 달라요."},
+"Whirlpool|F3E1":{en:"Manufacturer F-code guidance, but sensor numbering shifts by generation (F3E1/F3E2/F3E3) — generation decides.",
+         ko:"제조사 F코드 안내 기준이나 센서 번호(F3E1·F3E2·F3E3)가 세대마다 밀려요 — 세대가 기준이에요."},
+"Maytag|F3E1":{en:"Manufacturer F-code guidance, but sensor numbering shifts by generation (F3E1/F3E2/F3E3) — generation decides.",
+         ko:"제조사 F코드 안내 기준이나 센서 번호(F3E1·F3E2·F3E3)가 세대마다 밀려요 — 세대가 기준이에요."},
+"Whirlpool|F5E3":{en:"Manufacturer F-code guidance; won't-lock vs won't-unlock depends on the model.",
+         ko:"제조사 F코드 안내 기준이에요. 안 잠기는지 안 풀리는지는 모델 따라 갈려요."},
+"Maytag|F5E3":{en:"Manufacturer F-code guidance; won't-lock vs won't-unlock depends on the model.",
+         ko:"제조사 F코드 안내 기준이에요. 안 잠기는지 안 풀리는지는 모델 따라 갈려요."},
+"Whirlpool|F9E2":{en:"Technical documents only — not confirmed in official consumer guidance, so this one is marked unverified. Repeats mean service.",
+         ko:"기술문서에만 있고 공식 소비자 안내로는 미확인이라 미확인으로 표시했어요. 반복되면 서비스예요."},
+"GE|FE":{en:"GE official consumer guidance: FE is the stop-now display — water/power off, then service.",
+         ko:"GE 공식 소비자 안내 기준 FE는 즉시 중단 표시예요 — 물·전원 끄고 서비스예요."},
+"GE|Po":{en:"GE official consumer guidance, mainly top-load models from about 2015 — outside that scope, manual decides.",
+         ko:"GE 공식 소비자 안내 기준, 주로 2015년 이후 통돌이예요 — 범위 밖이면 설명서가 기준이에요."},
+"GE|H2O":{en:"GE official consumer guidance (H2O SUPPLY); IE means the same on some models.",
+         ko:"GE 공식 소비자 안내 기준(H2O SUPPLY)이에요. 모델에 따라 IE도 같은 뜻이에요."},
+"GE|CAnCELEd":{en:"Status display in GE official consumer guidance, not always a fault. Repeated self-cancels are service information.",
+         ko:"항상 고장은 아닌 GE 공식 소비자 안내의 상태 표시예요. 혼자 반복 취소되면 서비스 정보예요."},
+"Frigidaire|E42":{en:"Unverified: some documents list E42 as door lock, official consumer guidance does not confirm it, and meaning varies by product line.",
+         ko:"미확인: 일부 문서는 E42를 문 잠금으로 보지만 공식 소비자 안내로 확인되지 않았고 제품군마다 의미가 갈려요."},
+"Frigidaire|E23":{en:"Technical documents: drain pump relay/wiring. Not a consumer-guidance code and not an owner fix.",
+         ko:"기술문서 기준 배수 펌프 릴레이·배선이에요. 소비자 안내 코드가 아니고 사용자 수리도 아니에요."},
+"Frigidaire|E57":{en:"Technical documents: motor current (inverter/phase). Not a consumer-guidance code — service territory.",
+         ko:"기술문서 기준 모터 전류(인버터·위상)예요. 소비자 안내 코드가 아니라 서비스 영역이에요."}};
+function codeSourceText(){
+  if(!state.code)return t("sourceSymptom");
+  var o=CODE_SOURCE[state.codeBrand+"|"+state.code[0]];
+  return o?o[LANG]:BRAND_SOURCE[state.codeBrand][LANG];
+}
+function paintCodeSource(){
+  var el=$("codeSource");if(!el)return;
+  var alias="";
+  if(state.code&&state.enteredAs&&norm(state.enteredAs)!==norm(state.code[0]))
+    alias='<span class="alias">'+esc(t("aliasNote")(state.enteredAs,state.code[0]))+"</span>";
+  el.innerHTML="<b>"+esc(t("sourceLabel"))+"</b>"+alias+esc(codeSourceText());
+}
+
+var PRAISE={en:["Nice — that's a real check done ✓","Calm hands, clear head ✓","One hose at a time ✓","You just saved a guess ✓","Technician-grade notes ✓","Steady. Keep going ✓","Dry floor, clear code ✓","That's how pros start ✓"],
+ko:["좋아요 — 진짜 확인 하나 완료 ✓","차분한 손, 맑은 머리 ✓","호스 하나씩 ✓","추측 하나를 지웠어요 ✓","기사급 메모예요 ✓","좋아요, 계속 가요 ✓","마른 바닥, 맑은 코드 ✓","전문가도 이렇게 시작해요 ✓"]};
+
+/* ---- persistent state (this device only) ---- */
+var LS_KEY="washerErrorSOS.v1";
+var store={lang:null,brand:"LG",type:"front",stamps:{},praise:0,checksTotal:0,history:[],
+  quiz:{streak:0,best:0,lastCorrect:"",answered:"",answeredRight:false},mine:null};
+try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);for(var k in p)store[k]=p[k]}}catch(e){}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(store))}catch(e){}}
+if(store.lang==="ko"||store.lang==="en")LANG=store.lang;
+else LANG=((navigator.language||"en").toLowerCase().indexOf("ko")===0)?"ko":"en";
+
+var state={brand:BRANDS.indexOf(store.brand)>=0?store.brand:"LG",type:store.type==="top"?"top":"front",
+  code:null,codeBrand:null,cat:null,symptom:null,done:{},outcome:null,recordId:null,
+  stage:"unknown",flags:{},quizAnswered:false,enteredAs:null,lastUnknown:null};
+var $=function(id){return document.getElementById(id)};
+function t(k){return I[LANG][k]}
+function norm(s){return (s||"").toUpperCase().replace(/[\s\-_/]/g,"")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function yesterdayStr(){var d=new Date();d.setDate(d.getDate()-1);return todayStr(d)}
+function fmtDate(iso){try{return new Date(iso).toLocaleDateString(LANG==="ko"?"ko-KR":"en-US",{month:"short",day:"numeric",year:"numeric"})}catch(e){return iso}}
+</script>
+<script>
+
+/* quiz reward ladder (light reward, after the rescue) */
+var QUIZ_REWARDS=[
+ {days:3,icon:"✓",en:"Code Rookie",ko:"코드 새내기"},
+ {days:7,icon:"🌀",en:"Spin Regular",ko:"탈수 단골"},
+ {days:14,icon:"🧺",en:"Laundry Pro",ko:"세탁 고수"},
+ {days:30,icon:"👑",en:"Code Legend",ko:"코드 전설"}];
+function renderQuizRewards(){
+  var box=$("quizRewards");if(!box)return;
+  var best=Math.max(store.quiz.best,store.quiz.streak);
+  box.innerHTML=QUIZ_REWARDS.map(function(r){
+    var got=best>=r.days;
+    var next=!got&&QUIZ_REWARDS.filter(function(x){return best<x.days})[0]===r;
+    return '<div class="qr'+(got?" got":next?" next":"")+'"><span class="ic">'+r.icon+"</span><b>"+
+      esc(r[LANG])+"</b><span>"+r.days+(LANG==="ko"?"일":" days")+(got?" ✓":"")+"</span></div>"}).join("");
+  var upcoming=QUIZ_REWARDS.filter(function(r){return store.quiz.streak<r.days})[0];
+  $("quizNext").textContent=upcoming?t("quizNextIn")(upcoming.days-store.quiz.streak,upcoming[LANG]):t("quizAllRewards");
+}
+
+function renderStatic(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(typeof I[LANG][k]==="string")el.innerHTML=I[LANG][k]});
+  $("langEn").className=LANG==="en"?"on":"";$("langKo").className=LANG==="ko"?"on":"";$("langEn").setAttribute("aria-pressed",LANG==="en");$("langKo").setAttribute("aria-pressed",LANG==="ko");
+  $("codeInput").setAttribute("aria-label",t("codeInputLabel"));$("codeInput").placeholder=t("codePlaceholder");
+  $("langGroup").setAttribute("aria-label",t("languageLabel"));
+  $("entrySection").setAttribute("aria-label",t("startLabel"));$("segGroup").setAttribute("aria-label",t("startLabel"));
+  $("familySection").setAttribute("aria-label",t("familyT"));
+  $("mineWarranty").options[0].text=t("warUnknown");$("mineWarranty").options[1].text=LANG==="ko"?"예":"Yes";$("mineWarranty").options[2].text=LANG==="ko"?"아니요":"No";
+  $("plusList").innerHTML=t("plus").map(function(s){return "<li>"+esc(s)+"</li>"}).join("");
+  var totalCodes=0;BRANDS.forEach(function(b){totalCodes+=CODES[b].length});
+  $("codeCount").textContent=t("codeCount")(totalCodes);
+  renderStats();renderSymptoms();renderBrands();renderTypes();renderCodes();
+  renderMine();renderStage();renderFlags();renderHistory();renderStamps();renderPraise(true);renderQuiz();renderQuizRewards();
+  if(pendingBrand)showBrandPick(pendingBrand.hits,pendingBrand.shown);
+  else if(state.cat)showResult(null,true);
+  else if(state.lastUnknown)showUnknown(state.lastUnknown,true);
+  renderSummary();
+}
+function renderStats(){/* counts live in log / collection / quiz below */}
+function renderSymptoms(){
+  $("symGrid").innerHTML=SYMPTOMS.map(function(s){
+    var on=state.symptom===s.cat&&!state.code;
+    return '<button type="button" aria-pressed="'+on+'" class="sym'+(s.danger?" danger":"")+(on?" on":"")+'" data-cat="'+s.cat+'">'+
+      '<svg viewBox="0 0 24 24" aria-hidden="true">'+s.icon+"</svg><b>"+esc(s[LANG].t)+"</b><span>"+esc(s[LANG].s)+"</span></button>"}).join("");
+  $("symGrid").querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    state.symptom=btn.getAttribute("data-cat");state.code=null;state.codeBrand=null;state.enteredAs=null;state.lastUnknown=null;
+    state.done={};state.outcome=null;state.recordId=null;$("codeInput").value="";$("codeMsg").textContent="";clearBrandPick();
+    renderSymptoms();renderCodes();showResult();
+  }});
+}
+function renderBrands(){
+  $("brands").innerHTML=BRANDS.map(function(b){return '<button type="button" aria-pressed="'+(b===state.brand)+'" data-b="'+b+'" class="'+(b===state.brand?"on":"")+'">'+b+"</button>"}).join("");
+  $("brands").querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    state.brand=btn.getAttribute("data-b");store.brand=state.brand;save();renderBrands();renderCodes();renderMine();renderSummary();
+    /* Tapping a brand while an ambiguous code waits IS the confirmation. */
+    if(pendingBrand){var h=pendingBrand.hits.filter(function(x){return x.brand===state.brand})[0];
+      if(h){var shown=pendingBrand.shown;$("codeInput").value=h.code[0];pickCode(h.code,h.brand,shown);return}
+      showBrandPick(pendingBrand.hits,pendingBrand.shown);return}
+    if(state.cat&&!state.code)showResult(null,true);else if(state.lastUnknown)showUnknown(state.lastUnknown,true)}});
+}
+function typeIcon(type){
+  if(type==="front")return '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="4" width="26" height="32" rx="4" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="23" r="8.5" stroke="currentColor" stroke-width="2.4"/><path d="M13.5 23c2.2-1.8 4.3 1.8 6.5 0s4.3 1.8 6.5 0" stroke="#0a7d8c" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="9.5" r="1.6" fill="#c81e1e"/></svg>';
+  return '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="7" width="26" height="29" rx="4" stroke="currentColor" stroke-width="2.4"/><ellipse cx="20" cy="13" rx="9" ry="3.4" stroke="currentColor" stroke-width="2.4"/><path d="M13 27c2.3-2 4.7 2 7 0s4.7 2 7 0" stroke="#0a7d8c" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="21" r="1.6" fill="#c81e1e"/></svg>';
+}
+function renderTypes(){
+  $("typeRow").innerHTML=["front","top"].map(function(tp){
+    return '<button type="button" aria-pressed="'+(state.type===tp)+'" class="type-btn'+(state.type===tp?" on":"")+'" data-type="'+tp+'">'+typeIcon(tp)+
+      "<span><b>"+esc(t(tp))+"</b><span>"+esc(t(tp+"Sub"))+"</span></span></button>"}).join("");
+  $("typeRow").querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    state.type=btn.getAttribute("data-type");store.type=state.type;save();renderTypes();
+    if(state.cat)showResult(null,true);else if(state.lastUnknown)showUnknown(state.lastUnknown,true);renderMine();renderSummary()}});
+}
+function recoveredCodes(){
+  var set={};store.history.forEach(function(h){if(h.outcome==="fixed"&&h.code)set[h.brand+"|"+h.code]=true});return set;
+}
+function renderCodes(){
+  $("brandScope").textContent=BRAND_SCOPE[state.brand][LANG];
+  var got=recoveredCodes();
+  $("codes").innerHTML=CODES[state.brand].map(function(c){
+    var on=state.code&&state.code[0]===c[0]&&state.brand===state.codeBrand;
+    return '<button type="button" aria-pressed="'+!!on+'" data-c="'+c[0]+'" class="'+(on?"on":"")+(got[state.brand+"|"+c[0]]?" got":"")+'"><b>'+c[0]+"</b><span>"+esc(c[4]?(LANG==="en"?c[4]:c[5]):CAT[c[1]][LANG].name)+"</span></button>"}).join("");
+  $("codes").querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    var c=CODES[state.brand].filter(function(x){return x[0]===btn.getAttribute("data-c")})[0];
+    $("codeInput").value=c[0];pickCode(c);
+  }});
+}
+var pendingBrand=null; /* {hits,shown} while an ambiguous code waits for brand confirmation */
+function clearBrandPick(){pendingBrand=null;$("brandPick").className="brand-pick";$("brandPick").innerHTML=""}
+function pickCode(c,brand,enteredAs){
+  if(brand&&brand!==state.brand){state.brand=brand;store.brand=brand;save();renderBrands();renderMine()}
+  state.code=c;state.codeBrand=state.brand;state.symptom=null;state.lastUnknown=null;
+  state.enteredAs=enteredAs||null;
+  state.done={};state.outcome=null;state.recordId=null;
+  $("codeMsg").textContent="";clearBrandPick();
+  renderSymptoms();showResult();
+}
+function showBrandPick(hits,shown){
+  pendingBrand={hits:hits,shown:shown};
+  /* No steps until the brand is confirmed — hide any previous result so
+     wrong-brand instructions are never followed by mistake. */
+  state.code=null;state.codeBrand=null;state.symptom=null;state.cat=null;state.enteredAs=null;state.lastUnknown=null;
+  state.done={};state.outcome=null;state.recordId=null;
+  $("result").classList.add("hidden");$("codeMsg").textContent="";
+  var box=$("brandPick");
+  box.className="brand-pick show";
+  box.innerHTML="<p>"+esc(t("brandPickQ")(shown,state.brand))+'</p><div class="row">'+
+    hits.map(function(h){
+      var mean=h.code[4]?(LANG==="en"?h.code[4]:h.code[5]):CAT[h.code[1]][LANG].name;
+      return '<button type="button" data-b="'+h.brand+'">'+h.brand+" · "+esc(h.code[0])+
+        (h.brand===state.brand?' <span class="sel">· '+esc(t("brandSelected"))+"</span>":"")+
+        '<span class="mean">'+esc(mean)+"</span></button>"}).join("")+"</div>";
+  box.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    var h=hits.filter(function(x){return x.brand===btn.getAttribute("data-b")})[0];
+    $("codeInput").value=h.code[0];pickCode(h.code,h.brand,shown);
+  }});
+  renderSymptoms();renderCodes();renderSummary();
+}
+function codeHits(raw){
+  var hits=[];
+  BRANDS.forEach(function(b){
+    var list=CODES[b];
+    var hit=list.filter(function(c){return norm(c[0])===raw})[0];
+    if(!hit&&ALIAS[b][raw])hit=list.filter(function(c){return c[0]===ALIAS[b][raw]})[0];
+    if(hit)hits.push({brand:b,code:hit});
+  });
+  return hits;
+}
+function findCode(){
+  var raw=norm($("codeInput").value);
+  if(!raw){$("codeMsg").textContent=t("emptyCode");$("codeInput").focus();return}
+  var hits=codeHits(raw);
+  /* Ambiguous code: always ask, even if it exists on the currently
+     selected brand — the default must never silently decide meaning. */
+  if(hits.length>1){
+    showBrandPick(hits,$("codeInput").value.trim().toUpperCase());
+    $("brandPick").scrollIntoView({behavior:"auto",block:"nearest"});
+    return;
+  }
+  if(hits.length===1){var entered=$("codeInput").value.trim().toUpperCase();$("codeInput").value=hits[0].code[0];pickCode(hits[0].code,hits[0].brand,entered);return}
+  showUnknown($("codeInput").value.trim().toUpperCase());
+}
+function timerKey(cat){return "timer"+cat.charAt(0).toUpperCase()+cat.slice(1)}
+function showResult(_unused,keep){
+  var catKey=state.code?state.code[1]:state.symptom;
+  if(!catKey)return;
+  state.cat=catKey;
+  var cat=CAT[catKey],L=cat[LANG];
+  $("result").classList.remove("hidden");
+  if(state.code){
+    $("rCode").textContent=state.code[0];
+    $("rTitle").textContent=state.codeBrand+" "+state.code[0]+" — "+(state.code[4]?(LANG==="en"?state.code[4]:state.code[5]):L.name);
+    $("rSub").textContent=LANG==="en"?state.code[2]:state.code[3];
+  }else{
+    var sym=SYMPTOMS.filter(function(s){return s.cat===catKey})[0];
+    $("rCode").textContent="SOS";
+    $("rTitle").textContent=sym?sym[LANG].t:L.name;
+    $("rSub").textContent=(LANG==="en"?"Likely family: ":"가까운 계열: ")+L.name+" · "+state.brand+" · "+t(state.type);
+  }
+  paintCodeSource();
+  var ovr=codeOvr(),ovrL=ovr?ovr[LANG]:null;
+  var tagKind=(ovr&&ovr.tag)?ovr.tag:cat.tag;
+  var tag=$("rTag");tag.className="tag "+tagKind;
+  tag.textContent=tagKind==="stop"?t("stopTag"):tagKind==="watch"?t("watchTag"):t("checkTag");
+  var noteEl=$("codeNote");
+  if(ovrL&&ovrL.note){noteEl.className="codenote";noteEl.innerHTML="<b>"+esc(t("codeNoteLabel"))+"</b>"+esc(ovrL.note)}
+  else{noteEl.className="codenote hidden";noteEl.innerHTML=""}
+  $("rTypeTag").textContent=t(state.type);
+  $("rDo").textContent=(ovrL&&ovrL.do)?ovrL.do:L.do;$("rDont").textContent=(ovrL&&ovrL.dont)?ovrL.dont:L.dont;
+  $("typeNote").innerHTML="<b>"+esc(state.type==="front"?t("typeNoteFront"):t("typeNoteTop"))+"</b>"+esc(L[state.type]);
+  var stepsArr=(ovrL&&ovrL.steps)?ovrL.steps:L.steps;state.currentSteps=stepsArr;
+  $("rSteps").innerHTML=stepsArr.map(function(s,i){
+    return '<li class="'+(state.done[i]?"done":"")+'"><button type="button" aria-pressed="'+!!state.done[i]+'" data-i="'+i+'"><span class="n">'+(state.done[i]?"✓":i+1)+'</span><span class="txt">'+esc(s)+"</span></button></li>"}).join("");
+  $("rSteps").querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    var i=btn.getAttribute("data-i");
+    if(!state.done[i]){state.done[i]=true;store.checksTotal++}
+    else{delete state.done[i];store.checksTotal=Math.max(0,store.checksTotal-1)}
+    save();showResult(null,true);renderSummary();
+    var again=$("rSteps").querySelector('button[data-i="'+i+'"]');if(again)again.focus({preventScroll:true});
+  }});
+  var doneN=Object.keys(state.done).length;
+  $("stepProgress").textContent=t("checksOf")(doneN,stepsArr.length);
+  if(!keep)setTimer(cat.mins*60,t(timerKey(catKey)),timerKey(catKey));
+  paintOutcome();
+  renderCodes();renderSummary();
+  if(!keep)$("result").scrollIntoView({behavior:"auto",block:"start"});
+}
+function showUnknown(raw,keep){
+  $("codeMsg").textContent="";clearBrandPick();
+  state.code=null;state.codeBrand=null;state.symptom=null;state.cat=null;state.enteredAs=null;
+  state.lastUnknown=raw||null;
+  if(!keep){state.done={};state.outcome=null;state.recordId=null}
+  $("result").classList.remove("hidden");
+  $("rCode").textContent=raw||"?";
+  $("rTitle").textContent=t("unknownT");
+  $("rSub").textContent=t("unknownP");
+  $("codeSource").innerHTML="<b>"+esc(t("sourceLabel"))+"</b>"+esc(t("sourceUnknown"));
+  var tag=$("rTag");tag.className="tag watch";tag.textContent=t("watchTag");
+  $("rTypeTag").textContent=t(state.type);
+  $("rDo").textContent=t("unknownDo");$("rDont").textContent=t("unknownDont");
+  $("typeNote").innerHTML="<b>"+esc(state.type==="front"?t("typeNoteFront"):t("typeNoteTop"))+"</b>"+
+    esc(LANG==="en"?"Note the model number from the label — code lists are model-specific, so that number is what unlocks the right answer."
+      :"라벨의 모델번호를 적어두세요 — 코드 목록은 모델마다 달라서, 그 번호가 정답을 여는 열쇠예요.");
+  $("rSteps").innerHTML="";$("stepProgress").textContent="";state.currentSteps=null;
+  $("codeNote").className="codenote hidden";$("codeNote").innerHTML="";
+  if(!keep)setTimer(60,t("timerGeneric"),"timerGeneric");
+  paintOutcome();renderSymptoms();renderCodes();renderSummary();
+  if(!keep)$("result").scrollIntoView({behavior:"auto",block:"start"});
+}
+</script>
+<script>
+/* Timer */
+var tTotal=180,tLeft=180,tInt=null;
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function paintTimer(){$("clock").textContent=fmt(tLeft);$("tBar").style.width=(tTotal?((tTotal-tLeft)/tTotal*100):0)+"%";
+  $("tToggle").textContent=tInt?t("pause"):(tLeft<tTotal&&tLeft>0?t("resume"):t("start"))}
+var tLabelKey="timerDrain";
+function setTimer(sec,label,key){clearInterval(tInt);tInt=null;tTotal=sec;tLeft=sec;if(key)tLabelKey=key;if(label)$("tLabel").textContent=label;paintTimer()}
+document.querySelectorAll(".timer [data-min]").forEach(function(b){b.onclick=function(){setTimer(parseInt(b.getAttribute("data-min"),10)*60,t(tLabelKey))}});
+$("tToggle").onclick=function(){
+  if(tInt){clearInterval(tInt);tInt=null;paintTimer();return}
+  if(tLeft<=0)tLeft=tTotal;
+  $("tLabel").textContent=t(tLabelKey);
+  tInt=setInterval(function(){tLeft--;if(tLeft<=0){tLeft=0;clearInterval(tInt);tInt=null;$("tLabel").textContent=t("done");if(navigator.vibrate)navigator.vibrate([200,100,200])}paintTimer()},1000);
+  paintTimer();
+};
+/* Outcomes + history */
+function paintOutcome(){
+  ["outFixed","outStill","outWorse"].forEach(function(id){$(id).classList.remove("on");$(id).setAttribute("aria-pressed","false")});
+  if(state.outcome)$(state.outcome==="fixed"?"outFixed":state.outcome==="still"?"outStill":"outWorse").setAttribute("aria-pressed","true");
+  if(state.outcome)$(state.outcome==="fixed"?"outFixed":state.outcome==="still"?"outStill":"outWorse").classList.add("on");
+  var nm=$("nextMove");
+  if(state.outcome){nm.className="nextmove show";$("serviceCard").open=true;
+    nm.innerHTML=esc(t(!state.cat&&state.outcome!=="worse"?"nextUnknown":state.outcome==="fixed"?"nextFixed":state.outcome==="still"?"nextStill":"nextWorse"))+
+      '<button type="button" class="nm-copy" id="nmCopy">'+esc(t("copy"))+"</button>"+
+      '<span class="sub" id="nmCopyMsg" style="display:block;margin-top:8px"></span>';
+    $("nmCopy").onclick=function(){copyText(summaryText(),$("nmCopyMsg"),t("copied"))};
+    renderShareCard();
+  }else{nm.className="nextmove";$("shareWrap").className="sharewrap"}
+}
+function outcome(kind){
+  if($("result").classList.contains("hidden"))return;
+  var prevOutcome=state.outcome;
+  state.outcome=kind;
+  var entry={id:state.recordId||("r"+Date.now()),date:new Date().toISOString(),
+    brand:state.codeBrand||state.brand,type:state.type,
+    code:state.code?state.code[0]:(state.cat?null:(state.lastUnknown||$("codeInput").value.trim().toUpperCase()||null)),cat:state.cat,
+    checks:Object.keys(state.done).length,outcome:kind};
+  var idx=-1;store.history.forEach(function(h,i){if(h.id===entry.id)idx=i});
+  if(idx>=0)store.history[idx]=entry;else store.history.unshift(entry);
+  state.recordId=entry.id;
+  store.history=store.history.slice(0,60);
+  if(kind==="fixed"&&state.cat&&!store.stamps[state.cat]){store.stamps[state.cat]=true}
+  save();
+  if(kind==="fixed"&&prevOutcome!=="fixed")addPraise();
+  paintOutcome();renderHistory();renderStamps();renderStats();renderCodes();renderSummary();
+  $("nextMove").scrollIntoView({behavior:"auto",block:"nearest"});
+}
+$("outFixed").onclick=function(){outcome("fixed")};
+$("outStill").onclick=function(){outcome("still")};
+$("outWorse").onclick=function(){outcome("worse")};
+function renderHistory(){
+  var el=$("histList");
+  if(!store.history.length){el.innerHTML='<li><span class="hmeta"><span>'+esc(t("histEmpty"))+"</span></span></li>";return}
+  var seen={};store.history.forEach(function(h){var k=h.brand+"|"+(h.code||h.cat||"");seen[k]=(seen[k]||0)+1});
+  el.innerHTML=store.history.slice(0,12).map(function(h,i){
+    var title=h.code?h.brand+" "+h.code:(CAT[h.cat]?CAT[h.cat][LANG].name:h.brand);
+    var meta=[fmtDate(h.date),CAT[h.cat]?CAT[h.cat][LANG].name:"",t(h.type==="top"?"top":"front"),t("checksLine")(h.checks)].filter(Boolean).join(" · ");
+    var out=h.outcome==="fixed"?t("recovered"):h.outcome==="still"?t("still"):t("stoppedSafe");
+    var n=seen[h.brand+"|"+(h.code||h.cat||"")]||1;
+    var repBadge=n>1?'<span class="hrepeat">'+(LANG==="ko"?"반복 "+n+"회":"seen "+n+"\u00d7")+"</span>":"";
+    return '<li><button type="button" class="hrow" data-hist="'+i+'"><span class="hcode">'+esc(h.code||(CAT[h.cat]?CAT[h.cat].icon:"?"))+'</span><span class="hmeta"><b>'+esc(title)+"</b><span>"+esc(meta)+'</span></span>'+repBadge+'<span class="hout '+h.outcome+'">'+esc(out)+"</span></button></li>"}).join("");
+  el.querySelectorAll("button[data-hist]").forEach(function(btn){btn.onclick=function(){
+    reopenHistory(store.history[parseInt(btn.getAttribute("data-hist"),10)])}});
+}
+function reopenHistory(h){
+  if(!h)return;
+  if(h.type==="top"||h.type==="front"){state.type=h.type;store.type=h.type}
+  if(BRANDS.indexOf(h.brand)>=0){state.brand=h.brand;store.brand=h.brand}
+  save();renderBrands();renderTypes();renderMine();
+  var hit=h.code&&CODES[state.brand]?CODES[state.brand].filter(function(c){return c[0]===h.code})[0]:null;
+  if(hit){setEntry("code");$("codeInput").value=hit[0];pickCode(hit);return}
+  if(h.cat&&CAT[h.cat]){setEntry("sym");state.symptom=h.cat;state.code=null;state.codeBrand=null;state.enteredAs=null;
+    state.done={};state.outcome=null;state.recordId=null;state.lastUnknown=null;renderSymptoms();renderCodes();showResult();return}
+  if(h.code){setEntry("code");$("codeInput").value=h.code;showUnknown(h.code)}
+}
+var histArm=null;
+$("histClear").onclick=function(){
+  if(!histArm){histArm=setTimeout(function(){histArm=null;$("histClear").textContent=t("histClear")},3500);
+    $("histClear").textContent=t("histClearConfirm");return}
+  clearTimeout(histArm);histArm=null;
+  store.history=[];state.recordId=null;save();renderHistory();renderStats();renderCodes();
+  $("histClear").textContent=t("histCleared");setTimeout(function(){$("histClear").textContent=t("histClear")},2200)};
+/* Share card */
+function shareData(){
+  var title=state.code?(state.codeBrand+" "+state.code[0]+" — "+CAT[state.cat][LANG].name)
+    :(CAT[state.cat]?CAT[state.cat][LANG].name:t("unknownCardTitle"));
+  var status=state.outcome==="fixed"?t("recovered"):state.outcome==="still"?t("notYetFixed"):t("stoppedSafe");
+  return {code:state.code?state.code[0]:(CAT[state.cat]?"SOS":(state.lastUnknown||$("codeInput").value.trim().toUpperCase()||"SOS")),title:title,status:status,
+    checks:Object.keys(state.done).length,date:fmtDate(new Date().toISOString()),
+    washer:store.mine?(store.mine.brand+" "+(store.mine.model||"")).trim():(state.codeBrand||state.brand),
+    streak:store.quiz.streak};
+}
+function renderShareCard(){
+  var d=shareData();
+  $("shareWrap").className="sharewrap show";
+  $("shareCard").innerHTML=(state.outcome==="fixed"
+      ?'<div class="sc-stamp" aria-hidden="true"><span>'+esc(t("stampRecovered"))+"<small>"+esc(t("stampSub"))+"</small></span></div>":"")+
+    '<div class="sc-brand">Washer Error SOS · '+esc(d.status)+'</div>'+
+    '<div class="sc-code">'+esc(d.code)+'</div><div class="sc-title">'+esc(d.title)+"</div>"+
+    '<div class="sc-meta">'+esc(d.washer)+" · "+esc(t(state.type))+"<br>"+
+    esc(t("checksLine")(d.checks))+(d.streak>0?" · "+esc(t("streakLine")(d.streak)):"")+"<br>"+esc(d.date)+"</div>";
+}
+function copyText(txt,msgEl,msg){
+  function ok(){if(msgEl)msgEl.textContent=msg}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");ok()}catch(e){if(msgEl)msgEl.textContent=txt}ta.remove()}
+}
+$("shareCopy").onclick=function(){
+  var d=shareData();
+  copyText("Washer Error SOS — "+d.status+"\n"+d.title+"\n"+d.washer+" · "+t(state.type)+"\n"+
+    t("checksLine")(d.checks)+" · "+d.date,$("shareMsg"),t("shareCopied"));
+};
+var CANVAS_FONT='-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,"Segoe UI",sans-serif';
+function fitFont(x,text,weight,size,maxW,minSize){
+  x.font=weight+" "+size+"px "+CANVAS_FONT;
+  var w=x.measureText(text).width;
+  if(w>maxW)size=Math.max(minSize,Math.floor(size*maxW/w));
+  x.font=weight+" "+size+"px "+CANVAS_FONT;
+  return size;
+}
+function drawCode(x,code){
+  var maxW=936,size=fitFont(x,code,"900",190,maxW,72);
+  if(x.measureText(code).width<=maxW){x.fillText(code,68,360);return 470}
+  /* Still too wide at 72px: split across two lines, ellipsize the tail. */
+  x.font="900 72px "+CANVAS_FONT;
+  var lines=["",""],li=0;
+  for(var i=0;i<code.length;i++){
+    if(x.measureText(lines[li]+code[i]).width>maxW){if(li===0){li=1}else{lines[1]=lines[1].slice(0,-1)+"…";break}}
+    lines[li]+=code[i];
+  }
+  x.fillText(lines[0],68,300);
+  if(lines[1])x.fillText(lines[1],68,392);
+  return 500;
+}
+/* Capacitor (Android wrapper): an Android WebView ignores <a download>
+   with a data: URI and has no navigator.share, so the PNG is written with
+   @capacitor/filesystem and handed to the native share sheet with
+   @capacitor/share. Returns null on the plain web. */
+function capacitorPlugins(){
+  var C=window.Capacitor;
+  if(!C)return null;
+  var native=(typeof C.isNativePlatform==="function")?C.isNativePlatform():!!C.isNative;
+  if(!native)return null;
+  var P=C.Plugins||{};
+  return {Filesystem:P.Filesystem||null,Share:P.Share||null};
+}
+$("shareDl").onclick=function(){
+  var d=shareData(),cv=document.createElement("canvas");cv.width=1080;cv.height=1080;
+  var x=cv.getContext("2d");
+  var g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#0b2a3f");g.addColorStop(1,"#0e5a6b");
+  x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  x.strokeStyle="rgba(25,181,196,.35)";x.lineWidth=64;
+  x.beginPath();x.arc(1010,1010,250,0,Math.PI*2);x.stroke();
+  x.fillStyle="#a9d3dd";fitFont(x,"WASHER ERROR SOS · "+d.status.toUpperCase(),"800",34,936,22);
+  x.fillText("WASHER ERROR SOS · "+d.status.toUpperCase(),72,120);
+  x.fillStyle="#7fe3ee";
+  var titleY=drawCode(x,d.code);
+  x.fillStyle="#ffffff";x.font="800 54px "+CANVAS_FONT;
+  wrapText(x,d.title,72,titleY,900,68,3);
+  x.fillStyle="#c7e3ea";
+  var meta1=d.washer+" · "+t(state.type);
+  var meta2=t("checksLine")(d.checks)+(d.streak>0?" · "+t("streakLine")(d.streak):"");
+  fitFont(x,meta1,"700",40,936,24);x.fillText(meta1,72,760);
+  fitFont(x,meta2,"700",40,936,24);x.fillText(meta2,72,830);
+  fitFont(x,d.date,"700",40,936,24);x.fillText(d.date,72,900);
+  var cap=capacitorPlugins();
+  if(cap){
+    /* Native wrapper: write the PNG into the app cache, then hand the file
+       URI to the share sheet. The toast appears only after the share
+       actually completes; any failure says so instead. */
+    var btn=$("shareDl");
+    if(!cap.Filesystem||!cap.Filesystem.writeFile||!cap.Share||!cap.Share.share){
+      $("shareMsg").textContent=t("shareFailed");return;
+    }
+    if(btn.disabled)return;
+    btn.disabled=true;
+    var base64=cv.toDataURL("image/png").split(",")[1];
+    var shareText="Washer Error SOS — "+d.status+"\n"+d.title+"\n"+d.washer+" · "+t(state.type)+"\n"+
+      t("checksLine")(d.checks)+" · "+d.date;
+    cap.Filesystem.writeFile({path:"washer-error-sos-card.png",data:base64,directory:"CACHE"})
+      .then(function(res){
+        var uri=res&&res.uri;
+        if(!uri)throw new Error("no uri");
+        return cap.Share.share({title:t("shareT"),text:shareText,files:[uri],dialogTitle:t("shareT")});
+      })
+      .then(function(){$("shareMsg").textContent=t("shareShared");})
+      .catch(function(){$("shareMsg").textContent=t("shareFailed");})
+      .then(function(){btn.disabled=false;});
+    return;
+  }
+  /* Plain web: the status says the download started, not that it finished. */
+  var a=document.createElement("a");
+  a.href=cv.toDataURL("image/png");a.download="washer-error-sos-card.png";
+  document.body.appendChild(a);a.click();a.remove();
+  $("shareMsg").textContent=t("shareSaved");
+};
+function wrapText(x,text,px,py,maxW,lh,maxLines){
+  var words=String(text).split(" "),line="",lines=0;
+  function flush(){x.fillText(line,px,py);py+=lh;lines++;line=""}
+  for(var i=0;i<words.length;i++){
+    var word=words[i];
+    while(x.measureText(word).width>maxW&&word.length>1){
+      var cut=word.length;
+      while(cut>1&&x.measureText(word.slice(0,cut)).width>maxW)cut--;
+      if(line){flush();if(lines>=maxLines)return}
+      line=word.slice(0,cut);word=word.slice(cut);
+      flush();if(lines>=maxLines)return;
+    }
+    var test=line?line+" "+word:word;
+    if(x.measureText(test).width>maxW&&line){
+      if(lines>=maxLines-1){line=line+"…";flush();return}
+      flush();line=word;
+    }else line=test;
+  }
+  if(line)x.fillText(line,px,py);
+}
+/* My washer */
+function renderMine(){
+  $("mineAs").textContent=t("mineAs")(state.brand,t(state.type));
+  var box=$("mineSaved");
+  if(store.mine){
+    var m=store.mine;
+    var war=m.warranty==="yes"?t("warYes"):m.warranty==="no"?t("warNo"):t("warUnknown");
+    box.innerHTML='<div class="mine-saved"><span class="drum">'+typeIcon(m.type)+"</span><span><b>"+
+      esc(m.brand+(m.model?" "+m.model:""))+"</b><span>"+esc(t(m.type))+(m.year?" · "+esc(m.year):"")+" · "+esc(war)+
+      '</span></span><button type="button" id="mineClearBtn">'+esc(t("mineClear"))+"</button></div>";
+    $("mineModel").value=m.model||"";$("mineYear").value=m.year||"";$("mineWarranty").value=m.warranty||"unknown";
+    $("mineClearBtn").onclick=function(){store.mine=null;save();renderMine();renderSummary()};
+  }else box.innerHTML="";
+}
+$("mineSave").onclick=function(){
+  store.mine={brand:state.brand,type:state.type,model:$("mineModel").value.trim().toUpperCase(),
+    year:$("mineYear").value.trim(),warranty:$("mineWarranty").value};
+  save();renderMine();renderSummary();
+  $("mineMsg").textContent=t("mineSavedMsg");
+};
+/* Service summary */
+function renderStage(){
+  $("stageRow").innerHTML=Object.keys(t("stages")).map(function(k){
+    return '<button type="button" data-stage="'+k+'" aria-pressed="'+(state.stage===k)+'" class="'+(state.stage===k?"on":"")+'">'+esc(t("stages")[k])+"</button>"}).join("");
+  $("stageRow").querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    state.stage=btn.getAttribute("data-stage");renderStage();renderSummary()}});
+}
+function renderFlags(){
+  $("flagList").innerHTML=Object.keys(t("flags")).map(function(k){
+    return '<li><button type="button" data-flag="'+k+'" aria-pressed="'+!!state.flags[k]+'"><span class="box">'+(state.flags[k]?"✓":"")+"</span><span>"+esc(t("flags")[k])+"</span></button></li>"}).join("");
+  $("flagList").querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    var k=btn.getAttribute("data-flag");state.flags[k]=!state.flags[k];
+    btn.setAttribute("aria-pressed",!!state.flags[k]);btn.querySelector(".box").textContent=state.flags[k]?"✓":"";
+    renderSummary()}});
+}
+function summaryText(){
+  var m=store.mine;
+  var washer=m?(m.brand+(m.model?" "+m.model:" · "+t("sumModelMissing"))+" · "+t(m.type)+(m.year?" · "+m.year:"")+" · "+
+      (m.warranty==="yes"?t("warYes"):m.warranty==="no"?t("warNo"):t("warUnknown")))
+    :((state.codeBrand||state.brand)+" · "+t(state.type)+" · "+t("sumModelMissing"));
+  var codeLine=state.code?(state.codeBrand+" "+state.code[0]+" — "+(state.code[4]?(LANG==="en"?state.code[4]:state.code[5]):CAT[state.cat][LANG].name)+" ("+(LANG==="en"?state.code[2]:state.code[3])+")")
+    :state.cat?CAT[state.cat][LANG].name+" ("+(LANG==="en"?"symptom, no code":"증상, 코드 없음")+")"
+    :(state.lastUnknown||$("codeInput").value.trim().toUpperCase()||t("sumNone"));
+  var doneSteps=(state.currentSteps||(state.cat?CAT[state.cat][LANG].steps:[])).filter(function(_,i){return state.done[i]});
+  var flags=Object.keys(t("flags")).filter(function(k){return state.flags[k]}).map(function(k){return t("flags")[k]});
+  var result=state.outcome?(state.outcome==="fixed"?t("recovered"):state.outcome==="still"?t("still"):t("stoppedSafe")):t("sumNotTried");
+  var lines=[t("sumTitle"),
+    t("sumWasher")+": "+washer,
+    t("sumCode")+": "+codeLine,
+    ...(state.code?[t("sourceLabel").replace(/: $/,"")+": "+codeSourceText()]:[]),
+    t("sumStage")+": "+t("stages")[state.stage],
+    t("sumChecks")+": "+(doneSteps.length?doneSteps.length+" — "+doneSteps.map(function(s){return s.split(".")[0]}).join(" / "):t("sumNone")),
+    t("sumFlags")+": "+(flags.length?flags.join(", "):t("sumNone")),
+    t("sumResult")+": "+result+" · "+fmtDate(new Date().toISOString()),
+    LANG==="en"?"(Independent guide, not affiliated with the manufacturer; manual is the final word.)":"(독립 가이드, 제조사 공식 아님; 설명서가 최종 기준)"];
+  return lines.join("\n");
+}
+function renderSummary(){$("summaryPreview").textContent=summaryText()}
+$("copyBtn").onclick=function(){copyText(summaryText(),$("copyMsg"),t("copied"))};
+</script>
+<script>
+/* Praise pile (persisted count, restored on load) */
+function praiseChip(i){
+  var p=document.createElement("span");p.className="praise";
+  p.textContent=PRAISE[LANG][i%PRAISE[LANG].length];return p;
+}
+function renderPraise(restore){
+  var tray=$("praiseTray");tray.innerHTML="";
+  var n=Math.min(store.praise,24);
+  if(!n){tray.innerHTML='<span class="empty">'+esc(t("praiseEmpty"))+"</span>";return}
+  for(var i=0;i<n;i++)tray.appendChild(praiseChip(store.praise-n+i));
+  if(store.praise>24){var more=document.createElement("span");more.className="praise";
+    more.textContent="+"+(store.praise-24);tray.appendChild(more)}
+}
+function addPraise(){
+  var tray=$("praiseTray"),empty=tray.querySelector(".empty");if(empty)empty.remove();
+  tray.appendChild(praiseChip(store.praise));
+  store.praise++;save();
+  while(tray.children.length>25)tray.removeChild(tray.firstChild);
+}
+/* Stamps */
+function renderStamps(){
+  $("stamps").innerHTML=Object.keys(CAT).map(function(k){
+    var got=store.stamps[k];
+    return '<div class="stamp'+(got?" got":"")+'"><span class="ic">'+CAT[k].icon+"</span><b>"+esc(CAT[k][LANG].name)+"</b><span>"+
+      (got?(LANG==="en"?"Recovered ✓":"복구 완료 ✓"):(LANG==="en"?"Not yet":"아직"))+"</span></div>"}).join("");
+}
+/* Quiz: date-seeded, one scored answer per day, streak persisted */
+function renderQuiz(){
+  var pool=[];
+  BRANDS.forEach(function(b){CODES[b].forEach(function(c){
+    var o=CODE_OVR[b+"|"+c[0]];if(o&&o.excludeQuiz)return;
+    pool.push({brand:b,code:c})})});
+  var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+  var item=pool[seed%pool.length];
+  var cats=Object.keys(CAT).filter(function(k){return k!==item.code[1]});
+  var opts=[item.code[1],cats[seed%cats.length],cats[(seed+2)%cats.length]];
+  opts.sort(function(a,b){return ((seed+a.length*7)%5)-((seed+b.length*7)%5)});
+  $("quizQ").innerHTML=(LANG==="en"?"Your <b>"+item.brand+"</b> shows <b>"+item.code[0]+"</b>. What's it telling you?"
+    :"<b>"+item.brand+"</b> 화면에 <b>"+item.code[0]+"</b>가 떴어요. 무슨 뜻일까요?");
+  $("streakBadge").textContent=t("quizStreak")(store.quiz.streak,store.quiz.best);
+  var answeredToday=store.quiz.answered===todayStr();
+  state.quizAnswered=answeredToday;
+  $("quizMsg").textContent=answeredToday?t("quizDoneToday"):"";
+  $("quizOpts").innerHTML=opts.map(function(k){
+    var cls=answeredToday&&k===item.code[1]?"right":"";
+    return '<button type="button" data-k="'+k+'" class="'+cls+'"'+(answeredToday?" disabled":"")+'>'+esc(CAT[k][LANG].name)+" — "+
+      esc((LANG==="en"?CAT[k].en.do:CAT[k].ko.do).split(".")[0])+".</button>"}).join("");
+  $("quizOpts").querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    var right=btn.getAttribute("data-k")===item.code[1];
+    $("quizOpts").querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("right",b.getAttribute("data-k")===item.code[1]);
+      if(b===btn&&!right)b.classList.add("wrong")});
+    if(!state.quizAnswered){
+      state.quizAnswered=true;
+      store.quiz.answered=todayStr();store.quiz.answeredRight=right;
+      if(right){
+        store.quiz.streak=(store.quiz.lastCorrect===yesterdayStr())?store.quiz.streak+1:1;
+        store.quiz.lastCorrect=todayStr();
+        if(store.quiz.streak>store.quiz.best)store.quiz.best=store.quiz.streak;
+        addPraise();
+        var reward=QUIZ_REWARDS.filter(function(r){return r.days===store.quiz.streak})[0];
+        if(reward){setTimeout(function(){$("quizMsg").textContent=t("quizRewardGot")(reward[LANG])+" "+t("quizDoneToday")},60)}
+      }else if(store.quiz.lastCorrect!==todayStr()){
+        store.quiz.streak=0;
+      }
+      save();renderStats();renderQuizRewards();
+      $("quizOpts").querySelectorAll("button").forEach(function(b){b.disabled=true});
+      $("streakBadge").textContent=t("quizStreak")(store.quiz.streak,store.quiz.best);
+    }
+    $("quizMsg").textContent=(right?t("quizRight"):t("quizWrong"))+" "+t("quizDoneToday");
+  }});
+}
+/* Lang + misc */
+$("langEn").onclick=function(){LANG="en";store.lang="en";save();renderStatic();$("tLabel").textContent=tLeft>0?t(tLabelKey):t("done");paintTimer()};
+$("langKo").onclick=function(){LANG="ko";store.lang="ko";save();renderStatic();$("tLabel").textContent=tLeft>0?t(tLabelKey):t("done");paintTimer()};
+$("findBtn").onclick=findCode;
+$("codeInput").addEventListener("keydown",function(e){if(e.key==="Enter")findCode()});
+function setEntry(mode){
+  var sym=mode==="sym";
+  $("panelSym").classList.toggle("hidden",!sym);
+  $("panelCode").classList.toggle("hidden",sym);
+  $("tabSym").classList.toggle("on",sym);$("tabCode").classList.toggle("on",!sym);
+  $("tabSym").setAttribute("aria-pressed",sym);$("tabCode").setAttribute("aria-pressed",!sym);
+  if(!sym)setTimeout(function(){$("codeInput").focus({preventScroll:true})},60);
+}
+$("tabSym").onclick=function(){setEntry("sym")};
+$("tabCode").onclick=function(){setEntry("code")};
+renderStatic();
+setTimer(180,t("timerDrain"),"timerDrain");
+</script>
+</body>
+</html>

@@ -1,0 +1,3181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Stain SOS — coffee, wine, grease, blood, ink, makeup, sweat, grass, tomato sauce, chocolate, turmeric, deodorant, sunscreen and mud. Pick the stain, pick the fabric, get the exact steps." />
+<link rel="icon" href="data:," />
+<title>Stain SOS — Remove Stains</title>
+<style>
+  :root{
+    --bg:#eaf4f4; --card:#ffffff; --ink:#12312e; --muted:#5b7370;
+    --teal:#0d7a6f; --teal-dark:#095c54; --teal-soft:#d7efec; --teal-solid:#0d7a6f; --coral-solid:#c23a2d;
+    --coral:#d9483b; --coral-soft:#fdecea; --amber:#b7791f; --amber-soft:#fdf3dd;
+    --line:#cfe3e0; --shadow:0 10px 28px rgba(13,80,72,.13);
+    --scrub-ink:#3f605a; --shirt-card-bg:linear-gradient(180deg,#f4fbfa,#e2f1ef);
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1b1a; --card:#172927; --ink:#eef7f5; --muted:#a7c2be;
+      --teal:#2bb3a3; --teal-dark:#7fd8cc; --teal-soft:#173d39; --teal-solid:#0b6b60; --coral-solid:#c23a2d;
+      --coral:#ff8a7d; --coral-soft:#3d211d; --amber:#f2c46d; --amber-soft:#3a2f16;
+      --line:#2a4541; --shadow:0 10px 28px rgba(0,0,0,.35);
+      --scrub-ink:#b9d8d3; --shirt-card-bg:linear-gradient(180deg,#1a302d,#122422);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    word-break:keep-all;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:var(--bg); color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  html[lang="en"] body{word-break:normal}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 18px 28px}
+  .screen{display:none}
+  .screen.on{display:block}
+
+  /* ---------- language toggle ---------- */
+  .langbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+  .lang-toggle{
+    display:inline-flex;background:var(--card);border:2px solid var(--line);
+    border-radius:999px;padding:4px;gap:4px;box-shadow:var(--shadow);
+  }
+  .lang-toggle button{
+    min-width:56px;min-height:44px;border:none;border-radius:999px;padding:8px 16px;
+    background:transparent;color:var(--muted);font-size:17px;font-weight:800;
+  }
+  .lang-toggle button.on{background:var(--teal-solid);color:#fff}
+
+  /* ---------- shared ---------- */
+  .toprow{display:flex;align-items:center;gap:12px;min-height:48px;flex-wrap:wrap}
+  .back{
+    min-width:48px;min-height:48px;border-radius:999px;border:2px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:22px;font-weight:800;line-height:1;flex:none;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+    background:var(--teal-soft);color:var(--teal-dark);font-size:18px;font-weight:800;
+  }
+  .chip .dot{width:16px;height:16px;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;flex:none}
+  h1{font-size:36px;line-height:1.18;margin:14px 0 6px;letter-spacing:-.02em}
+  .sub{font-size:19px;color:var(--muted);margin:0 0 20px;font-weight:600}
+  .foot-note{font-size:15px;color:var(--muted);text-align:center;margin:18px 0 0;font-weight:600}
+  .mascot{flex:none}
+  .home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+  .home-head h1{margin-bottom:2px}
+  .app-name{font-size:17px;font-weight:900;color:var(--teal);letter-spacing:.02em;margin:0}
+
+  /* ---------- 1. pick a stain ---------- */
+  .stain-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stain-btn{
+    min-height:92px;border:2px solid var(--line);border-radius:22px;background:var(--card);
+    display:flex;align-items:center;gap:14px;padding:14px 16px;text-align:left;color:var(--ink);
+    box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease;min-width:0;
+  }
+  .stain-btn:active{transform:scale(.97)}
+  .stain-btn .blob{
+    width:44px;height:44px;flex:none;
+    border-radius:58% 42% 55% 45%/48% 56% 44% 52%;
+    box-shadow:inset -6px -8px 0 rgba(0,0,0,.14), inset 5px 6px 0 rgba(255,255,255,.28);
+  }
+  .stain-btn .name{font-size:23px;font-weight:800;letter-spacing:-.01em;line-height:1.15;min-width:0;overflow-wrap:break-word}
+  html[lang="en"] .stain-btn .name{font-size:21px}
+  .stain-btn .name.long{font-size:21px}
+  html[lang="en"] .stain-btn .name.long{font-size:19.5px}
+  @media (max-width:470px){
+    .stain-btn{gap:9px;padding:11px;min-height:84px}
+    .stain-btn .blob{width:32px;height:32px}
+    .stain-btn .name{font-size:20px}
+    html[lang="en"] .stain-btn .name{font-size:18.5px}
+    /* long single words (데오도란트, Deodorant…) shrink so they stay inside the button */
+    .stain-btn .name.long{font-size:19px}
+    html[lang="en"] .stain-btn .name.long{font-size:17px}
+  }
+  @media (max-width:380px){
+    .stain-grid{gap:10px}
+    .stain-btn{gap:8px;padding:10px}
+    .stain-btn .blob{width:28px;height:28px}
+    .stain-btn .name{font-size:18px}
+    html[lang="en"] .stain-btn .name{font-size:17.5px}
+    .stain-btn .name.long{font-size:16px}
+    html[lang="en"] .stain-btn .name.long{font-size:16px}
+    h1{font-size:32px}
+  }
+  @media (max-width:340px){
+    .stain-btn{gap:7px;padding:9px}
+    .stain-btn .blob{width:24px;height:24px}
+    .stain-btn .name{font-size:17px}
+    html[lang="en"] .stain-btn .name{font-size:16.5px}
+    .stain-btn .name.long{font-size:15px}
+    html[lang="en"] .stain-btn .name.long{font-size:14.5px}
+  }
+
+  /* ---------- stain search / missing stain ---------- */
+  .search-card{margin:0 0 16px;background:var(--card);border:2px solid var(--line);
+    border-radius:24px;padding:16px 18px;box-shadow:var(--shadow)}
+  .search-card label{display:block;font-size:19px;font-weight:900;margin:0 0 4px}
+  .search-hint{font-size:15px;color:var(--muted);font-weight:700;line-height:1.45;margin:0 0 12px}
+  .search-input{min-height:56px;border:2px solid var(--line);border-radius:16px;background:var(--bg);
+    color:var(--ink);font-size:18px;font-weight:700;padding:12px 16px;width:100%;font-family:inherit}
+  .missing-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .missing-chip{min-height:48px;padding:9px 15px;border-radius:999px;border:2px solid var(--line);
+    background:var(--bg);color:var(--ink);font-size:16px;font-weight:800}
+  .missing-chip:active{transform:scale(.97)}
+  .search-results{margin-top:14px;display:grid;gap:10px}
+  .search-results:empty{display:none}
+  .search-note{font-size:17px;font-weight:700;line-height:1.5;margin:0}
+  .search-safe{background:var(--amber-soft);border:2px solid var(--amber);border-radius:16px;
+    padding:13px 16px;font-size:17px;font-weight:700;line-height:1.5}
+  .suggest-btn{min-height:64px;border:2px solid var(--teal);border-radius:18px;background:var(--teal-soft);
+    color:var(--teal-dark);display:flex;align-items:center;gap:12px;padding:12px 16px;text-align:left;
+    font-size:19px;font-weight:900;width:100%}
+  .suggest-btn .blob{width:34px;height:34px;flex:none;border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+  .suggest-btn small{display:block;font-size:14px;font-weight:700;color:var(--muted)}
+  .request-btn{min-height:56px;border:none;border-radius:16px;background:var(--teal-solid);color:#fff;
+    font-size:18px;font-weight:900;padding:11px 16px;width:100%}
+  .request-btn:active,.suggest-btn:active{transform:scale(.98)}
+  .request-list{margin-top:14px;display:grid;gap:8px}
+  .request-list:empty{display:none}
+  .request-list h3{font-size:16px;margin:0;color:var(--muted)}
+  .request-row{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;
+    padding:8px 8px 8px 14px;font-size:16px;font-weight:800}
+  .request-row .grow{flex:1;min-width:0;overflow-wrap:break-word}
+  .request-del{flex:none;width:48px;height:48px;border-radius:999px;border:2px solid var(--line);
+    background:var(--card);color:var(--coral);font-size:19px;font-weight:900}
+
+  /* ---------- 2. pick a fabric ---------- */
+  .fabric-list{display:grid;gap:12px}
+  .fabric-btn{
+    min-height:76px;border:2px solid var(--line);border-radius:22px;background:var(--card);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 20px;text-align:left;color:var(--ink);box-shadow:var(--shadow);
+    transition:transform .12s ease;
+  }
+  .fabric-btn:active{transform:scale(.98)}
+  .fabric-btn .name{font-size:25px;font-weight:800}
+  .fabric-btn .desc{display:block;font-size:16px;color:var(--muted);font-weight:600;margin-top:2px}
+  .fabric-btn .arrow{font-size:26px;color:var(--teal);font-weight:800;flex:none}
+  .more-fabrics{font-size:19px;font-weight:900;color:var(--muted);margin:22px 2px 12px}
+  .house-card{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:24px;
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .house-card h2{font-size:23px;margin:0}
+  .house-row{display:flex;flex-wrap:wrap;gap:9px}
+  .house-chip{min-height:52px;padding:10px 15px;border-radius:999px;border:2px solid var(--line);
+    background:var(--bg);color:var(--muted);font-size:16px;font-weight:800;line-height:1.25;text-align:left}
+  .house-chip.on{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-dark)}
+  .house-chip:active{transform:scale(.97)}
+  .house-note{font-size:16px;font-weight:700;line-height:1.5;color:var(--teal-dark);
+    background:var(--teal-soft);border-radius:14px;padding:11px 14px;margin:14px 0 0}
+  .house-note:empty{display:none}
+
+  /* ---------- 3. result ---------- */
+  .result-head h1{font-size:31px;margin-top:10px}
+  .shirt-card{
+    background:var(--shirt-card-bg);border:2px solid var(--line);
+    border-radius:26px;padding:14px 14px 12px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .stage{
+    position:relative;height:272px;border-radius:18px;overflow:hidden;touch-action:none;
+    cursor:ew-resize;user-select:none;-webkit-user-select:none;background:#fdfefe;
+  }
+  .stage svg.shirt{position:absolute;inset:0;width:100%;height:100%}
+  .layer-stained{position:absolute;inset:0}
+  .wipe-line{
+    position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--teal);
+    border-radius:4px;pointer-events:none;z-index:3;
+  }
+  .wipe-knob{
+    position:absolute;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:999px;
+    background:var(--teal-solid);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:900;box-shadow:0 6px 16px rgba(9,92,84,.4);pointer-events:none;z-index:4;
+  }
+  .tag{
+    position:absolute;top:10px;z-index:6;padding:5px 12px;border-radius:999px;
+    font-size:15px;font-weight:800;pointer-events:none;
+  }
+  .tag-before{right:10px;background:rgba(38,32,28,.78);color:#fff}
+  .tag-after{left:10px;background:var(--teal-solid);color:#fff}
+  .bubble{
+    position:absolute;border-radius:999px;pointer-events:none;z-index:5;
+    background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(150,220,212,.55) 55%,rgba(43,179,163,.35));
+    border:1.5px solid rgba(255,255,255,.8);
+    animation:rise 1.15s ease-out forwards;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) scale(.6);opacity:0}
+    18%{opacity:1}
+    100%{transform:translateY(-120px) scale(1.15);opacity:0}
+  }
+  .stage-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .mini-btn{
+    min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid var(--line);
+    background:#fff;color:#12312e;font-size:17px;font-weight:800;flex:none;
+  }
+  .mini-btn:active{transform:scale(.96)}
+  .rub-hint{flex:1;text-align:center;font-size:16px;font-weight:700;color:var(--scrub-ink);line-height:1.3;min-width:0}
+  .rub-pct{font-size:14px;color:var(--scrub-ink);font-weight:700;text-align:center;margin-top:8px}
+
+  .praise{
+    display:none;margin-top:14px;background:var(--card);border:2px solid var(--teal);
+    border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);
+  }
+  .praise.on{display:flex;gap:14px;align-items:flex-start}
+  .praise .lines{font-size:20px;font-weight:800;line-height:1.45;min-width:0}
+  .praise .lines span{display:block}
+  .praise .lines .small{font-size:16px;color:var(--muted);font-weight:700;margin-top:4px}
+
+  .section{margin-top:26px}
+  .section h2{font-size:25px;margin:0 0 14px;letter-spacing:-.01em}
+  .steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+  .steps li{
+    display:flex;gap:14px;align-items:flex-start;background:var(--card);
+    border:2px solid var(--line);border-radius:20px;padding:16px 18px;
+    font-size:21px;font-weight:700;line-height:1.45;
+  }
+  .steps .num{
+    flex:none;width:38px;height:38px;border-radius:999px;background:var(--teal-solid);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin-top:1px;
+  }
+  .donts{background:var(--coral-soft);border:2px solid var(--coral);border-radius:20px;padding:16px 18px}
+  .donts h2{color:var(--coral);margin-bottom:10px}
+  .donts ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .donts li{font-size:20px;font-weight:700;line-height:1.4;padding-left:34px;position:relative}
+  .donts li::before{content:"✕";position:absolute;left:2px;color:var(--coral);font-weight:900}
+  .products{display:flex;flex-wrap:wrap;gap:10px}
+  .products span{
+    padding:12px 18px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);
+    font-size:19px;font-weight:800;
+  }
+  .caution{
+    margin-top:26px;background:var(--amber-soft);border:2px solid var(--amber);
+    border-radius:20px;padding:16px 18px;font-size:19px;font-weight:700;line-height:1.5;
+  }
+  .caution b{color:var(--amber)}
+  .disclaimer{font-size:14px;color:var(--muted);line-height:1.55;margin:18px 2px 0;font-weight:600}
+  .safety-box{margin-top:26px;background:var(--coral-soft);border:2px solid var(--coral);
+    border-radius:20px;padding:16px 18px}
+  .safety-box h2{font-size:22px;margin:0 0 10px;color:var(--coral)}
+  .safety-box ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .safety-box li{font-size:18px;font-weight:700;line-height:1.5;padding-left:30px;position:relative}
+  .safety-box li::before{content:"!";position:absolute;left:0;top:1px;width:21px;height:21px;
+    border-radius:999px;background:var(--coral-solid);color:#fff;font-size:15px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;line-height:1}
+  .safety-strip{margin:14px 0 0;background:var(--coral-soft);border:2px solid var(--coral);
+    border-radius:16px;padding:12px 15px;font-size:17px;font-weight:800;line-height:1.45}
+  .home-safety{font-size:15px;font-weight:800;line-height:1.55;text-align:center;
+    color:var(--coral);margin:10px 4px 0}
+
+  .bottom-bar{
+    margin-top:26px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),4px);
+    display:flex;gap:10px;flex-wrap:wrap;
+  }
+  .btn-primary{
+    flex:1.4;min-height:64px;border:none;border-radius:20px;background:var(--teal-solid);color:#fff;
+    font-size:21px;font-weight:900;box-shadow:0 8px 20px rgba(9,92,84,.35);padding:10px 14px;
+  }
+  .btn-ghost{
+    flex:1;min-height:64px;border-radius:20px;border:2px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:19px;font-weight:800;padding:10px 14px;
+  }
+  .btn-primary:active,.btn-ghost:active{transform:scale(.98)}
+
+  /* ---------- fun layer: today, dex, plus ---------- */
+  .today-card{
+    margin:0 0 16px;background:var(--card);border:2px solid var(--teal);border-radius:24px;
+    padding:16px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;
+  }
+  .today-card .blob{width:52px;height:52px;flex:none;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;
+    box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),inset 5px 6px 0 rgba(255,255,255,.28)}
+  .today-card .grow{flex:1;min-width:0}
+  .today-kicker{font-size:14px;font-weight:900;color:var(--teal);letter-spacing:.04em;text-transform:uppercase;line-height:1.3;overflow-wrap:normal}
+  .today-name{font-size:24px;font-weight:900;line-height:1.2}
+  .today-sub{font-size:16px;color:var(--muted);font-weight:700}
+  .today-btn{min-height:52px;border:none;border-radius:999px;background:var(--teal-solid);color:#fff;
+    font-size:18px;font-weight:900;padding:10px 18px;flex:none}
+  .today-btn:active{transform:scale(.96)}
+  .dex{margin-top:24px;background:var(--card);border:2px solid var(--line);border-radius:24px;
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .dex-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .dex h2,.plus h2{font-size:23px;margin:0}
+  .dex-count{font-size:17px;font-weight:900;color:var(--teal-dark)}
+  .dex-rank{font-size:16px;color:var(--muted);font-weight:700;margin:4px 0 12px}
+  .dex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .dex-slot{text-align:center;padding:10px 4px;border-radius:16px;background:var(--bg);min-width:0}
+  .dex-slot .blob{width:34px;height:34px;margin:0 auto 6px;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;
+    background:var(--line);opacity:.45}
+  .dex-slot.got .blob{opacity:1;box-shadow:inset -4px -5px 0 rgba(0,0,0,.14),inset 4px 4px 0 rgba(255,255,255,.28)}
+  .dex-slot .nm{font-size:13px;font-weight:800;color:var(--muted);line-height:1.2;overflow-wrap:break-word}
+  .dex-slot.got .nm{color:var(--ink)}
+  .plus{margin-top:16px;background:var(--amber-soft);border:2px solid var(--amber);border-radius:24px;padding:16px 18px}
+  .plus-sub{font-size:16px;font-weight:700;color:var(--muted);margin:4px 0 12px;line-height:1.45}
+  .plus-list{display:grid;gap:10px}
+  .plus-item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:13px 15px;
+    display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;color:var(--ink)}
+  .plus-item .grow{flex:1;min-width:0}
+  .plus-item .pt{font-size:19px;font-weight:900;line-height:1.25}
+  .plus-item .pd{font-size:15px;color:var(--muted);font-weight:700;line-height:1.4;margin-top:2px}
+  .free-badge{flex:none;font-size:13px;font-weight:900;color:var(--teal-dark);background:var(--teal-soft);
+    border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .plus-note{font-size:15px;font-weight:700;line-height:1.5;margin:12px 2px 0}
+  .scrub-row{display:flex;justify-content:space-between;gap:10px;margin-top:8px;
+    font-size:14px;color:var(--scrub-ink);font-weight:800}
+  .scrub-row #rubPct{color:inherit}
+  .praise-feed{display:none;margin-top:12px;gap:8px}
+  .praise-feed.on{display:grid}
+  .praise-feed .pf{background:var(--teal-soft);color:var(--teal-dark);border-radius:14px;
+    padding:10px 14px;font-size:17px;font-weight:800;animation:pfIn .3s ease}
+  @keyframes pfIn{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+  .stage.shaking{animation:shk .18s ease}
+  @keyframes shk{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+  .wipe-knob.pop{transform:scale(1.18)}
+  .wipe-knob{transition:transform .15s ease}
+  @media (max-width:430px){
+    .today-card{flex-wrap:wrap}
+    .today-card .grow{flex:1 1 calc(100% - 68px)}
+    .today-btn{flex:1 1 100%;min-height:52px;padding:10px 13px;font-size:17px}
+    .today-kicker{font-size:12.5px;letter-spacing:.02em}
+    .today-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  }
+  @media (max-width:380px){ .dex-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+    .today-card{padding:13px 14px}.today-name{font-size:21px} }
+
+  /* ---------- emergency / condition / timer / check / log ---------- */
+  .emerg-do{background:var(--teal-soft);border:2px solid var(--teal);border-radius:22px;padding:16px 18px;margin-top:14px}
+  .emerg-dont{background:var(--coral-soft);border:2px solid var(--coral);border-radius:22px;padding:16px 18px;margin-top:12px}
+  .emerg-label{font-size:15px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+  .emerg-do .emerg-label{color:var(--teal-dark)} .emerg-dont .emerg-label{color:var(--coral)}
+  .emerg-text{font-size:23px;font-weight:800;line-height:1.4;margin:6px 0 0}
+  .silk-warn{font-size:16px;color:var(--muted);font-weight:700;line-height:1.45;margin:12px 2px 0}
+  .cond-title{font-size:24px;margin:24px 0 12px}
+  .cond-list{display:grid;gap:10px}
+  .cond-btn{min-height:64px;border:2px solid var(--line);border-radius:18px;background:var(--card);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;
+    text-align:left;color:var(--ink);box-shadow:var(--shadow)}
+  .cond-btn .name{font-size:22px;font-weight:800}
+  .cond-btn .desc{display:block;font-size:15px;color:var(--muted);font-weight:600;margin-top:2px}
+  .cond-btn .mark{font-size:22px;color:var(--teal);font-weight:900;flex:none;visibility:hidden}
+  .cond-btn.on{border-color:var(--teal);background:var(--teal-soft)}
+  .cond-btn.on .mark{visibility:visible}
+  .cond-banner{margin-top:12px;background:var(--teal-soft);color:var(--teal-dark);border-radius:16px;
+    padding:13px 16px;font-size:17px;font-weight:700;line-height:1.45}
+  .timer-card{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:24px;
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .timer-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .timer-head h2{font-size:23px;margin:0}
+  .timer-state{font-size:15px;font-weight:800;color:var(--teal-dark)}
+  .timer-sub{font-size:16px;color:var(--muted);font-weight:700;line-height:1.45;margin:6px 0 0}
+  .timer-time{font-size:56px;font-weight:900;text-align:center;letter-spacing:.02em;margin:8px 0 4px;
+    font-variant-numeric:tabular-nums;line-height:1.1}
+  .timer-bar{height:12px;border-radius:999px;background:var(--teal-soft);overflow:hidden}
+  .timer-bar i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s linear}
+  .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .preset-btn{min-height:48px;padding:9px 16px;border-radius:999px;border:2px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:17px;font-weight:800}
+  .preset-btn.on{background:var(--teal-solid);border-color:var(--teal-solid);color:#fff}
+  .timer-controls{display:flex;gap:10px;margin-top:12px}
+  .timer-controls .btn-primary,.timer-controls .btn-ghost{min-height:56px}
+  .subs{margin-top:14px;display:grid;gap:8px}
+  .subs h3{font-size:19px;margin:6px 0 2px}
+  .sub-row{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:11px 15px;
+    font-size:16px;font-weight:600;line-height:1.45;color:var(--muted)}
+  .sub-row b{color:var(--ink)}
+  .check-card{margin-top:26px;background:var(--card);border:2px solid var(--teal);border-radius:24px;
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .check-card h2{font-size:24px;margin:0}
+  .check-sub{font-size:16px;color:var(--muted);font-weight:700;line-height:1.45;margin:6px 0 14px}
+  .check-row{display:flex;gap:10px;flex-wrap:wrap}
+  .check-btn{flex:1;min-width:100px;min-height:60px;border-radius:18px;border:2px solid var(--line);
+    background:var(--bg);color:var(--ink);font-size:19px;font-weight:900;padding:10px 8px}
+  .check-btn.on{background:var(--teal-solid);border-color:var(--teal-solid);color:#fff}
+  .next-move{display:none;margin-top:14px;background:var(--teal-soft);color:var(--teal-dark);
+    border-radius:16px;padding:14px 16px;font-size:18px;font-weight:700;line-height:1.5}
+  .next-move.on{display:block}
+  .log-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .log-list li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:var(--bg);border-radius:14px;padding:11px 14px;font-size:16px;font-weight:700}
+  .log-list .when{color:var(--muted);font-weight:600}
+  .log-list .out{color:var(--teal-dark);font-weight:900}
+  .log-empty{font-size:16px;color:var(--muted);font-weight:600;line-height:1.5;margin:4px 0 2px}
+
+
+  /* ---------- quiz / garments / care label / combo / share ---------- */
+  .extra-card{margin-top:24px;background:var(--card);border:2px solid var(--line);border-radius:24px;
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .extra-card h2{font-size:23px;margin:0}
+  .extra-sub{font-size:16px;color:var(--muted);font-weight:700;line-height:1.45;margin:6px 0 14px}
+  .quiz-q{font-size:21px;font-weight:800;line-height:1.4;margin:0 0 12px}
+  .quiz-opts{display:grid;gap:10px}
+  .quiz-opt{min-height:56px;border:2px solid var(--line);border-radius:16px;background:var(--bg);
+    color:var(--ink);font-size:18px;font-weight:800;text-align:left;padding:12px 16px}
+  .quiz-opt.right{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-dark)}
+  .quiz-opt.wrong{background:var(--coral-soft);border-color:var(--coral);color:var(--coral)}
+  .quiz-opt:disabled{opacity:.92}
+  .quiz-feedback{display:none;margin-top:12px;border-radius:16px;padding:13px 16px;
+    font-size:17px;font-weight:700;line-height:1.5;background:var(--teal-soft);color:var(--teal-dark)}
+  .quiz-feedback.on{display:block}
+  .quiz-feedback.bad{background:var(--coral-soft);color:var(--coral)}
+  .quiz-streak{font-size:15px;color:var(--muted);font-weight:800;margin:12px 0 0}
+  .garment-list{display:grid;gap:10px;margin-bottom:14px}
+  .garment-card{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);
+    border-radius:18px;padding:8px 8px 8px 16px}
+  .garment-main{flex:1;min-width:0;background:none;border:none;text-align:left;color:var(--ink);
+    padding:8px 0;min-height:48px}
+  .garment-name{font-size:20px;font-weight:900;line-height:1.2;overflow-wrap:break-word}
+  .garment-fabric{font-size:15px;color:var(--muted);font-weight:700}
+  .garment-del{flex:none;width:48px;height:48px;border-radius:999px;border:2px solid var(--line);
+    background:var(--card);color:var(--coral);font-size:20px;font-weight:900}
+  .garment-empty{font-size:16px;color:var(--muted);font-weight:600;line-height:1.5;margin:0 0 14px}
+  .garment-form{display:grid;gap:10px}
+  .garment-input{min-height:56px;border:2px solid var(--line);border-radius:16px;background:var(--bg);
+    color:var(--ink);font-size:18px;font-weight:700;padding:12px 16px;width:100%;font-family:inherit}
+  .fabric-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .fabric-chip{min-height:48px;padding:9px 15px;border-radius:999px;border:2px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:16px;font-weight:800}
+  .fabric-chip.on{background:var(--teal-solid);border-color:var(--teal-solid);color:#fff}
+  .garment-hint{font-size:15px;color:var(--teal-dark);font-weight:800;line-height:1.45;margin:10px 0 0}
+  .garment-hint:empty{display:none}
+  .quick-garments{margin-bottom:18px}
+  .quick-garments h2{font-size:21px;margin:0 0 10px}
+  .care-group{margin-top:14px}
+  .care-group h3{font-size:17px;margin:0 0 8px;color:var(--teal-dark)}
+  .care-row{display:flex;flex-wrap:wrap;gap:8px}
+  .care-btn{width:76px;min-height:84px;border:2px solid var(--line);border-radius:16px;background:var(--bg);
+    color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px}
+  .care-btn svg{width:40px;height:40px}
+  .care-btn .cl{font-size:12px;font-weight:800;line-height:1.15;text-align:center}
+  .care-btn.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark)}
+  .care-explain{margin-top:16px;background:var(--teal-soft);color:var(--teal-dark);border-radius:16px;
+    padding:14px 16px;font-size:18px;font-weight:700;line-height:1.5}
+  .care-explain b{display:block;font-size:20px;margin-bottom:2px}
+  .combo-warn{display:none;margin-top:14px;background:var(--coral-soft);border:2px solid var(--coral);
+    border-radius:20px;padding:15px 17px;font-size:19px;font-weight:800;line-height:1.5;color:var(--ink)}
+  .combo-warn.on{display:block}
+  .combo-warn b{color:var(--coral);display:block;font-size:16px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+  .warn-badge{display:inline-block;margin-top:5px;font-size:14px;font-weight:900;color:var(--coral);
+    background:var(--coral-soft);border-radius:999px;padding:3px 10px}
+  .share-card{display:none;margin-top:16px}
+  .share-card.on{display:block}
+  .share-preview{background:var(--teal-solid);color:#fff;border-radius:22px;padding:22px 20px;text-align:center;overflow:hidden}
+  .stage-praise{position:absolute;top:44px;left:50%;transform:translate(-50%,-6px) scale(.92);z-index:7;
+    max-width:86%;background:rgba(9,92,84,.94);color:#fff;border-radius:999px;padding:9px 18px;
+    font-size:17px;font-weight:900;line-height:1.3;text-align:center;pointer-events:none;
+    opacity:0;transition:opacity .18s ease,transform .18s ease;overflow-wrap:break-word}
+  .stage-praise.on{opacity:1;transform:translate(-50%,0) scale(1)}
+  .stage.rubbing .wipe-knob{transform:scale(1.14);box-shadow:0 8px 22px rgba(9,92,84,.55)}
+  /* Silk/wool/leather: never invite rubbing — static picture only. */
+  .shirt-card.pro .stage{cursor:default;touch-action:auto}
+  .shirt-card.pro .wipe-line,.shirt-card.pro .wipe-knob,.shirt-card.pro .tag,
+  .shirt-card.pro .stage-row,.shirt-card.pro .scrub-row{display:none}
+  .stage.rubbing .wipe-line{width:6px;margin-left:-3px}
+  .praise-feed .pf:last-child{font-size:19px;border:2px solid var(--teal)}
+  .share-preview .blob{width:64px;height:64px;margin:0 auto 12px;
+    border-radius:58% 42% 55% 45%/48% 56% 44% 52%;
+    box-shadow:inset -7px -9px 0 rgba(0,0,0,.16),inset 6px 7px 0 rgba(255,255,255,.3)}
+  .share-head{font-size:clamp(22px,7vw,30px);font-weight:900;line-height:1.25;overflow-wrap:break-word}
+  .share-sub{font-size:clamp(15px,4.4vw,17px);font-weight:700;opacity:.92;margin-top:6px;line-height:1.45;overflow-wrap:break-word}
+  .share-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .share-btns button{flex:1;min-width:104px;min-height:54px;border-radius:16px;border:2px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:17px;font-weight:900;padding:9px 10px}
+  .share-btns .share-main{background:var(--teal-solid);border-color:var(--teal-solid);color:#fff}
+  .share-status{font-size:15px;color:var(--muted);font-weight:800;margin:10px 0 0;text-align:center}
+  .share-status:empty{display:none}
+
+  @media (prefers-reduced-motion: reduce){
+    .bubble{animation:none;opacity:0}
+    .stain-btn,.fabric-btn,.btn-primary,.btn-ghost,.mini-btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="langbar">
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" id="langEn">EN</button>
+      <button type="button" id="langKo">한국어</button>
+    </div>
+  </div>
+
+  <!-- 1. Pick a stain -->
+  <section class="screen on" id="screen-stain" aria-label="Pick a stain">
+    <div class="home-head">
+      <div>
+        <p class="app-name" id="appName">Stain SOS</p>
+        <h1 id="homeTitle">What got on it?</h1>
+        <p class="sub" id="homeSub">Tap one. We'll save the shirt.</p>
+      </div>
+      <svg class="mascot" width="72" height="82" viewBox="0 0 72 82" aria-hidden="true">
+        <path d="M36 4 C36 4 8 36 8 54 a28 24 0 0 0 56 0 C64 36 36 4 36 4Z" fill="#2bb3a3"/>
+        <path d="M36 12 C36 12 15 38 15 53 a21 18 0 0 0 42 0 C57 38 36 12 36 12Z" fill="#5cc9bc"/>
+        <circle cx="27" cy="54" r="3.4" fill="#12312e"/>
+        <circle cx="45" cy="54" r="3.4" fill="#12312e"/>
+        <path d="M29 63 q7 6 14 0" fill="none" stroke="#12312e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="20" cy="62" r="4.5" fill="#ffb3a7" opacity=".85"/>
+        <circle cx="52" cy="62" r="4.5" fill="#ffb3a7" opacity=".85"/>
+      </svg>
+    </div>
+    <div class="today-card" id="todayCard">
+      <span class="blob" id="todayBlob"></span>
+      <div class="grow">
+        <div class="today-kicker" id="todayKicker">Today's troublemaker</div>
+        <div class="today-name" id="todayName"></div>
+        <div class="today-sub" id="todaySub"></div>
+      </div>
+      <button class="today-btn" id="todayBtn" type="button">Rescue it</button>
+    </div>
+    <div class="search-card">
+      <label id="searchLabel" for="stainSearch">Can't find your stain?</label>
+      <p class="search-hint" id="searchHint"></p>
+      <input class="search-input" id="stainSearch" type="search" maxlength="40" autocomplete="off" />
+      <div class="missing-chips" id="missingChips"></div>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+      <div class="request-list" id="requestList"></div>
+    </div>
+    <div class="stain-grid" id="stainGrid"></div>
+
+    <div class="extra-card" aria-label="Daily stain quiz">
+      <div class="dex-head"><h2 id="quizTitle">Today's stain quiz</h2><span class="dex-count" id="quizScore"></span></div>
+      <p class="extra-sub" id="quizSub"></p>
+      <p class="quiz-q" id="quizQ"></p>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+      <p class="quiz-streak" id="quizStreak"></p>
+    </div>
+
+    <div class="extra-card" aria-label="My clothes">
+      <h2 id="garmentTitle">My clothes</h2>
+      <p class="extra-sub" id="garmentSub"></p>
+      <div class="garment-list" id="garmentList"></div>
+      <p class="garment-empty" id="garmentEmpty"></p>
+      <div class="garment-form">
+        <input class="garment-input" id="garmentName" type="text" maxlength="30" autocomplete="off" />
+        <div class="fabric-chips" id="garmentFabrics"></div>
+        <button class="btn-primary" id="garmentAdd" type="button" style="flex:none"></button>
+      </div>
+      <p class="garment-hint" id="garmentHint" aria-live="polite"></p>
+    </div>
+
+    <div class="dex" aria-label="Stain collection">
+      <div class="dex-head"><h2 id="dexTitle">Stain Dex</h2><span class="dex-count" id="dexCount"></span></div>
+      <p class="dex-rank" id="dexRank"></p>
+      <div class="dex-grid" id="dexGrid"></div>
+    </div>
+
+    <div class="dex" aria-label="Rescue log">
+      <div class="dex-head"><h2 id="logTitle">Rescue log</h2><span class="dex-count" id="logCount"></span></div>
+      <p class="log-empty" id="logEmpty"></p>
+      <ul class="log-list" id="logList"></ul>
+    </div>
+
+    <div class="extra-card" aria-label="Care label symbols">
+      <h2 id="careTitle">Care label, in plain words</h2>
+      <p class="extra-sub" id="careSub"></p>
+      <div id="careGroups"></div>
+      <div class="care-explain" id="careExplain" aria-live="polite"></div>
+    </div>
+
+    <div class="plus">
+      <h2 id="plusTitle">Plus, later — free for now</h2>
+      <p class="plus-sub" id="plusSub"></p>
+      <div class="plus-list" id="plusList"></div>
+      <p class="plus-note" id="plusNote"></p>
+    </div>
+    <p class="foot-note" id="footNote">Check the care label first — it wins every time.</p>
+    <p class="home-safety" id="homeSafety">Never mix chlorine bleach with vinegar or acidic cleaners (toxic gas). Patch-test a hidden inside seam first; silk &amp; leather go to a professional cleaner.</p>
+  </section>
+
+  <!-- 2. Emergency first move + stain age -->
+  <section class="screen" id="screen-emergency" aria-label="First move">
+    <div class="toprow">
+      <button class="back" id="backToStain2" aria-label="Back">←</button>
+      <span class="chip" id="pickedStainChip2"></span>
+    </div>
+    <h1 id="emergTitle">First 10 seconds</h1>
+    <div class="emerg-do">
+      <div class="emerg-label" id="doNowLabel">Do this now</div>
+      <p class="emerg-text" id="emergDo"></p>
+    </div>
+    <div class="emerg-dont">
+      <div class="emerg-label" id="dontNowLabel">Don't do this</div>
+      <p class="emerg-text" id="emergDont"></p>
+    </div>
+    <p class="silk-warn" id="silkWarn"></p>
+    <p class="safety-strip" id="safetyStrip" role="alert"></p>
+    <h2 class="cond-title" id="condTitle">How old is the stain?</h2>
+    <div class="cond-list" id="condList"></div>
+    <div class="bottom-bar">
+      <button class="btn-primary" id="btnToFabric">Got it — pick the fabric</button>
+    </div>
+  </section>
+
+  <!-- 3. Pick a fabric -->
+  <section class="screen" id="screen-fabric" aria-label="Pick a fabric">
+    <div class="toprow">
+      <button class="back" id="backToStain" aria-label="Back">←</button>
+      <span class="chip" id="pickedStainChip"></span>
+    </div>
+    <h1 id="fabricTitle">What's the fabric?</h1>
+    <p class="sub" id="fabricSub">Pick the closest one.</p>
+    <div class="quick-garments" id="quickGarments"></div>
+    <div class="fabric-list" id="fabricList"></div>
+  </section>
+
+  <!-- 4. Result -->
+  <section class="screen" id="screen-result" aria-label="Stain removal steps">
+    <div class="toprow">
+      <button class="back" id="backToFabric" aria-label="Back">←</button>
+      <span class="chip" id="resultChip"></span>
+    </div>
+    <div class="result-head"><h1 id="resultTitle"></h1></div>
+    <div class="combo-warn" id="comboWarn" role="alert"></div>
+    <div class="cond-banner" id="condBanner"></div>
+
+    <div class="shirt-card" id="shirtCard">
+      <div class="stage" id="stage" role="slider" tabindex="0"
+           aria-label="Before and after. Use left and right arrow keys to wipe." aria-valuemin="0" aria-valuemax="100" aria-valuenow="12">
+        <svg class="shirt" viewBox="0 0 400 272" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path d="M150 38 L96 58 L58 118 L104 138 L104 238 Q104 248 114 248 L286 248 Q296 248 296 238 L296 138 L342 118 L304 58 L250 38 Q236 62 200 62 Q164 62 150 38Z"
+                fill="#ffffff" stroke="#b9d6d2" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M150 38 Q164 62 200 62 Q236 62 250 38" fill="none" stroke="#b9d6d2" stroke-width="4"/>
+          <path d="M104 138 L104 238 M296 138 L296 238" stroke="#dcecea" stroke-width="3"/>
+          <circle cx="168" cy="120" r="5" fill="#cfe8ff"/><circle cx="238" cy="104" r="4" fill="#cfe8ff"/>
+          <path d="M196 176 l3 8 8 1 -6 6 2 8 -7-5 -7 5 2-8 -6-6 8-1Z" fill="#ffd166"/>
+        </svg>
+        <div class="layer-stained" id="stainedLayer">
+          <svg class="shirt" viewBox="0 0 400 272" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <path d="M150 38 L96 58 L58 118 L104 138 L104 238 Q104 248 114 248 L286 248 Q296 248 296 238 L296 138 L342 118 L304 58 L250 38 Q236 62 200 62 Q164 62 150 38Z"
+                  fill="#f3efe6" stroke="#c9bfa8" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M150 38 Q164 62 200 62 Q236 62 250 38" fill="none" stroke="#c9bfa8" stroke-width="4"/>
+            <g id="stainShapes"></g>
+          </svg>
+        </div>
+        <div class="stage-praise" id="stagePraise" aria-hidden="true"></div>
+        <span class="tag tag-after" id="tagAfter">After</span>
+        <span class="tag tag-before" id="tagBefore">Before</span>
+        <div class="wipe-line" id="wipeLine"></div>
+        <div class="wipe-knob" id="wipeKnob" aria-hidden="true">⇔</div>
+      </div>
+      <div class="stage-row">
+        <button class="mini-btn" id="btnBefore">Before</button>
+        <div class="rub-hint" id="rubHint">Swipe the stain<br>with your finger</div>
+        <button class="mini-btn" id="btnAfter">After</button>
+      </div>
+      <div class="scrub-row"><span id="rubPct"></span><span id="scrubCount"></span></div>
+    </div>
+    <div class="praise-feed" id="praiseFeed" aria-live="polite"></div>
+
+    <div class="praise" id="praise" aria-live="polite">
+      <svg class="mascot" width="56" height="64" viewBox="0 0 72 82" aria-hidden="true">
+        <path d="M36 4 C36 4 8 36 8 54 a28 24 0 0 0 56 0 C64 36 36 4 36 4Z" fill="#2bb3a3"/>
+        <path d="M36 12 C36 12 15 38 15 53 a21 18 0 0 0 42 0 C57 38 36 12 36 12Z" fill="#5cc9bc"/>
+        <path d="M22 53 q5-6 10 0 M40 53 q5-6 10 0" fill="none" stroke="#12312e" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M28 62 q8 8 16 0" fill="none" stroke="#12312e" stroke-width="3.4" stroke-linecap="round"/>
+        <circle cx="19" cy="61" r="4.5" fill="#ffb3a7"/><circle cx="53" cy="61" r="4.5" fill="#ffb3a7"/>
+      </svg>
+      <div class="lines" id="praiseLines"></div>
+    </div>
+
+    <div class="timer-card" id="timerCard">
+      <div class="timer-head"><h2 id="timerTitle">Rescue timer</h2><span class="timer-state" id="timerState"></span></div>
+      <p class="timer-sub" id="timerSub"></p>
+      <div class="timer-time" id="timerTime">10:00</div>
+      <div class="timer-bar"><i id="timerBarFill" style="width:100%"></i></div>
+      <div class="preset-row" id="timerPresets"></div>
+      <div class="timer-controls">
+        <button class="btn-primary" id="timerToggle">Start</button>
+        <button class="btn-ghost" id="timerReset">Reset</button>
+      </div>
+    </div>
+
+    <div class="house-card" id="houseCard">
+      <h2 id="houseTitle">What do you have at home?</h2>
+      <p class="extra-sub" id="houseSub"></p>
+      <div class="house-row" id="houseRow"></div>
+      <p class="house-note" id="houseNote" aria-live="polite"></p>
+    </div>
+
+    <div class="safety-box" role="alert">
+      <h2 id="safetyTitle">Safety first — read before you treat</h2>
+      <ul id="safetyList"></ul>
+    </div>
+
+    <div class="section">
+      <h2 id="stepsTitle">Do this, in this order</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+
+    <div class="section donts">
+      <h2 id="dontsTitle">Don't do this</h2>
+      <ul id="donts"></ul>
+    </div>
+
+    <div class="section">
+      <h2 id="productsTitle">What you'll need</h2>
+      <div class="products" id="products"></div>
+      <div class="subs" id="subs"></div>
+    </div>
+
+    <div class="caution" id="caution"></div>
+    <p class="disclaimer" id="disclaimer"></p>
+
+    <div class="check-card">
+      <h2 id="checkTitle">How did it go?</h2>
+      <p class="check-sub" id="checkSub"></p>
+      <div class="check-row">
+        <button class="check-btn" data-outcome="gone">Gone!</button>
+        <button class="check-btn" data-outcome="fainter">Fainter</button>
+        <button class="check-btn" data-outcome="still">Still there</button>
+      </div>
+      <div class="next-move" id="nextMove" aria-live="polite"></div>
+      <div class="share-card" id="shareCard">
+        <div class="share-preview">
+          <div class="blob" id="shareBlob"></div>
+          <div class="share-head" id="shareHead"></div>
+          <div class="share-sub" id="shareSub"></div>
+        </div>
+        <div class="share-btns">
+          <button class="share-main" id="shareBtn" type="button">Share</button>
+          <button id="shareCopy" type="button">Copy text</button>
+          <button id="shareDownload" type="button">Save image</button>
+        </div>
+        <p class="share-status" id="shareStatus" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <button class="btn-ghost" id="btnChangeFabric">Change fabric</button>
+      <button class="btn-ghost" id="btnNext">Next rescue ↻</button>
+      <button class="btn-primary" id="btnRestart">Another stain</button>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+/* ============================================================
+   Stain SOS — North America first.
+   EN is the primary experience: US stains, °F, oz / Tbsp / cups,
+   and products by the names on US store shelves.
+   KO is the localization, kimchi stain included.
+   ============================================================ */
+var I18N = {
+en: {
+  title: "Stain SOS — Remove Stains",
+  appName: "Stain SOS",
+  homeTitle: "What got on it?",
+  homeSub: "No photo guesswork — the right first move, in seconds.",
+  footNote: "Check the care label first — it wins every time.",
+  fabricTitle: "What's the fabric?",
+  fabricSub: "Pick the closest one.",
+  back: "Back",
+  before: "Before", after: "After",
+  rubHint: "Swipe the stain<br>with your finger",
+  stageLabel: "Before and after. Use left and right arrow keys to wipe.",
+  clean: "All clean!",
+  cleanPct: function(p){ return p + "% clean"; },
+  praiseHead: "Nice save — look at that!",
+  praiseSmall: "Now just follow the steps below, in order.",
+  stepsTitle: "Do this, in this order",
+  dontsTitle: "Don't do this",
+  productsTitle: "What you'll need",
+  cautionLabel: "Fabric heads-up",
+  disclaimer: "General guidance only — results vary by fabric and stain. The garment's care label and each product's own label come before anything here. Never mix chlorine bleach with vinegar or acidic cleaners: together they release toxic gas. Patch-test any new detergent or bleach on a hidden inside seam first. Silk, wool, leather, and anything pricey: don't treat at home — a professional cleaner is strongly recommended.",
+  safetyTitle: "Safety first — read before you treat",
+  safetyLines: [
+    "NEVER mix chlorine bleach with vinegar or any acidic cleaner — together they release toxic gas. Use one product at a time, and rinse well before switching products.",
+    "Patch-test first: dab any new detergent, bleach, or remover on a hidden inside seam, wait a few minutes, and check for fading before treating the stain.",
+    "Silk and leather (and wool or anything pricey): don't treat at home — a professional cleaner is strongly recommended."
+  ],
+  safetyStrip: "Never mix chlorine bleach with vinegar or acidic cleaners — together they release toxic gas.",
+  homeSafety: "Never mix chlorine bleach with vinegar or acidic cleaners (toxic gas). Patch-test a hidden inside seam first; silk & leather go to a professional cleaner.",
+  changeFabric: "Change fabric",
+  anotherStain: "Another stain",
+  nextRescue: "Next rescue ↻",
+  todayKicker: "Today's troublemaker",
+  todaySub: "One rescue a day keeps the hamper honest.",
+  todayBtn: "Rescue it",
+  dexTitle: "Stain Dex",
+  dexCount: function(n,total){ return n + " / " + total + " rescued"; },
+  dexRanks: ["Wipe a stain all the way clean to start your collection.",
+             "Rookie rescuer — the shirt lives another day.",
+             "Getting good at this. The hamper fears you.",
+             "Stain whisperer. Half the dex, done.",
+             "Laundry legend in the making.",
+             "Full dex! Every shirt in the house is safe."],
+  scrubs: function(n){ return n + (n===1 ? " scrub" : " scrubs"); },
+  milestones: {25:"It's moving! Keep going.",50:"Halfway there — look at that shine.",75:"Almost clean. One more push!"},
+  plusTitle: "Plus, later — free for now",
+  plusSub: "The 14 everyday stains stay free. These are the extras we're lining up for Plus — tap to peek, nothing is locked today.",
+  plusNote: "For now, everything here is free — no payment, no locked rescues. Later, core rescues stay free and Plus would be one simple unlock for the packs below.",
+  freeNow: "Free now",
+  emergTitle: "First 10 seconds",
+  doNow: "Do this now", dontNow: "Don't do this",
+  silkWarn: "Silk, wool, or leather? Ignore any rinse/wash step above — blot dry only, no water or home treatments. A professional cleaner is strongly recommended.",
+  condTitle: "How old is the stain?",
+  continueBtn: "Got it — pick the fabric",
+  conds: [
+    { id:"fresh", name:"Fresh", desc:"Just happened" },
+    { id:"dried", name:"Dried in", desc:"Hours to days old" },
+    { id:"heat", name:"Heat-set", desc:"Dryer, iron, or hot water already" }
+  ],
+  condBanner: {
+    fresh:"Fresh stain — you have the advantage. Move now and it usually comes right out.",
+    dried:"Dried-in stain — longer soak, plan on two rounds. That's normal, not failure.",
+    heat:"Heat-set stain — go longer, never hotter. It may fade over 2–3 rounds instead of vanishing in one."
+  },
+  driedStep: "It's dried in, so rehydrate first: soak 30 minutes in cold water (about 60°F) with 1 Tbsp liquid laundry detergent, then continue below.",
+  driedGreaseStep: "Dried, fatty stains need a longer pull: cover with baking soda for 30 minutes, brush it off, then continue below.",
+  heatStep: "Heat has set it, so soak 1 hour in cool water with 2 Tbsp oxygen bleach (color-safe if needed), then continue below. Repeat up to 3 rounds; if it stops improving, see a dry cleaner.",
+  heatDont: "Don't add more heat — no hot water, no dryer — until it's gone.",
+  timerTitle: "Rescue timer",
+  timerSub: "Tap a wait time from the steps, start it, and put the phone down.",
+  timerStart: "Start", timerPause: "Pause", timerResume: "Resume", timerReset: "Reset",
+  timerDone: "Time's up — next step. Nice waiting.",
+  timerReady: "Ready when you are", timerRunning: "Waiting…", timerPaused: "Paused",
+  minLabel: function(m){ return m + " min"; },
+  checkTitle: "How did it go?",
+  checkSub: "Check before any dryer heat — then tap one. We save it to your rescue log.",
+  outcomes: { gone:"Gone!", fainter:"Fainter", still:"Still there" },
+  nextMove: {
+    gone:"Saved — that's a rescue. Dex updated, shirt lives. Dry it however the label says.",
+    fainter:"Safe next move: repeat the soak + treatment once more, then check again. Fainter means it's working — keep it out of the dryer until it's gone.",
+    still:"Safe next move: no dryer heat. Repeat the cycle once; if round two doesn't budge it, take it to a dry cleaner and tell them the stain and what you already tried."
+  },
+  subsTitle: "No product? Use what's at home",
+  subNo: function(p){ return "No " + p + "?"; },
+  logTitle: "Rescue log",
+  logEmpty: "No rescues logged yet. Finish one and tap how it went — it'll live here on this device.",
+  logCount: function(n){ return n + (n===1 ? " rescue" : " rescues"); },
+  plusItems: [
+    { t:"Advanced Stain Pack", d:"Rust, pet messes, candle wax, paint, and 20+ tricky ones.", peek:"Rust preview: lemon juice plus salt on whites, sun-dry, rinse. Never chlorine bleach — it makes rust darker." },
+    { t:"Fabric Deep Guides", d:"Baby clothes, uniforms, upholstery, and delicates — step by step. (Leather basics are already free above: don't treat it at home.)", peek:"Baby-clothes preview: fragrance-free detergent, an extra rinse, and no fabric softener on anything that touches skin all day." },
+    { t:"Ad-free + Offline", d:"No ads, and every guide saved on your phone for the laundromat dead zone.", peek:"Right now there are no ads at all. This slot just stays clean if ads ever show up in the free version." }
+  ],
+  resultTitle: function(name){ return name + "? Here's the fix."; },
+  stains: [
+    { id:"coffee", name:"Coffee", color:"#7a4a21",
+      steps:["Rinse from the back with cold water (about 60°F) to push the coffee out, not in.",
+             "Spray stain pretreat spray, or rub in 1 Tbsp liquid laundry detergent. Wait 10 minutes.",
+             "Wash in warm water (about 100°F) with your usual detergent.",
+             "Still there? Soak 30 minutes in warm water with 2 Tbsp oxygen bleach, then wash again."],
+      donts:["Don't start with hot water — it sets the stain.",
+             "Cream and sugar in it? Rinse right away; they make it stickier."],
+      products:["Stain pretreat spray","Liquid laundry detergent","Oxygen bleach"],
+      praise:"Coffee comes out easy when you move fast. You did." },
+    { id:"wine", name:"Red Wine", color:"#7b1e3b",
+      steps:["Blot with a paper towel. Don't rub — you'll spread it.",
+             "Cover the spot with a thick layer of table salt or baking soda. Wait 15 minutes to pull the wine up.",
+             "Rinse cold (about 60°F), then spray stain pretreat spray and wait 10 minutes.",
+             "Wash in warm water (about 100°F). Check before the dryer — heat locks in what's left."],
+      donts:["Don't rub or scrub. Blot only.",
+             "Don't put it in the dryer until the stain is fully gone."],
+      products:["Paper towels","Table salt or baking soda","Stain pretreat spray"],
+      praise:"Wine night doesn't have to cost you the shirt." },
+    { id:"grease", name:"Grease & Oil", color:"#d9a521",
+      steps:["Blot up the extra with a paper towel. No rubbing.",
+             "Cover with baking soda or cornstarch for 15 minutes to soak up the oil, then brush it off.",
+             "Work in 1 tsp grease-fighting dish soap with your fingers. Wait 10 minutes.",
+             "Wash in the warmest water the label allows (about 100–120°F)."],
+      donts:["Don't wet it first — water spreads grease.",
+             "Don't use the dryer until it's gone. Dryer heat bakes grease in for good."],
+      products:["Paper towels","Baking soda","Grease-fighting dish soap"],
+      praise:"Grease fears dish soap. That's the whole trick." },
+    { id:"blood", name:"Blood", color:"#a41623",
+      steps:["Soak in cold water (about 60°F) for 30 minutes. Cold only.",
+             "Rub in 1 Tbsp liquid laundry detergent, or dab with 1 Tbsp hydrogen peroxide on whites. Wait 10 minutes.",
+             "Rinse cold and check. Repeat if needed before washing.",
+             "Wash cold (about 60°F) with detergent."],
+      donts:["Never use hot water — it cooks blood into the fabric.",
+             "No dryer until it's completely gone."],
+      products:["Cold water","Liquid laundry detergent","Hydrogen peroxide (whites)"],
+      praise:"Cold water is the whole secret. You remembered." },
+    { id:"ink", name:"Ink", color:"#2b3a8f",
+      steps:["Put a paper towel under the stain so ink has somewhere to go.",
+             "Dab — don't rub — with hand sanitizer or rubbing alcohol on a cotton swab.",
+             "Swap in a fresh paper towel as it picks up ink. Keep dabbing.",
+             "Spray stain pretreat spray, wait 10 minutes, wash warm (about 100°F)."],
+      donts:["Rubbing spreads ink everywhere. Dab only.",
+             "Don't soak it in water first."],
+      products:["Paper towels","Hand sanitizer or rubbing alcohol","Cotton swabs","Stain pretreat spray"],
+      praise:"Dab, dab, dab. That's how ink surrenders." },
+    { id:"makeup", name:"Makeup", color:"#e07a9b",
+      steps:["Lift off the extra with a spoon or the edge of a card — don't smear it.",
+             "Dab with makeup remover or micellar water on a cotton pad, from the outside in.",
+             "For foundation or lipstick, work in 1 tsp dish soap. Wait 10 minutes.",
+             "Wash warm (about 100°F) and check before drying."],
+      donts:["Don't rub with a dry tissue — it grinds makeup deeper.",
+             "Don't start with hot water."],
+      products:["Makeup remover or micellar water","Cotton pads","Dish soap"],
+      praise:"Makeup melts with the right remover. Easy win." },
+    { id:"sweat", name:"Sweat & Yellow", color:"#c9a94e",
+      steps:["Mix 4 Tbsp baking soda with 1/4 cup warm water into a paste. Spread it on the yellow spots.",
+             "Wait 30 minutes, then rinse.",
+             "For stubborn collars: soak 1 hour in warm water (about 100°F) with 2 Tbsp oxygen bleach.",
+             "Wash warm. Skip fabric softener — it traps sweat in the fabric."],
+      donts:["Don't let sweaty shirts sit in the hamper for days.",
+             "Chlorine bleach can make yellow stains worse on synthetics."],
+      products:["Baking soda","Oxygen bleach","Stain pretreat spray"],
+      praise:"The soak does the work. You just wait." },
+    { id:"grass", name:"Grass", color:"#3e8e4f",
+      steps:["Brush off loose dirt and grass. Don't wet it yet.",
+             "Soak 30 minutes in cold water (about 60°F) with 2 Tbsp oxygen bleach.",
+             "Rub in 1 Tbsp liquid laundry detergent and gently work it with a soft brush.",
+             "Wash in warm water (about 100°F). Repeat the soak if green remains."],
+      donts:["Don't start with hot water — it sets the green.",
+             "No dryer until the stain is gone."],
+      products:["Oxygen bleach","Liquid laundry detergent","Soft brush"],
+      praise:"Grass stains look tough. They're not, with a soak." },
+    { id:"tomato", name:"Tomato Sauce", color:"#c93b22",
+      steps:["Lift the solids off with a spoon, then rinse cold (about 60°F) from the back to push the sauce out.",
+             "Work in 1 tsp dish soap or spray stain pretreat spray — tomato sauce carries oil too. Wait 10 minutes.",
+             "Wash in warm water (about 100°F) with your usual detergent.",
+             "Still orange? Soak 30 minutes in warm water with 2 Tbsp oxygen bleach, wash again, and sun-dry if the label allows — sunlight fades tomato."],
+      donts:["Don't start with hot water — it sets the red pigment.",
+             "Don't put it in the dryer until the orange is fully gone."],
+      products:["Spoon","Dish soap","Stain pretreat spray","Oxygen bleach"],
+      praise:"Pasta night survives. The shirt does too." },
+    { id:"chocolate", name:"Chocolate", color:"#5a3421",
+      steps:["Scrape off the excess with a spoon. Don't rub — you'll grind it in.",
+             "Rinse cold (about 60°F) from the back. Cold keeps the milk and fat from setting.",
+             "Work in 1 tsp dish soap or liquid laundry detergent and wait 15 minutes.",
+             "Wash in warm water (about 100°F). Still there? Soak 30 minutes with 2 Tbsp oxygen bleach and wash again."],
+      donts:["Don't use hot water first — it melts the fat deeper and sets the milk.",
+             "Don't scrub a fresh chocolate smear. Scrape, rinse, then treat."],
+      products:["Spoon","Dish soap","Liquid laundry detergent","Oxygen bleach"],
+      praise:"Chocolate is two stains in one — and you beat both." },
+    { id:"turmeric", name:"Turmeric & Curry", color:"#e0a100",
+      steps:["Shake or blot off the excess. Rinse cold (about 60°F) from the back.",
+             "Work in 1 tsp dish soap — curry carries oil along with the yellow. Wait 10 minutes.",
+             "Soak 30 minutes in warm water (about 100°F) with 2 Tbsp oxygen bleach (color-safe if needed).",
+             "Wash warm, then dry in sunlight if the label allows. Sunlight is turmeric's worst enemy — it fades the yellow."],
+      donts:["Don't start with hot water — heat locks the yellow in.",
+             "Patch-test synthetics first. Turmeric loves to dye them permanently."],
+      products:["Dish soap","Oxygen bleach","Cold water"],
+      praise:"Turmeric looks permanent. Sunlight disagrees." },
+    { id:"deodorant", name:"Deodorant Marks", color:"#9fb6ad",
+      steps:["Fresh white marks? Rub the fabric against itself, or with a dry towel — most of it lifts right off.",
+             "Yellow buildup: soak 30 minutes in equal parts white vinegar and water (1/2 cup each).",
+             "Make a paste of 4 Tbsp baking soda and 1/4 cup warm water, spread it on, and wait 30 minutes.",
+             "Wash in warm water (about 100°F). Repeat the soak if yellow remains."],
+      donts:["Don't use chlorine bleach — with antiperspirant aluminum it can make yellow stains worse.",
+             "Don't iron over the marks. Heat sets them into the fibers."],
+      products:["White vinegar","Baking soda","Oxygen bleach","Soft brush"],
+      praise:"White marks are easy. Yellow ones just need the soak." },
+    { id:"sunscreen", name:"Sunscreen", color:"#e8c96a",
+      steps:["Blot up the extra with a paper towel. Don't rub it wider.",
+             "Cover with cornstarch or baking soda for 20 minutes to pull the oils up, then brush it off.",
+             "Work in 1 tsp grease-fighting dish soap and wait 10 minutes.",
+             "Wash in the warmest water the label allows (about 100–120°F). Repeat if it still feels greasy."],
+      donts:["Never chlorine bleach — sunscreen's avobenzone plus chlorine turns orange-pink and stays.",
+             "Don't dry it with heat until the greasy feel is gone."],
+      products:["Paper towels","Cornstarch","Grease-fighting dish soap","Oxygen bleach"],
+      praise:"Sunscreen is just grease in disguise. You handled it." },
+    { id:"mud", name:"Mud", color:"#6b4a2f",
+      steps:["Let the mud dry completely first. Wet mud just spreads.",
+             "Brush and shake off as much dry dirt as you can, outside if possible.",
+             "Soak 30 minutes in cold water (about 60°F) with 1 Tbsp liquid laundry detergent, or spray stain pretreat spray and wait 15 minutes.",
+             "Wash in warm water (about 100°F). Whites still dingy? Soak with 2 Tbsp oxygen bleach and wash again."],
+      donts:["Don't rub wet mud — you push clay deeper into the weave.",
+             "Don't start with hot water. It sets the clay stain."],
+      products:["Soft brush","Liquid laundry detergent","Stain pretreat spray","Oxygen bleach"],
+      praise:"Dry first, brush second. Mud never stood a chance." }
+  ],
+  fabrics: [
+    { id:"cotton", name:"Cotton", desc:"Tees · towels · everyday clothes",
+      caution:"Cotton is tough and forgiving. Still, patch-test a new product on an inside seam first." },
+    { id:"white", name:"Whites", desc:"White shirts · white tees",
+      caution:"Whites can take oxygen bleach, and chlorine bleach only if the label says so. Keep chlorine bleach off any colored trim or logos." },
+    { id:"color", name:"Colors", desc:"Anything with color",
+      caution:"Skip chlorine bleach — it will take the color with the stain. Oxygen bleach labeled color-safe is fine; patch-test first." },
+    { id:"knit", name:"Knit & Sweater", desc:"Sweaters · cardigans",
+      caution:"Knits stretch and pill when scrubbed. Press and blot instead of rubbing, squeeze — don't wring — and dry flat." },
+    { id:"silk", name:"Silk & Wool", desc:"Dress clothes · suits · coats",
+      caution:"Silk and wool hate water and strong detergent. Blot dry only, mark the spot, and take it to a dry cleaner. Tell them what it is and when it happened." },
+    { id:"leather", name:"Leather", desc:"Jackets · bags · shoes · suede",
+      caution:"Leather and suede: don't treat at home. Water, detergent, alcohol, and heat can stain, stiffen, or crack it. Blot dry only and take it to a professional leather cleaner." },
+    { id:"poly", name:"Polyester & Activewear", desc:"Leggings · gym clothes · dri-fit",
+      caution:"Activewear rules: no chlorine bleach, no high dryer heat, no fabric softener. Cool wash inside out, hang dry when you can — heat and softener trap odor in the fibers." },
+    { id:"denim", name:"Denim", desc:"Jeans · jean jackets",
+      caution:"Denim fades. Turn it inside out, wash cold, and don't scrub one spot hard or you'll rub out a pale patch. Hang dry inside out to keep the color." }
+  ],
+  guide: {
+    silkSteps:["Blot with a dry, soft cloth to lift what you can.",
+               "Don't add water or detergent.",
+               "Mark the spot and take it to a dry cleaner. Tell them what spilled and when."],
+    silkDonts:["Don't rinse or scrub — water alone can leave a ring on silk.",
+               "Don't blast it with hot air."],
+    silkProducts:["Dry soft cloth","Dry cleaner"],
+    leatherSteps:["Blot gently with a dry, soft cloth to lift what sits on the surface. Don't rub.",
+               "Don't add water, detergent, alcohol, vinegar, or heat — and don't try a home leather product on a fresh stain.",
+               "Note what spilled and when, keep it away from heat, and take it to a professional leather cleaner as soon as you can."],
+    leatherDonts:["Don't wash, soak, or scrub leather or suede at home.",
+               "Don't use a hair dryer or radiator to dry it — heat stiffens and cracks leather.",
+               "Never mix chlorine bleach with vinegar or acidic cleaners (toxic gas) — and neither belongs on leather."],
+    leatherProducts:["Dry soft cloth","Professional leather cleaner"],
+    knitDont: "Don't wring or scrub — it stretches and pills.",
+    knitSwap: ["gently work it with a soft brush","press it in gently with your fingers"],
+    whiteProduct: "Oxygen bleach",
+    whiteStep: "Still showing? Soak 20 minutes in warm water (about 100°F) with 2 Tbsp oxygen bleach, then wash again.",
+    colorDont: "No chlorine bleach — it strips color. Color-safe oxygen bleach only."
+  }
+},
+ko: {
+  title: "얼룩아 가라 — 옷 얼룩 제거",
+  appName: "얼룩아 가라",
+  homeTitle: "뭐 묻었어요?",
+  homeSub: "사진 판정 없이, 첫 행동부터 바로 알려드려요.",
+  footNote: "옷 라벨을 먼저 확인해 주세요.",
+  fabricTitle: "어떤 옷이에요?",
+  fabricSub: "가장 가까운 걸 눌러주세요.",
+  back: "뒤로",
+  before: "전", after: "후",
+  rubHint: "얼룩을 손가락으로<br>쓱 밀어보세요",
+  stageLabel: "전후 비교. 좌우 방향키로 밀어보세요.",
+  clean: "깨끗해졌어요",
+  cleanPct: function(p){ return "깨끗해진 만큼 " + p + "%"; },
+  praiseHead: "쓱쓱, 깨끗해졌어요!",
+  praiseSmall: "이제 아래 순서대로만 하면 돼요.",
+  stepsTitle: "바로 이렇게 하세요",
+  dontsTitle: "하지 마세요",
+  productsTitle: "필요한 것",
+  cautionLabel: "옷감 주의",
+  disclaimer: "이 안내는 일반적인 정보예요. 결과는 옷감과 얼룩에 따라 달라질 수 있고, 옷 라벨의 세탁 표시와 각 제품 라벨이 이 안내보다 먼저예요. 락스(염소계 표백제)와 식초·산성 세제는 절대 섞지 마세요. 함께 쓰면 유독가스가 나옵니다. 처음 쓰는 세제·표백제는 안 보이는 옷 안쪽 솔기에 먼저 찍어 색이 빠지지 않는지 확인하세요. 실크·울·가죽·고가 옷은 집에서 처리하지 말고 전문 세탁소를 권장해요.",
+  safetyTitle: "안전 먼저 — 바르기 전에 읽어주세요",
+  safetyLines: [
+    "락스(염소계 표백제)와 식초·산성 세제는 절대 섞지 마세요. 함께 쓰면 유독가스가 나옵니다. 한 번에 한 제품만 쓰고, 제품을 바꿀 땐 충분히 헹구세요.",
+    "먼저 안쪽 테스트: 처음 쓰는 세제·표백제·얼룩 제거제는 안 보이는 옷 안쪽 솔기에 먼저 찍어보고, 몇 분 뒤 색이 빠지지 않는지 확인한 뒤 얼룩에 바르세요.",
+    "실크·가죽(울·고가 옷 포함)은 집에서 처리하지 말고 전문 세탁소를 권장해요."
+  ],
+  safetyStrip: "락스와 식초·산성 세제는 절대 혼합 금지 — 함께 쓰면 유독가스가 나옵니다.",
+  homeSafety: "락스+식초·산성 세제 혼합 금지(유독가스). 안 보이는 안쪽 먼저 테스트, 실크·가죽은 전문 세탁소 권장.",
+  changeFabric: "옷감 바꾸기",
+  anotherStain: "다른 얼룩 보기",
+  nextRescue: "다음 구조 ↻",
+  todayKicker: "오늘의 말썽 얼룩",
+  todaySub: "하루에 하나씩, 옷 한 벌 살리기.",
+  todayBtn: "구조하기",
+  dexTitle: "얼룩 도감",
+  dexCount: function(n,total){ return total + "개 중 " + n + "개 구조"; },
+  dexRanks: ["얼룩을 끝까지 밀어 깨끗하게 만들면 도감이 채워져요.",
+             "새내기 구조대 — 옷이 하루 더 살았어요.",
+             "손이 익었어요. 빨래바구니가 긴장해요.",
+             "얼룩 도사. 도감 절반을 채웠어요.",
+             "세탁 전설이 되어가는 중이에요.",
+             "도감 완성! 집안 모든 옷이 안전해요."],
+  scrubs: function(n){ return "문지르기 " + n + "번"; },
+  milestones: {25:"움직이기 시작했어요! 계속 밀어요.",50:"절반 왔어요. 반짝이는 거 보이세요?",75:"거의 깨끗해요. 한 번만 더!"},
+  plusTitle: "Plus는 나중에 — 지금은 전부 무료",
+  plusSub: "일상 얼룩 15종은 계속 무료예요. 아래는 Plus로 준비 중인 것들이고, 눌러서 미리 볼 수 있어요. 지금 잠긴 건 없어요.",
+  plusNote: "당분간은 전부 무료예요. 결제도, 잠긴 구조도 없어요. 나중에도 핵심 구조는 무료로 두고, Plus는 아래 팩을 한 번에 여는 단순한 잠금 해제로 갈게요.",
+  freeNow: "지금 무료",
+  emergTitle: "첫 10초",
+  doNow: "지금 할 것", dontNow: "하지 말 것",
+  silkWarn: "실크·울·가죽이면 위의 헹구기·빨기 단계는 건너뛰세요. 물·세제 없이 마른 천으로 눌러만 닦고 전문 세탁소를 권장해요.",
+  condTitle: "얼룩이 얼마나 됐어요?",
+  continueBtn: "알겠어요 — 옷감 고르기",
+  conds: [
+    { id:"fresh", name:"방금 묻음", desc:"신선한 얼룩" },
+    { id:"dried", name:"말랐음", desc:"몇 시간에서 며칠 지남" },
+    { id:"heat", name:"열 받음", desc:"건조기·다리미·뜨거운 물을 이미 거침" }
+  ],
+  condBanner: {
+    fresh:"방금 묻은 얼룩 — 지금이 제일 잘 빠져요. 바로 움직이세요.",
+    dried:"마른 얼룩 — 오래 담그고 두 번 반복하는 게 정상이에요. 실패가 아니에요.",
+    heat:"열 받은 얼룩 — 더 뜨겁게가 아니라 더 오래. 한 번에 안 사라지고 2~3번에 옅어질 수 있어요."
+  },
+  driedStep: "말랐으니 먼저 불려요: 찬물에 액체세제를 풀어 30분 담근 뒤 아래 순서로 가세요.",
+  driedGreaseStep: "마른 기름기 얼룩은 오래 빨아내야 해요: 베이킹소다를 덮어 30분 두고 털어낸 뒤 아래 순서로 가세요.",
+  heatStep: "열로 굳었으니 찬물에 산소계 표백제를 풀어 1시간 담근 뒤 아래 순서로 가세요. 최대 3번까지 반복하고, 더 안 옅어지면 세탁점에 맡기세요.",
+  heatDont: "더 이상 열을 주지 마세요. 뜨거운 물도, 건조기도 얼룩이 빠질 때까지 금지예요.",
+  timerTitle: "구조 타이머",
+  timerSub: "순서에 나온 기다리는 시간을 눌러 시작하고, 폰은 내려놓으세요.",
+  timerStart: "시작", timerPause: "일시정지", timerResume: "계속", timerReset: "처음부터",
+  timerDone: "시간 다 됐어요 — 다음 순서로 가세요. 잘 기다렸어요.",
+  timerReady: "준비되면 시작하세요", timerRunning: "기다리는 중…", timerPaused: "일시정지됨",
+  minLabel: function(m){ return m + "분"; },
+  checkTitle: "어떻게 됐어요?",
+  checkSub: "건조기 열을 주기 전에 확인하고 하나를 눌러주세요. 구조 기록에 저장돼요.",
+  outcomes: { gone:"빠졌어요!", fainter:"옅어졌어요", still:"아직 있어요" },
+  nextMove: {
+    gone:"저장했어요 — 구조 성공. 도감도 채워졌고 옷이 살았어요. 라벨대로 말리세요.",
+    fainter:"안전한 다음 수: 담그기+처리를 한 번 더 반복하고 다시 확인하세요. 옅어졌다는 건 되고 있다는 뜻이에요. 다 빠질 때까지 건조기는 금지예요.",
+    still:"안전한 다음 수: 건조기 열은 주지 마세요. 한 번 더 반복하고, 두 번째에도 그대로면 세탁점에 맡기며 얼룩 종류와 이미 해본 방법을 알려주세요."
+  },
+  subsTitle: "없으면 집에 있는 것으로",
+  subNo: function(p){ return p + " 없으면"; },
+  logTitle: "구조 기록",
+  logEmpty: "아직 기록이 없어요. 구조를 마치고 결과를 누르면 이 기기에 남아요.",
+  logCount: function(n){ return n + "번 구조"; },
+  plusItems: [
+    { t:"고급 얼룩 팩", d:"녹물, 반려동물, 촛농, 페인트까지 까다로운 얼룩 20종 이상.", peek:"녹물 미리보기: 흰옷에 레몬즙과 소금을 바르고 햇볕에 말린 뒤 헹궈요. 락스는 녹 자국을 더 진하게 해요." },
+    { t:"옷감별 심화 가이드", d:"아기옷, 유니폼, 소파 천, 섬세한 옷을 단계별로. (가죽 기본 안내는 위에 무료로 있어요: 집에서 하지 마세요.)", peek:"아기옷 미리보기: 무향 세제, 헹굼 한 번 더, 하루 종일 피부에 닿는 옷에는 섬유유연제를 빼세요." },
+    { t:"광고 제거 + 오프라인", d:"광고 없이, 모든 가이드를 폰에 저장해 빨래방에서도 바로.", peek:"지금은 광고가 아예 없어요. 나중에 무료 버전에 광고가 생겨도 이 자리는 깨끗하게 유지돼요." }
+  ],
+  resultTitle: function(name){ return name + ", 이렇게 빼요"; },
+  stains: [
+    { id:"kimchi", name:"김치", color:"#d63a2a",
+      steps:["건더기를 털어내고, 옷 뒤쪽에서 찬물로 헹궈요.",
+             "액체세제를 얼룩에 바르고 10분 두세요.",
+             "미지근한 물로 조물조물 빨아 헹궈요.",
+             "자국이 남으면 햇볕에 말려보세요. 김치 자국은 햇볕에 옅어져요."],
+      donts:["뜨거운 물부터 붓지 마세요. 색이 굳어요.",
+             "마른 채로 오래 두지 마세요."],
+      products:["액체세제","부드러운 칫솔","찬물"],
+      praise:"김치 자국, 겁먹지 않아도 돼요." },
+    { id:"coffee", name:"커피", color:"#7a4a21",
+      steps:["찬물로 뒤쪽에서 헹궈 커피를 빼내요.",
+             "액체세제를 바르고 10분 두세요.",
+             "미지근한 물로 빨아 헹궈요."],
+      donts:["뜨거운 물로 바로 빨지 마세요.",
+             "설탕·우유 든 커피는 더 빨리 헹궈야 해요."],
+      products:["액체세제","베이킹소다","찬물"],
+      praise:"커피는 빨리 헹굴수록 잘 빠져요." },
+    { id:"wine", name:"레드와인", color:"#7b1e3b",
+      steps:["키친타월로 눌러 빨아내요. 문지르면 번져요.",
+             "소금이나 베이킹소다를 두껍게 덮어 15분 두세요. 와인을 빨아올려요.",
+             "찬물로 헹구고 액체세제를 얼룩에 발라 10분 두세요.",
+             "미지근한 물로 빨아요. 자국이 다 빠지기 전엔 건조기에 넣지 마세요. 열이 자국을 굳혀요."],
+      donts:["문지르거나 비비지 마세요. 눌러만 닦으세요.",
+             "자국이 완전히 빠지기 전엔 건조기에 넣지 마세요."],
+      products:["키친타월","소금 또는 베이킹소다","액체세제"],
+      praise:"와인 마신 밤이 옷까지 망치진 않아요." },
+    { id:"oil", name:"기름", color:"#d9a521",
+      steps:["키친타월로 눌러 기름을 빨아내요. 문지르지 마세요.",
+             "주방세제를 얼룩에 바르고 10분 두세요.",
+             "미지근한 물로 빨아 헹궈요."],
+      donts:["물부터 붓지 마세요. 기름이 번져요.",
+             "뜨거운 물에 바로 넣지 마세요."],
+      products:["키친타월","주방세제","미지근한 물"],
+      praise:"기름은 세제가 먼저예요. 잘하셨어요." },
+    { id:"blood", name:"피", color:"#a41623",
+      steps:["찬물에 담가 조물조물 헹궈요. 찬물만 쓰세요.",
+             "액체세제를 바르고 10분 두세요.",
+             "찬물로 다시 헹궈 확인해요."],
+      donts:["뜨거운 물은 절대 안 돼요. 피가 굳어 안 빠져요.",
+             "건조기에 넣지 마세요. 자국이 굳어요."],
+      products:["찬물","액체세제"],
+      praise:"찬물만 기억하면 돼요. 그게 전부예요." },
+    { id:"ink", name:"잉크", color:"#2b3a8f",
+      steps:["얼룩 아래에 키친타월을 대세요.",
+             "손소독제나 알코올을 면봉에 묻혀 톡톡 두드려요.",
+             "키친타월을 바꿔가며 잉크를 옮겨 빼요.",
+             "액체세제로 빨아 헹궈요."],
+      donts:["세게 문지르면 잉크가 번져요.",
+             "물에 바로 담그지 마세요."],
+      products:["키친타월","손소독제","면봉","액체세제"],
+      praise:"톡톡 두드리는 게 비결이에요." },
+    { id:"makeup", name:"화장품", color:"#e07a9b",
+      steps:["클렌징오일이나 주방세제를 얼룩에 발라요.",
+             "부드러운 천으로 눌러 닦아내요.",
+             "액체세제로 빨아 헹궈요."],
+      donts:["마른 휴지로 세게 문지르지 마세요. 번져요.",
+             "뜨거운 물부터 쓰지 마세요."],
+      products:["클렌징오일","주방세제","부드러운 천"],
+      praise:"화장품은 기름으로 녹이는 거예요." },
+    { id:"sweat", name:"땀 · 누런때", color:"#c9a94e",
+      steps:["미지근한 물에 액체세제와 베이킹소다를 풀어요.",
+             "30분 담갔다가 조물조물 빨아요.",
+             "햇볕에 말리면 누런 기가 옅어져요."],
+      donts:["땀 묻은 채 오래 쌓아두지 마세요.",
+             "염소계 표백제를 자주 쓰면 옷이 상해요."],
+      products:["액체세제","베이킹소다","미지근한 물"],
+      praise:"담가두는 시간이 일을 다 해요." },
+    { id:"fruit", name:"과일", color:"#8e3b8f",
+      steps:["찬물로 뒤쪽에서 헹궈 과즙을 빼내요.",
+             "액체세제를 바르고 10분 두세요.",
+             "미지근한 물로 빨아 헹궈요."],
+      donts:["뜨거운 물을 붓지 마세요. 색이 굳어요.",
+             "마른 채로 두면 자국이 진해져요."],
+      products:["액체세제","찬물","식초"],
+      praise:"과일 자국은 시간 싸움이에요. 이겼어요." },
+    { id:"tomato", name:"토마토", color:"#c93b22",
+      steps:["건더기를 숟가락으로 걷어내고, 옷 뒤쪽에서 찬물로 헹궈요.",
+             "주방세제나 액체세제를 얼룩에 바르고 10분 두세요. 토마토 소스에는 기름도 섞여 있어요.",
+             "미지근한 물로 빨아 헹궈요.",
+             "주황 자국이 남으면 산소계 표백제에 30분 담갔다 다시 빨고, 햇볕에 말려보세요. 햇볕이 토마토 자국을 옅게 해요."],
+      donts:["뜨거운 물부터 붓지 마세요. 붉은 색이 굳어요.",
+             "자국이 다 빠지기 전엔 건조기에 넣지 마세요."],
+      products:["주방세제","액체세제","산소계 표백제","찬물"],
+      praise:"파스타는 먹어도 옷은 살렸어요." },
+    { id:"chocolate", name:"초콜릿", color:"#5a3421",
+      steps:["숟가락으로 긁어내세요. 문지르면 더 깊이 박혀요.",
+             "옷 뒤쪽에서 찬물로 헹궈요. 찬물이라야 우유와 기름이 굳지 않아요.",
+             "주방세제나 액체세제를 바르고 15분 두세요.",
+             "미지근한 물로 빨아요. 남으면 산소계 표백제에 30분 담갔다 다시 빨아요."],
+      donts:["뜨거운 물을 먼저 쓰지 마세요. 기름이 녹아 더 깊이 들어가요.",
+             "묻은 직후 세게 비비지 마세요. 긁고, 헹구고, 그다음 세제예요."],
+      products:["주방세제","액체세제","산소계 표백제","찬물"],
+      praise:"초콜릿은 얼룩 두 개가 겹친 건데, 둘 다 이겼어요." },
+    { id:"turmeric", name:"카레", color:"#e0a100",
+      steps:["건더기를 털어내고 옷 뒤쪽에서 찬물로 헹궈요.",
+             "주방세제를 얼룩에 바르고 10분 두세요. 카레에는 기름도 섞여 있어요.",
+             "산소계 표백제를 푼 미지근한 물에 30분 담가두세요.",
+             "빨아서 햇볕에 말리세요. 햇볕이 카레의 노란 자국을 옅게 해줘요."],
+      donts:["뜨거운 물부터 붓지 마세요. 노란 색이 굳어요.",
+             "합성섬유는 먼저 안쪽에 발라보세요. 카레가 옷을 물들일 수 있어요."],
+      products:["주방세제","산소계 표백제","찬물"],
+      praise:"카레 자국, 햇볕이 제일 무서워해요." },
+    { id:"deodorant", name:"데오도란트", color:"#9fb6ad",
+      steps:["방금 생긴 흰 자국은 옷끼리 비비거나 마른 수건으로 문지르면 대부분 떨어져요.",
+             "누렇게 굳은 자국은 식초와 물을 1:1로 섞어 30분 담가두세요.",
+             "베이킹소다를 물에 개어 바르고 30분 두세요.",
+             "미지근한 물로 빨아요. 누런 기가 남으면 담그기를 한 번 더 해요."],
+      donts:["락스(염소계 표백제)는 쓰지 마세요. 데오도란트 성분과 만나면 누런 자국이 더 심해져요.",
+             "자국 위에 다림질하지 마세요. 열이 자국을 굳혀요."],
+      products:["식초","베이킹소다","산소계 표백제","부드러운 칫솔"],
+      praise:"흰 자국은 쉽고, 누런 자국은 담그기가 답이에요." },
+    { id:"sunscreen", name:"선크림", color:"#e8c96a",
+      steps:["키친타월로 눌러 빨아내요. 문지르면 번져요.",
+             "베이킹소다나 옥수수전분을 덮어 20분 두고 기름을 빨아낸 뒤 털어내요.",
+             "주방세제를 얼룩에 바르고 10분 두세요.",
+             "라벨이 허용하는 가장 따뜻한 물로 빨아요. 기름기가 남으면 한 번 더 반복해요."],
+      donts:["락스(염소계 표백제)는 절대 안 돼요. 선크림 성분과 만나면 주황·분홍 자국이 남아요.",
+             "기름기가 다 빠지기 전엔 건조기 열을 주지 마세요."],
+      products:["키친타월","옥수수전분","주방세제","산소계 표백제"],
+      praise:"선크림은 사실 기름 얼룩이에요. 잘 처리했어요." },
+    { id:"mud", name:"진흙", color:"#6b4a2f",
+      steps:["진흙이 완전히 마를 때까지 기다리세요. 젖은 진흙은 번지기만 해요.",
+             "마른 흙을 솔로 털고 흔들어 최대한 떨어내요.",
+             "액체세제를 푼 찬물에 30분 담가두세요.",
+             "미지근한 물로 빨아요. 흰옷에 자국이 남으면 산소계 표백제에 담갔다 다시 빨아요."],
+      donts:["젖은 진흙을 문지르지 마세요. 흙이 옷감 속으로 들어가요.",
+             "뜨거운 물부터 쓰지 마세요. 흙 자국이 굳어요."],
+      products:["부드러운 칫솔","액체세제","산소계 표백제","찬물"],
+      praise:"말리고 털기, 그게 진흙 이기는 법이에요." }
+  ],
+  fabrics: [
+    { id:"cotton", name:"면", desc:"티셔츠 · 수건 · 일상복",
+      caution:"면은 비교적 튼튼해요. 그래도 처음 쓰는 세제는 옷 안쪽에 먼저 발라보세요." },
+    { id:"white", name:"흰옷", desc:"흰 셔츠 · 흰 티",
+      caution:"흰옷은 산소계 표백제를 쓸 수 있어요. 염소계 표백제(락스)는 라벨을 꼭 확인하고, 색 있는 부분에는 닿지 않게 하세요." },
+    { id:"color", name:"색옷", desc:"색 있는 옷 전부",
+      caution:"색옷은 표백제를 쓰면 색이 빠져요. 세제를 바르기 전에 옷 안쪽 작은 곳에 발라 색이 빠지지 않는지 먼저 확인하세요." },
+    { id:"knit", name:"니트", desc:"스웨터 · 가디건",
+      caution:"니트는 비비면 늘어나고 보풀이 생겨요. 문지르지 말고 눌러 닦고, 빨 때는 눌러 짜서 평평하게 말리세요." },
+    { id:"silk", name:"실크 · 울", desc:"고급옷 · 정장 · 코트",
+      caution:"실크·울은 물과 세제에 약해요. 집에서 비비면 옷이 상할 수 있으니, 얼룩 위치만 표시해서 전문 세탁점에 맡기세요." },
+    { id:"leather", name:"가죽", desc:"재킷 · 가방 · 신발 · 스웨이드",
+      caution:"가죽·스웨이드는 집에서 처리하지 마세요. 물·세제·알코올·열이 자국을 굳히고 가죽을 딱딱하게 갈라지게 할 수 있어요. 마른 천으로 눌러만 닦고 전문 가죽 세탁점에 맡기세요." },
+    { id:"poly", name:"폴리에스터·운동복", desc:"레깅스 · 운동복 · 기능성 옷",
+      caution:"운동복 규칙: 염소계 표백제 금지, 건조기 고온 금지, 섬유유연제 금지. 뒤집어서 찬물로 빨고 걸어 말리세요. 열과 유연제가 땀 냄새를 옷감에 가둬요." },
+    { id:"denim", name:"데님", desc:"청바지 · 청재킷",
+      caution:"데님은 물이 빠져요. 뒤집어서 찬물로 빨고, 한곳만 세게 비비면 하얀 자국이 남아요. 뒤집은 채로 걸어 말리면 색이 오래 가요." }
+  ],
+  guide: {
+    silkSteps:["마른 부드러운 천으로 눌러서 묻은 것만 빨아내요.",
+               "물이나 세제를 바르지 마세요.",
+               "얼룩 위치를 표시해서 전문 세탁점에 맡기세요. \"언제, 뭐가 묻었는지\" 알려주세요."],
+    silkDonts:["물로 비비거나 세제를 바르지 마세요. 옷이 상해요.",
+               "뜨거운 바람으로 말리지 마세요."],
+    silkProducts:["마른 부드러운 천","전문 세탁점"],
+    leatherSteps:["마른 부드러운 천으로 살살 눌러 표면에 묻은 것만 빨아내요. 문지르지 마세요.",
+               "물·세제·알코올·식초·열을 대지 마세요. 방금 묻은 얼룩에 집에 있는 가죽 제품도 바르지 마세요.",
+               "언제 뭐가 묻었는지 적어두고, 열에서 멀리 둔 채 가능한 빨리 전문 가죽 세탁점에 맡기세요."],
+    leatherDonts:["가죽·스웨이드를 집에서 빨거나 담그거나 문지르지 마세요.",
+               "헤어드라이어나 난방으로 말리지 마세요. 열이 가죽을 딱딱하게 갈라지게 해요.",
+               "락스와 식초·산성 세제는 절대 섞지 마세요(유독가스). 둘 다 가죽에 쓰면 안 돼요."],
+    leatherProducts:["마른 부드러운 천","전문 가죽 세탁점"],
+    knitDont: "비틀어 짜거나 세게 비비지 마세요. 늘어나요.",
+    knitSwap: ["조물조물 빨아","눌러가며 살살 빨아"],
+    whiteProduct: "산소계 표백제",
+    whiteStep: "자국이 남으면 산소계 표백제에 20분 담갔다 헹궈요.",
+    colorDont: "표백제를 쓰지 마세요. 색이 빠져요."
+  }
+}
+};
+
+/* ---------- household substitutes (benchmark: use what's at home) ---------- */
+var SUBS = {
+en: [
+  ["pretreat", "Rub in liquid laundry detergent instead — same job, a few minutes slower."],
+  ["hydrogen peroxide", "Skip it and do an oxygen-bleach soak instead."],
+  ["hand sanitizer", "Whichever you have — sanitizer and rubbing alcohol do the same job here."],
+  ["makeup remover", "Micellar water, or a drop of coconut or olive oil, then dish soap to lift the oil."],
+  ["liquid laundry detergent", "A pea-size drop of dish soap works in a pinch."],
+  ["oxygen bleach", "Baking soda paste for 30 minutes, then sun-dry if the label allows."],
+  ["paper towel", "A clean white cloth or a coffee filter."],
+  ["table salt", "Cornstarch or baking soda — anything dry and absorbent."],
+  ["baking soda", "Cornstarch for absorbing; a little dish soap for scrubbing."],
+  ["dish soap", "Liquid laundry detergent, worked in the same way."],
+  ["cold water", "Cool tap water is fine — just keep it cold, not warm."],
+  ["cotton swab", "The corner of a white cloth, wrapped tight."],
+  ["cotton pad", "A soft white cloth."],
+  ["soft brush", "An old soft toothbrush."],
+  ["white vinegar", "Diluted lemon juice does a similar job — patch-test colors first."],
+  ["cornstarch", "Baking soda absorbs oil the same way."],
+  ["spoon", "The edge of a credit card or a butter knife."]
+],
+ko: [
+  ["마른 부드러운 천", null],
+  ["전문 세탁점", null],
+  ["산소계 표백제", "베이킹소다 반죽을 바르고 30분 두세요."],
+  ["클렌징오일", "식용유 한 방울을 바른 뒤 주방세제로 닦아내도 돼요."],
+  ["손소독제", "소독용 알코올도 같은 역할을 해요."],
+  ["액체세제", "주방세제 한 방울로 대신할 수 있어요."],
+  ["주방세제", "액체세제를 같은 방식으로 발라도 돼요."],
+  ["키친타월", "깨끗한 흰 천이나 커피 필터도 돼요."],
+  ["베이킹소다", "옥수수전분이나 밀가루로 흡수시켜도 돼요."],
+  ["미지근한 물", "찬물에 세제를 풀어도 되지만 조금 더 오래 담가주세요."],
+  ["찬물", "미지근하지 않은 수돗물이면 돼요."],
+  ["면봉", "흰 천 모서리를 단단히 감아 쓰세요."],
+  ["부드러운 칫솔", "헌 칫솔이면 충분해요."],
+  ["부드러운 천", "깨끗한 흰 수건도 돼요."],
+  ["식초", "없으면 건너뛰고 세제 단계만 해도 돼요."],
+  ["옥수수전분", "베이킹소다도 기름을 똑같이 빨아내요."]
+]
+};
+
+/* ---------- cross-language stain keys ----------
+   EN and KO catalogs differ slightly: EN "grease" is KO "oil", and
+   kimchi/fruit exist only in KO while grass exists only in EN.
+   Records and the dex are keyed by the shared stainKey() so a rescue
+   made in one language shows up, translated, in the other. */
+var STAIN_ALIAS = { oil:"grease" };
+function stainKey(id){
+  var raw = (id && typeof id === "object") ? id.id : id;
+  return raw ? (STAIN_ALIAS[raw] || raw) : raw;
+}
+/* Names for stains that have no slot in the other language's catalog,
+   so log entries still translate instead of staying in the old language. */
+var CROSS_NAME = {
+  kimchi:{ en:"Kimchi",       ko:"김치" },
+  fruit: { en:"Fruit",        ko:"과일" },
+  grass: { en:"Grass",        ko:"풀" },
+  grease:{ en:"Grease & Oil", ko:"기름" }
+};
+function stainNameFor(entry){
+  var key = entry && entry.stainId ? stainKey(entry.stainId) : null;
+  if (!key && entry && entry.stainName){
+    ["en","ko"].forEach(function(l){
+      I18N[l].stains.forEach(function(st){
+        if (st.name === entry.stainName) key = stainKey(st.id);
+      });
+    });
+    if (!key) Object.keys(CROSS_NAME).forEach(function(k){
+      if (CROSS_NAME[k].en === entry.stainName || CROSS_NAME[k].ko === entry.stainName) key = k;
+    });
+  }
+  if (key){
+    var hit = I18N[state.lang].stains.filter(function(st){ return stainKey(st.id) === key; })[0];
+    if (hit) return hit.name;
+    if (CROSS_NAME[key]) return CROSS_NAME[key][state.lang];
+  }
+  return (entry && entry.stainName) || "";
+}
+function fabricNameFor(entry){
+  var id = entry && entry.fabricId ? entry.fabricId : null;
+  if (!id && entry && entry.fabricName){
+    ["en","ko"].forEach(function(l){
+      I18N[l].fabrics.forEach(function(fb){
+        if (fb.name === entry.fabricName) id = fb.id;
+      });
+    });
+  }
+  if (id){
+    var hit = I18N[state.lang].fabrics.filter(function(fb){ return fb.id === id; })[0];
+    if (hit) return hit.name;
+  }
+  return (entry && entry.fabricName) || "";
+}
+function isRescued(st){
+  var key = stainKey(st.id);
+  if (state.rescued[key] || state.rescued[st.id]) return true;
+  return Object.keys(STAIN_ALIAS).some(function(a){
+    return STAIN_ALIAS[a] === key && !!state.rescued[a];
+  });
+}
+function markRescued(st){
+  if (st) state.rescued[stainKey(st.id)] = true;
+}
+
+/* ---------- state ---------- */
+var state = { lang:"en", stain:null, fabric:null, condition:"fresh", wipe:12, done:false,
+              rescued:{}, scrubs:0, milestonesHit:{}, lastX:null, logId:null,
+              timer:{ total:600, remain:600, running:false, endAt:0, preset:10, stainId:null } };
+
+/* Dex + rescue log persist on this device (localStorage). */
+var STORE_KEY = "stain-sos-v1";
+var store = { rescued:{}, log:[], garments:[], quiz:{}, household:{}, requests:[] };
+function loadStore(){
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw){
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object"){
+        /* Migrate pre-alias keys (e.g. KO "oil") onto the shared key. */
+        store.rescued = {};
+        Object.keys(parsed.rescued || {}).forEach(function(k){
+          if (parsed.rescued[k]) store.rescued[stainKey(k)] = true;
+        });
+        store.log = Array.isArray(parsed.log) ? parsed.log : [];
+        store.garments = Array.isArray(parsed.garments) ? parsed.garments : [];
+        store.quiz = (parsed.quiz && typeof parsed.quiz === "object") ? parsed.quiz : {};
+        store.household = (parsed.household && typeof parsed.household === "object") ? parsed.household : {};
+        store.requests = Array.isArray(parsed.requests) ? parsed.requests : [];
+      }
+    }
+  } catch(e){}
+  state.rescued = store.rescued;
+}
+function saveStore(){
+  store.rescued = state.rescued;
+  store.log = store.log.slice(0, 30);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e){}
+}
+var $ = function(id){ return document.getElementById(id); };
+function T(){ return I18N[state.lang]; }
+
+function show(id){
+  ["screen-stain","screen-emergency","screen-fabric","screen-result"].forEach(function(s){
+    $(s).classList.toggle("on", s===id);
+  });
+  window.scrollTo(0,0);
+}
+
+/* ---------- language ---------- */
+function setLang(lang){
+  state.lang = lang;
+  state.stain = null; state.fabric = null; state.condition = "fresh"; state.logId = null;
+  resetTimer(10);
+  var t = T();
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  $("langEn").classList.toggle("on", lang==="en");
+  $("langKo").classList.toggle("on", lang==="ko");
+  $("appName").textContent = t.appName;
+  $("homeTitle").textContent = t.homeTitle;
+  $("homeSub").textContent = t.homeSub;
+  $("footNote").textContent = t.footNote;
+  $("fabricTitle").textContent = t.fabricTitle;
+  $("fabricSub").textContent = t.fabricSub;
+  $("backToStain").setAttribute("aria-label", t.back);
+  $("backToStain2").setAttribute("aria-label", t.back);
+  $("emergTitle").textContent = t.emergTitle;
+  $("doNowLabel").textContent = t.doNow;
+  $("dontNowLabel").textContent = t.dontNow;
+  $("silkWarn").textContent = t.silkWarn;
+  $("condTitle").textContent = t.condTitle;
+  $("btnToFabric").textContent = t.continueBtn;
+  $("timerTitle").textContent = t.timerTitle;
+  $("timerSub").textContent = t.timerSub;
+  $("timerReset").textContent = t.timerReset;
+  $("checkTitle").textContent = t.checkTitle;
+  $("checkSub").textContent = t.checkSub;
+  $("logTitle").textContent = t.logTitle;
+  document.querySelectorAll(".check-btn").forEach(function(b){
+    b.textContent = t.outcomes[b.getAttribute("data-outcome")];
+    b.classList.remove("on");
+  });
+  $("nextMove").classList.remove("on");
+  $("backToFabric").setAttribute("aria-label", t.back);
+  $("tagBefore").textContent = t.before;
+  $("tagAfter").textContent = t.after;
+  $("btnBefore").textContent = t.before;
+  $("btnAfter").textContent = t.after;
+  $("rubHint").innerHTML = t.rubHint;
+  $("stage").setAttribute("aria-label", t.stageLabel);
+  $("stepsTitle").textContent = t.stepsTitle;
+  $("dontsTitle").textContent = t.dontsTitle;
+  $("productsTitle").textContent = t.productsTitle;
+  $("disclaimer").textContent = t.disclaimer;
+  $("safetyTitle").textContent = t.safetyTitle;
+  $("safetyList").innerHTML = t.safetyLines.map(function(line){
+    var li = document.createElement("li"); li.textContent = line; return li.outerHTML;
+  }).join("");
+  $("safetyStrip").textContent = t.safetyStrip;
+  $("homeSafety").textContent = t.homeSafety;
+  $("btnChangeFabric").textContent = t.changeFabric;
+  $("btnRestart").textContent = t.anotherStain;
+  $("btnNext").textContent = t.nextRescue;
+  $("todayKicker").textContent = t.todayKicker;
+  $("todaySub").textContent = t.todaySub;
+  $("todayBtn").textContent = t.todayBtn;
+  $("dexTitle").textContent = t.dexTitle;
+  $("plusTitle").textContent = t.plusTitle;
+  $("plusSub").textContent = t.plusSub;
+  $("plusNote").textContent = t.plusNote;
+  buildStains();
+  buildFabrics();
+  buildConds();
+  buildToday();
+  buildDex();
+  buildLog();
+  buildPlus();
+  buildQuiz();
+  buildSearch();
+  buildGarments();
+  buildCare();
+  buildHouse();
+  updateTimerUI();
+  resetResult();
+  show("screen-stain");
+}
+$("langEn").addEventListener("click", function(){ setLang("en"); });
+$("langKo").addEventListener("click", function(){ setLang("ko"); });
+
+/* ---------- 1. stain buttons ---------- */
+function buildStains(){
+  var grid = $("stainGrid");
+  grid.innerHTML = "";
+  T().stains.forEach(function(st){
+    var b = document.createElement("button");
+    b.className = "stain-btn";
+    var longest = Math.max.apply(null, st.name.split(/\s+/).map(function(w){ return w.length; }));
+    var isLong = longest >= 8 || /[가-힣]{5,}/.test(st.name);
+    b.innerHTML = '<span class="blob" style="background:'+st.color+'"></span>' +
+                  '<span class="name'+(isLong ? " long" : "")+'">'+st.name+'</span>';
+    b.addEventListener("click", function(){ pickStain(st); });
+    grid.appendChild(b);
+  });
+}
+
+/* ---------- 2. fabric buttons ---------- */
+function buildFabrics(){
+  buildQuickGarments();
+  var flist = $("fabricList");
+  flist.innerHTML = "";
+  function addBtn(fb){
+    var b = document.createElement("button");
+    b.className = "fabric-btn";
+    var warn = (state.stain && comboWarning(state.stain, fb))
+      ? '<span class="warn-badge">! '+UI2[state.lang].careful+'</span>' : '';
+    b.innerHTML = '<span><span class="name">'+fb.name+'</span>' +
+                  '<span class="desc">'+fb.desc+'</span>'+warn+'</span>' +
+                  '<span class="arrow">›</span>';
+    b.addEventListener("click", function(){
+      state.fabric = fb; state.logId = null;
+      renderResult();
+      show("screen-result");
+    });
+    flist.appendChild(b);
+  }
+  var fabrics = T().fabrics;
+  fabrics.slice(0,5).forEach(addBtn);
+  if (fabrics.length > 5){
+    var h = document.createElement("h2");
+    h.className = "more-fabrics";
+    h.textContent = UI2[state.lang].moreFabrics;
+    flist.appendChild(h);
+    fabrics.slice(5).forEach(addBtn);
+  }
+}
+
+function pickStain(st){
+  state.stain = st; state.fabric = null;
+  state.condition = "fresh"; state.logId = null;
+  resetResult();
+  var chip = '<span class="dot" style="background:'+st.color+'"></span>'+st.name;
+  $("pickedStainChip").innerHTML = chip;
+  $("pickedStainChip2").innerHTML = chip;
+  /* 10-second emergency: one do, one don't — before any other question. */
+  $("emergDo").textContent = st.steps[0];
+  $("emergDont").textContent = st.donts[0];
+  buildConds();
+  buildFabrics(); /* refresh careful-combo badges for this stain */
+  show("screen-emergency");
+}
+function buildConds(){
+  var list = $("condList"); list.innerHTML = "";
+  T().conds.forEach(function(c){
+    var b = document.createElement("button");
+    b.className = "cond-btn" + (state.condition===c.id ? " on" : "");
+    b.setAttribute("aria-pressed", state.condition===c.id ? "true" : "false");
+    b.innerHTML = '<span><span class="name">'+c.name+'</span>' +
+                  '<span class="desc">'+c.desc+'</span></span>' +
+                  '<span class="mark">✓</span>';
+    b.addEventListener("click", function(){
+      state.condition = c.id;
+      buildConds();
+    });
+    list.appendChild(b);
+  });
+}
+$("btnToFabric").addEventListener("click", function(){
+  if (pendingGarmentId){
+    var g = (store.garments||[]).filter(function(x){ return x.id===pendingGarmentId; })[0];
+    pendingGarmentId = null;
+    if (g){
+      var fb = T().fabrics.filter(function(f){ return f.id===g.fabricId; })[0];
+      if (fb){ state.fabric = fb; state.logId = null; renderResult(); show("screen-result"); return; }
+    }
+  }
+  buildQuickGarments();
+  show("screen-fabric");
+});
+$("backToStain2").addEventListener("click", function(){ buildDex(); buildLog(); show("screen-stain"); });
+
+/* ---------- today / dex / plus ---------- */
+function buildToday(){
+  var stains = T().stains, now = new Date();
+  var day = Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
+  var st = stains[day % stains.length];
+  $("todayBlob").style.background = st.color;
+  $("todayName").textContent = st.name;
+  $("todayBtn").onclick = function(){ pickStain(st); };
+}
+function buildDex(){
+  var stains = T().stains, n = 0;
+  $("dexGrid").innerHTML = stains.map(function(st){
+    var got = isRescued(st); if (got) n++;
+    return '<div class="dex-slot'+(got?" got":"")+'">' +
+      '<div class="blob"'+(got?' style="background:'+st.color+'"':"")+'></div>' +
+      '<div class="nm">'+(got?st.name:"?")+'</div></div>';
+  }).join("");
+  $("dexCount").textContent = T().dexCount(n, stains.length);
+  var r = T().dexRanks;
+  $("dexRank").textContent = n===0 ? r[0] : n>=stains.length ? r[5] :
+    n>=Math.ceil(stains.length*0.7) ? r[4] :
+    n>=Math.ceil(stains.length*0.45) ? r[3] : n>=3 ? r[2] : r[1];
+}
+function buildLog(){
+  var t = T(), log = store.log || [];
+  $("logCount").textContent = log.length ? t.logCount(log.length) : "";
+  $("logEmpty").textContent = log.length ? "" : t.logEmpty;
+  $("logEmpty").style.display = log.length ? "none" : "block";
+  $("logList").innerHTML = log.slice(0,5).map(function(e){
+    var when = new Date(e.ts).toLocaleDateString(state.lang==="ko" ? "ko-KR" : "en-US",
+      { month:"short", day:"numeric" });
+    var out = t.outcomes[e.outcome] || e.outcome;
+    return "<li><span>"+stainNameFor(e)+" · "+fabricNameFor(e)+
+      ' <span class="when">'+when+'</span></span><span class="out">'+out+"</span></li>";
+  }).join("");
+}
+function buildPlus(){
+  var list = $("plusList"); list.innerHTML = "";
+  T().plusItems.forEach(function(item){
+    var b = document.createElement("button");
+    b.className = "plus-item"; b.type = "button";
+    b.innerHTML = '<span class="grow"><span class="pt">'+item.t+'</span>' +
+      '<span class="pd" style="display:block">'+item.d+'</span></span>' +
+      '<span class="free-badge">'+T().freeNow+'</span>';
+    b.addEventListener("click", function(){
+      var open = b.querySelector(".peek");
+      if (open){ open.remove(); return; }
+      var p = document.createElement("span");
+      p.className = "pd peek"; p.style.display = "block"; p.style.marginTop = "8px";
+      p.textContent = item.peek;
+      b.querySelector(".grow").appendChild(p);
+    });
+    list.appendChild(b);
+  });
+}
+$("btnNext").addEventListener("click", function(){
+  var stains = T().stains, pool = stains.filter(function(s){
+    return !state.stain || s.id !== state.stain.id;
+  });
+  pickStain(pool[Math.floor(Math.random()*pool.length)]);
+});
+
+$("backToStain").addEventListener("click", function(){ show("screen-emergency"); });
+$("backToFabric").addEventListener("click", function(){ resetResult(); show("screen-fabric"); });
+$("btnChangeFabric").addEventListener("click", function(){ resetResult(); show("screen-fabric"); });
+$("btnRestart").addEventListener("click", function(){
+  state.stain = null; state.fabric = null; resetResult(); buildDex(); buildLog(); show("screen-stain");
+});
+
+/* ---------- 3. result ---------- */
+function buildGuide(st, fb){
+  var g = T().guide, t = T();
+  var steps = st.steps.slice(), donts = st.donts.slice(), products = st.products.slice();
+
+  if (fb.id === "leather"){
+    return { steps:g.leatherSteps.slice(), donts:g.leatherDonts.slice(),
+             products:g.leatherProducts.slice(), origProducts:g.leatherProducts.slice(), missingUsed:[] };
+  }
+  if (fb.id === "silk"){
+    steps = g.silkSteps.slice();
+    donts = g.silkDonts.concat(donts.slice(0,1));
+    products = g.silkProducts.slice();
+    return { steps:steps, donts:donts, products:products, origProducts:products, missingUsed:[] };
+  }
+  /* Stain age changes the plan: dried = rehydrate longer, heat-set = longer, never hotter. */
+  if (state.condition === "dried"){
+    steps = [(["grease","oil","chocolate","sunscreen","deodorant"].indexOf(st.id) >= 0) ? t.driedGreaseStep : t.driedStep].concat(steps);
+  } else if (state.condition === "heat"){
+    steps = [t.heatStep].concat(steps);
+    donts = [t.heatDont].concat(donts);
+  }
+  if (fb.id === "knit"){
+    steps = steps.map(function(s){ return s.replace(g.knitSwap[0], g.knitSwap[1]); });
+    donts = [g.knitDont].concat(donts);
+  } else if (fb.id === "white"){
+    if (products.indexOf(g.whiteProduct) < 0) products.push(g.whiteProduct);
+    steps.push(g.whiteStep);
+  } else if (fb.id === "color"){
+    donts = [g.colorDont].concat(donts);
+  } else if (fb.id === "poly"){
+    var koP = state.lang === "ko";
+    steps = steps.map(function(x){
+      return koP ? x.replace(/미지근한 물/g, "찬물")
+        : x.replace(/the warmest water the label allows \(about 100–120°F\)/g, "cool water (about 80°F)")
+           .replace(/warm water \(about 100°F\)/g, "cool water (about 80°F)")
+           .replace(/Wash warm/g, "Wash cool").replace(/wash warm/g, "wash cool");
+    });
+    steps = [koP
+      ? "먼저 뒤집으세요. 얼룩 처리는 겉에서 하고, 빨 때는 뒤집은 채로 찬물 세탁해요."
+      : "Turn it inside out for the wash — treat the stain from the outside first, then wash cool and inside out."].concat(steps);
+    donts = (koP
+      ? ["염소계 표백제(락스)는 쓰지 마세요. 신축성과 고무줄을 망쳐요.",
+         "건조기 고온은 금지예요. 걸어 말리거나 약한 열만 쓰세요. 열이 땀 냄새를 굳혀요.",
+         "섬유유연제는 빼세요. 옷감을 코팅해 땀 냄새를 가둬요."]
+      : ["No chlorine bleach — it breaks down stretch and elastic.",
+         "No high dryer heat — hang dry or tumble low. Heat locks odor into activewear.",
+         "No fabric softener — it coats the fabric and traps sweat smell."]).concat(donts);
+  } else if (fb.id === "denim"){
+    var koD = state.lang === "ko";
+    steps = steps.map(function(x){
+      return koD ? x.replace(/미지근한 물/g, "찬물")
+        : x.replace(/the warmest water the label allows \(about 100–120°F\)/g, "cold water (about 60°F)")
+           .replace(/warm water \(about 100°F\)/g, "cold water (about 60°F)")
+           .replace(/Wash warm/g, "Wash cold").replace(/wash warm/g, "wash cold");
+    });
+    steps = [koD
+      ? "데님을 뒤집으세요. 얼룩은 뒤쪽에서 처리하고, 빨 때는 뒤집은 채로 찬물만 써요. 그래야 물이 덜 빠져요."
+      : "Turn the denim inside out. Treat the stain from the back, then wash cold and inside out so the dye stays put."].concat(steps);
+    donts = (koD
+      ? ["뜨거운 물은 데님 물을 빨리 빼요. 찬물만 쓰세요.",
+         "한곳만 세게 비비지 마세요. 색이 빠져 하얀 자국이 남아요.",
+         "건조기는 피하세요. 열이 줄이고 바래게 해요. 뒤집어 걸어 말리세요."]
+      : ["Hot water fades denim fast — cold only.",
+         "Don't scrub one spot hard — you'll rub the dye out and leave a pale patch.",
+         "Skip the dryer if you can — heat shrinks and fades. Hang dry inside out."]).concat(donts);
+  }
+  var adapted = adaptHousehold(steps, products);
+  return { steps:adapted.steps, donts:donts, products:adapted.products,
+           origProducts:products, missingUsed:adapted.missingUsed };
+}
+
+function buildSubs(guide){
+  var t = T(), rows = [], seen = {};
+  var missingUsed = guide.missingUsed || [];
+  /* Missing household items: the steps above are already swapped. */
+  missingUsed.forEach(function(id){
+    rows.push("<b>"+t.subNo(houseLabel(id))+"</b> "+houseSubText(id));
+  });
+  guide.origProducts.forEach(function(prod){
+    var lower = prod.toLowerCase();
+    for (var i=0;i<SUBS[state.lang].length;i++){
+      var key = SUBS[state.lang][i][0], sub = SUBS[state.lang][i][1];
+      if (lower.indexOf(key.toLowerCase()) >= 0){
+        var hid = houseIdForText(prod);
+        /* Already covered above, or the user has it — no "No X?" row. */
+        if (hid && (missingUsed.indexOf(hid) >= 0 || hasHouse(hid))) break;
+        if (sub && !seen[prod] && !mentionsMissingHouse(sub)){ seen[prod]=true;
+          rows.push("<b>"+t.subNo(prod)+"</b> "+sub); }
+        break;
+      }
+    }
+  });
+  var title = missingUsed.length ? UI2[state.lang].swappedTitle : t.subsTitle;
+  $("subs").innerHTML = rows.length
+    ? "<h3>"+title+"</h3>" + rows.map(function(r){
+        return '<div class="sub-row">'+r+"</div>"; }).join("")
+    : "";
+}
+
+function stainSVG(color){
+  return '<g fill="'+color+'">' +
+    '<path d="M196 108 q34-16 52 8 q20 26 4 52 q-14 24-46 20 q-36-4-42-34 q-6-32 32-46Z" opacity=".88"/>' +
+    '<circle cx="262" cy="104" r="10" opacity=".75"/>' +
+    '<circle cx="158" cy="176" r="8" opacity=".7"/>' +
+    '<circle cx="244" cy="196" r="6" opacity=".65"/>' +
+    '<path d="M206 188 q4 26-4 38 q-8-12-4-38Z" opacity=".8"/></g>';
+}
+
+function renderGuide(){
+  if (!state.stain || !state.fabric) return;
+  var g = buildGuide(state.stain, state.fabric);
+  $("steps").innerHTML = g.steps.map(function(s,i){
+    return '<li><span class="num">'+(i+1)+'</span><span>'+s+'</span></li>';
+  }).join("");
+  $("donts").innerHTML = g.donts.map(function(d){ return "<li>"+d+"</li>"; }).join("");
+  $("products").innerHTML = g.products.map(function(p){ return "<span>"+escHtml(p)+"</span>"; }).join("");
+  buildSubs(g);
+  buildHouse(g.missingUsed);
+  buildTimerPresets(g.steps);
+}
+
+function renderResult(){
+  var st = state.stain, fb = state.fabric, t = T();
+  resetResult();
+  var condName = t.conds.filter(function(c){ return c.id===state.condition; })[0].name;
+  $("resultChip").innerHTML =
+    '<span class="dot" style="background:'+st.color+'"></span>'+st.name+" · "+fb.name+" · "+condName;
+  var cw = comboWarning(st, fb);
+  $("comboWarn").innerHTML = cw
+    ? "<b>! "+UI2[state.lang].comboTitle+"</b>"+cw : "";
+  $("comboWarn").classList.toggle("on", !!cw);
+  $("shareCard").classList.remove("on");
+  $("shareStatus").textContent = "";
+  var isPro = fb.id === "leather" || fb.id === "silk";
+  $("condBanner").textContent = isPro ? UI2[state.lang].proBanner : t.condBanner[state.condition];
+  $("resultTitle").textContent = fb.id === "leather" ? UI2[state.lang].leatherTitle(st.name)
+    : fb.id === "silk" ? UI2[state.lang].silkTitle(st.name) : t.resultTitle(st.name);
+  $("checkSub").textContent = isPro ? UI2[state.lang].proCheckSub : t.checkSub;
+  $("stainShapes").innerHTML = stainSVG(st.color);
+
+  $("timerCard").style.display = isPro ? "none" : "block";
+  $("houseCard").style.display = isPro ? "none" : "block";
+  /* Silk/wool/leather: static picture, no swipe/rub invitation. */
+  $("shirtCard").classList.toggle("pro", isPro);
+  stage.setAttribute("role", isPro ? "img" : "slider");
+  stage.setAttribute("tabindex", isPro ? "-1" : "0");
+  stage.setAttribute("aria-label", isPro ? UI2[state.lang].proStageLabel : t.stageLabel);
+  if (isPro) setWipe(0);
+  renderGuide();
+  document.querySelectorAll(".check-btn").forEach(function(b){ b.classList.remove("on"); });
+  $("nextMove").classList.remove("on");
+  $("caution").innerHTML = "<b>"+t.cautionLabel+" · "+fb.name+"</b><br>"+fb.caution;
+  $("praiseLines").innerHTML =
+    "<span>"+t.praiseHead+"</span>" +
+    "<span>"+st.praise+"</span>" +
+    '<span class="small">'+t.praiseSmall+'</span>';
+  setWipe(state.wipe);
+}
+
+/* ---------- before/after wipe + rubbing ---------- */
+var stage = $("stage");
+function resetResult(){
+  state.wipe = 12; state.done = false;
+  state.scrubs = 0; state.milestonesHit = {}; state.lastX = null;
+  $("praiseFeed").innerHTML = "";
+  $("praiseFeed").classList.remove("on");
+  $("stagePraise").classList.remove("on");
+  stage.classList.remove("rubbing");
+  $("scrubCount").textContent = T().scrubs(0);
+  $("praise").classList.remove("on");
+  stage.querySelectorAll(".bubble").forEach(function(b){ b.remove(); });
+  setWipe(state.wipe);
+}
+function isProFabric(){
+  return !!(state.fabric && (state.fabric.id === "leather" || state.fabric.id === "silk"));
+}
+function setWipe(pct){
+  if (isProFabric()) pct = 0; /* static stain picture — nothing to wipe */
+  pct = Math.max(0, Math.min(100, pct));
+  state.wipe = pct;
+  $("stainedLayer").style.clipPath = "inset(0 0 0 " + pct + "%)";
+  $("wipeLine").style.left = pct + "%";
+  $("wipeKnob").style.left = "clamp(28px," + pct + "%,calc(100% - 28px))";
+  stage.setAttribute("aria-valuenow", Math.round(pct));
+  $("rubPct").textContent = pct >= 92 ? T().clean : T().cleanPct(Math.round(pct));
+  [25,50,75].forEach(function(m){
+    if (pct >= m && !state.milestonesHit[m]){
+      state.milestonesHit[m] = true;
+      addPraise(T().milestones[m]);
+      popKnob();
+      if (navigator.vibrate) navigator.vibrate(15);
+    }
+  });
+  if (pct >= 92 && !state.done){
+    state.done = true;
+    if (state.stain){ markRescued(state.stain); saveStore(); }
+    $("praise").classList.add("on");
+    burstBubbles(); popKnob();
+    if (navigator.vibrate) navigator.vibrate([25,40,25]);
+  }
+  if (pct < 60 && state.done){
+    state.done = false;
+    $("praise").classList.remove("on");
+  }
+}
+var stagePraiseTimer = null;
+function addPraise(text){
+  var feed = $("praiseFeed");
+  feed.classList.add("on");
+  var d = document.createElement("div");
+  d.className = "pf"; d.textContent = text;
+  feed.appendChild(d);
+  while (feed.children.length > 4) feed.removeChild(feed.firstChild);
+  /* Big chip right on the shirt, so praise lands mid-scrub on a phone. */
+  var chip = $("stagePraise");
+  chip.textContent = text;
+  chip.classList.add("on");
+  clearTimeout(stagePraiseTimer);
+  stagePraiseTimer = setTimeout(function(){ chip.classList.remove("on"); }, 1600);
+}
+function popKnob(){
+  var k = $("wipeKnob");
+  k.classList.add("pop");
+  setTimeout(function(){ k.classList.remove("pop"); }, 160);
+}
+var lastBubble = 0;
+function trailBubble(xPct, yPct){
+  var now = Date.now();
+  if (now - lastBubble < 38) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  lastBubble = now;
+  /* A fat bubble plus a small sidekick, right under the finger. */
+  [[16 + Math.random()*24, 0], [7 + Math.random()*10, (Math.random()*10 - 5)]].forEach(function(cfg){
+    var b = document.createElement("span");
+    b.className = "bubble";
+    b.style.width = b.style.height = cfg[0] + "px";
+    b.style.left = "calc(" + (xPct + cfg[1]) + "% - " + (cfg[0]/2) + "px)";
+    b.style.bottom = Math.max(4, 100 - yPct) + "%";
+    stage.appendChild(b);
+    setTimeout(function(){ b.remove(); }, 1200);
+  });
+}
+function burstBubbles(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (var i=0;i<16;i++){
+    var b = document.createElement("span");
+    b.className = "bubble";
+    var size = 12 + Math.random()*26;
+    b.style.width = b.style.height = size + "px";
+    b.style.left = (8 + Math.random()*84) + "%";
+    b.style.bottom = (6 + Math.random()*30) + "%";
+    b.style.animationDelay = (Math.random()*0.35) + "s";
+    stage.appendChild(b);
+    (function(el){ setTimeout(function(){ el.remove(); }, 1700); })(b);
+  }
+}
+var rubbing = false;
+function wipeFromEvent(e){
+  var r = stage.getBoundingClientRect();
+  var x = (e.clientX - r.left) / r.width * 100;
+  var y = (e.clientY - r.top) / r.height * 100;
+  if (state.lastX !== null && Math.abs(x - state.lastX) > 5){
+    state.scrubs++;
+    $("scrubCount").textContent = T().scrubs(state.scrubs);
+    if (navigator.vibrate && state.scrubs % 5 === 0) navigator.vibrate(6);
+    state.lastX = x;
+    if (Math.abs(x - state.wipe) > 22 && !stage.classList.contains("shaking")){
+      stage.classList.add("shaking");
+      setTimeout(function(){ stage.classList.remove("shaking"); }, 200);
+    }
+  }
+  if (state.lastX === null) state.lastX = x;
+  trailBubble(Math.max(0,Math.min(100,x)), Math.max(0,Math.min(100,y)));
+  setWipe(x);
+}
+stage.addEventListener("pointerdown", function(e){
+  if (isProFabric()) return;
+  rubbing = true; state.lastX = null;
+  stage.classList.add("rubbing");
+  try { stage.setPointerCapture(e.pointerId); } catch(err){}
+  wipeFromEvent(e);
+});
+stage.addEventListener("pointermove", function(e){ if (rubbing) wipeFromEvent(e); });
+function endRub(){ rubbing = false; stage.classList.remove("rubbing"); }
+stage.addEventListener("pointerup", endRub);
+stage.addEventListener("pointercancel", endRub);
+stage.addEventListener("keydown", function(e){
+  if (isProFabric()) return;
+  if (e.key === "ArrowRight"){ setWipe(state.wipe + 8); e.preventDefault(); }
+  if (e.key === "ArrowLeft"){ setWipe(state.wipe - 8); e.preventDefault(); }
+});
+$("btnBefore").addEventListener("click", function(){ if (!isProFabric()) setWipe(0); });
+$("btnAfter").addEventListener("click", function(){ if (!isProFabric()) setWipe(100); });
+
+/* ---------- rescue timer ---------- */
+function fmtTime(sec){
+  var m = Math.floor(sec/60), s = sec%60;
+  return m + ":" + (s<10 ? "0" : "") + s;
+}
+function resetTimer(min){
+  var tm = state.timer;
+  tm.preset = min; tm.total = min*60; tm.remain = min*60;
+  tm.running = false; tm.endAt = 0;
+}
+function updateTimerUI(){
+  var tm = state.timer, t = T();
+  $("timerTime").textContent = fmtTime(tm.remain);
+  $("timerBarFill").style.width = (tm.total ? (tm.remain/tm.total*100) : 0) + "%";
+  $("timerToggle").textContent = tm.running ? t.timerPause
+    : (tm.remain < tm.total && tm.remain > 0) ? t.timerResume : t.timerStart;
+  $("timerState").textContent = tm.running ? t.timerRunning
+    : (tm.remain===0) ? t.timerDone
+    : (tm.remain < tm.total) ? t.timerPaused : t.timerReady;
+  document.querySelectorAll(".preset-btn").forEach(function(b){
+    b.classList.toggle("on", Number(b.getAttribute("data-min")) === tm.preset);
+  });
+}
+function buildTimerPresets(steps){
+  var mins = [], text = steps.join(" "), m;
+  var reMin = /(\d+)\s*(?:minutes|minute|min|분)/g;
+  var reHour = /(\d+)\s*(?:hours|hour|시간)/g;
+  while ((m = reMin.exec(text))) mins.push(Number(m[1]));
+  while ((m = reHour.exec(text))) mins.push(Number(m[1])*60);
+  mins = mins.filter(function(v,i){ return v>0 && mins.indexOf(v)===i; })
+             .sort(function(a,b){ return a-b; }).slice(0,4);
+  if (!mins.length) mins = [5,10];
+  var stainId = state.stain ? state.stain.id + state.condition : null;
+  if (state.timer.stainId !== stainId){
+    state.timer.stainId = stainId;
+    resetTimer(mins[0]);
+  }
+  $("timerPresets").innerHTML = mins.map(function(v){
+    return '<button class="preset-btn" data-min="'+v+'">'+T().minLabel(v)+"</button>";
+  }).join("");
+  document.querySelectorAll(".preset-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      resetTimer(Number(b.getAttribute("data-min")));
+      updateTimerUI();
+    });
+  });
+  updateTimerUI();
+}
+$("timerToggle").addEventListener("click", function(){
+  var tm = state.timer;
+  if (tm.running){
+    tm.remain = Math.max(0, Math.round((tm.endAt - Date.now())/1000));
+    tm.running = false;
+  } else {
+    if (tm.remain <= 0) tm.remain = tm.total;
+    tm.endAt = Date.now() + tm.remain*1000;
+    tm.running = true;
+  }
+  updateTimerUI();
+});
+$("timerReset").addEventListener("click", function(){
+  resetTimer(state.timer.preset);
+  updateTimerUI();
+});
+setInterval(function(){
+  var tm = state.timer;
+  if (!tm.running) return;
+  tm.remain = Math.max(0, Math.round((tm.endAt - Date.now())/1000));
+  if (tm.remain <= 0){
+    tm.running = false;
+    addPraise(T().timerDone);
+    burstBubbles();
+    if (navigator.vibrate) navigator.vibrate([80,40,80]);
+  }
+  updateTimerUI();
+}, 250);
+
+/* ---------- result check -> safe next move + persistent log ---------- */
+document.querySelectorAll(".check-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    if (!state.stain || !state.fabric) return;
+    var outcome = b.getAttribute("data-outcome"), t = T();
+    document.querySelectorAll(".check-btn").forEach(function(x){
+      x.classList.toggle("on", x===b);
+    });
+    var nm = $("nextMove");
+    var isProFabric = state.fabric && (state.fabric.id === "leather" || state.fabric.id === "silk");
+    nm.textContent = isProFabric ? UI2[state.lang].proNextMove[outcome] : t.nextMove[outcome];
+    nm.classList.add("on");
+    if (outcome === "gone"){
+      markRescued(state.stain);
+      showShareCard();
+      $("praise").classList.add("on");
+      if (!isProFabric) burstBubbles();
+      if (navigator.vibrate) navigator.vibrate(30);
+    }
+    if (outcome !== "gone") $("shareCard").classList.remove("on");
+    var entry = {
+      id: state.logId || Date.now(), ts: Date.now(),
+      stainId: stainKey(state.stain.id), stainName: state.stain.name,
+      fabricId: state.fabric.id, fabricName: state.fabric.name,
+      condition: state.condition, outcome: outcome
+    };
+    state.logId = entry.id;
+    store.log = [entry].concat(store.log.filter(function(e){ return e.id !== entry.id; }));
+    saveStore(); buildDex(); buildLog();
+  });
+});
+
+
+/* ============================================================
+   Next layer: care-label decoder, garment cards,
+   ruinous-combo warnings, daily quiz, success share card.
+   ============================================================ */
+
+/* ============================================================
+   Household toggles: oxygen bleach, pretreat spray, dish soap,
+   white vinegar, baking soda. Toggle off what you don't have
+   and the steps + supplies swap to substitutes automatically.
+   ============================================================ */
+var HOUSE = {
+en: [
+  { id:"oxygen",  label:"Oxygen bleach",        match:["oxygen bleach"] },
+  { id:"pretreat",label:"Stain pretreat spray", match:["pretreat"] },
+  { id:"dish",    label:"Dish soap",            match:["dish soap"] },
+  { id:"vinegar", label:"White vinegar",        match:["vinegar"] },
+  { id:"baking",  label:"Baking soda",          match:["baking soda"] }
+],
+ko: [
+  { id:"oxygen",  label:"산소계 표백제",   match:["산소계 표백제"] },
+  { id:"pretreat",label:"얼룩 제거 스프레이", match:["얼룩 제거 스프레이"] },
+  { id:"dish",    label:"주방세제",       match:["주방세제"] },
+  { id:"vinegar", label:"식초",           match:["식초"] },
+  { id:"baking",  label:"베이킹소다",      match:["베이킹소다"] }
+]
+};
+function hasHouse(id){ return !store.household || store.household[id] !== false; }
+function houseLabel(id){
+  var item = HOUSE[state.lang].filter(function(h){ return h.id===id; })[0];
+  return item ? item.label : id;
+}
+function houseIdForText(text){
+  var lower = String(text).toLowerCase(), found = null;
+  HOUSE[state.lang].forEach(function(h){
+    h.match.forEach(function(m){ if (lower.indexOf(m.toLowerCase()) >= 0) found = h.id; });
+  });
+  return found;
+}
+function mentionsMissingHouse(text){
+  var lower = String(text).toLowerCase(), bad = false;
+  HOUSE[state.lang].forEach(function(h){
+    if (hasHouse(h.id)) return;
+    h.match.forEach(function(m){ if (lower.indexOf(m.toLowerCase()) >= 0) bad = true; });
+  });
+  return bad;
+}
+function houseSubText(id){
+  var ko = state.lang === "ko";
+  if (id === "oxygen") return ko
+    ? (hasHouse("baking") ? "위 단계는 베이킹소다를 푼 물에 담그는 것으로 바꿨어요. 시간은 그대로 지키고, 가능하면 햇볕에 말리세요."
+                           : "위 단계는 액체세제를 푼 물에 담그는 것으로 바꿨어요. 시간은 그대로 지키고, 필요하면 한 번 더 반복하세요.")
+    : (hasHouse("baking") ? "Steps above now use a baking-soda soak instead — give it the full time, then sun-dry if the label allows."
+                           : "Steps above now use a liquid-detergent soak instead — give it the full time and repeat once if needed.");
+  if (id === "pretreat") return ko
+    ? "위 단계는 액체세제를 바르는 것으로 바꿨어요. 역할은 같고 몇 분 더 걸려요."
+    : "Steps above now rub in liquid laundry detergent instead — same job, a few minutes slower.";
+  if (id === "dish") return ko
+    ? "위 단계는 액체세제를 같은 방식으로 바르는 것으로 바꿨어요."
+    : "Steps above now use liquid laundry detergent instead, worked in the same way.";
+  if (id === "vinegar") return ko
+    ? "위 단계는 액체세제를 푼 물에 담그는 것으로 바꿨어요."
+    : "Steps above now use diluted lemon juice instead — patch-test colors first.";
+  return ko
+    ? "위 단계는 옥수수전분으로 흡수시키는 것으로 바꿨어요. 반죽이 필요했던 곳은 액체세제로 바꿨어요."
+    : "Steps above now use cornstarch to absorb — and detergent where a paste was called for.";
+}
+function adaptHouseText(x){
+  var ko = state.lang === "ko";
+  function swap(pairs){ pairs.forEach(function(pr){ x = x.split(pr[0]).join(pr[1]); }); }
+  if (!ko){
+    if (!hasHouse("dish")) swap([
+      ["Work in 1 tsp dish soap or spray stain pretreat spray",
+       hasHouse("pretreat") ? "Spray stain pretreat spray" : "Work in 1 Tbsp liquid laundry detergent"],
+      ["1 tsp dish soap or liquid laundry detergent", "1 Tbsp liquid laundry detergent"],
+      ["1 tsp grease-fighting dish soap", "1 Tbsp liquid laundry detergent"],
+      ["1 tsp dish soap", "1 Tbsp liquid laundry detergent"],
+      ["grease-fighting dish soap", "liquid laundry detergent"],
+      ["Grease-fighting dish soap", "Liquid laundry detergent"],
+      ["dish soap", "liquid laundry detergent"],
+      ["Dish soap", "Liquid laundry detergent"]
+    ]);
+    if (!hasHouse("pretreat")) swap([
+      ["Spray stain pretreat spray, or rub in 1 Tbsp liquid laundry detergent",
+       "Rub in 1 Tbsp liquid laundry detergent"],
+      ["spray stain pretreat spray and wait", "rub in 1 Tbsp liquid laundry detergent and wait"],
+      ["Spray stain pretreat spray, wait", "Rub in 1 Tbsp liquid laundry detergent, wait"],
+      ["or spray stain pretreat spray", "or rub in 1 Tbsp liquid laundry detergent"],
+      ["stain pretreat spray", "liquid laundry detergent"],
+      ["Stain pretreat spray", "Liquid laundry detergent"]
+    ]);
+    if (!hasHouse("vinegar")) swap([
+      ["white vinegar", "diluted lemon juice"],
+      ["White vinegar", "Diluted lemon juice"]
+    ]);
+    if (!hasHouse("oxygen")){
+      var alt = hasHouse("baking") ? "baking soda" : "liquid laundry detergent";
+      var Alt = hasHouse("baking") ? "Baking soda" : "Liquid laundry detergent";
+      swap([
+        ["oxygen bleach (color-safe if needed)", alt],
+        ["color-safe oxygen bleach", alt],
+        ["oxygen bleach", alt],
+        ["Oxygen bleach", Alt]
+      ]);
+    }
+    if (!hasHouse("baking")){
+      x = x.replace(/Mix 4 Tbsp baking soda with 1\/4 cup (?:warm|cool|cold) water into a paste\. Spread it on the yellow spots\./,
+                    "Rub in 1 Tbsp liquid laundry detergent and spread it over the yellow spots.");
+      x = x.replace(/Make a paste of 4 Tbsp baking soda and 1\/4 cup (?:warm|cool|cold) water, spread it on, and wait 30 minutes\./,
+                    "Rub in 1 Tbsp liquid laundry detergent, spread it on, and wait 30 minutes.");
+      swap([
+        ["table salt or baking soda", "table salt or cornstarch"],
+        ["baking soda or cornstarch", "cornstarch"],
+        ["cornstarch or baking soda", "cornstarch"],
+        ["baking soda", "cornstarch"],
+        ["Baking soda", "Cornstarch"]
+      ]);
+    }
+  } else {
+    if (!hasHouse("dish")) swap([
+      ["주방세제나 액체세제", "액체세제"],
+      ["주방세제", "액체세제"]
+    ]);
+    if (!hasHouse("pretreat")) swap([["얼룩 제거 스프레이", "액체세제"]]);
+    if (!hasHouse("vinegar")) swap([
+      ["식초와 물을 1:1로 섞어", "액체세제를 푼 물에"],
+      ["식초", "액체세제"]
+    ]);
+    if (!hasHouse("oxygen")){
+      var kalt = hasHouse("baking") ? "베이킹소다" : "액체세제";
+      swap([
+        ["산소계 표백제에", kalt + "를 푼 물에"],
+        ["산소계 표백제", kalt]
+      ]);
+    }
+    if (!hasHouse("baking")) swap([
+      ["액체세제와 베이킹소다를 풀어요", "액체세제를 풀어요"],
+      ["베이킹소다를 물에 개어 바르고", "액체세제를 바르고"],
+      ["베이킹소다나 옥수수전분", "옥수수전분"],
+      ["베이킹소다", "옥수수전분"]
+    ]);
+  }
+  return x;
+}
+function adaptHousehold(steps, products){
+  var origText = (steps.join(" ") + " " + products.join(" ")).toLowerCase();
+  var missingUsed = HOUSE[state.lang].filter(function(h){
+    return !hasHouse(h.id) && h.match.some(function(m){
+      return origText.indexOf(m.toLowerCase()) >= 0; });
+  }).map(function(h){ return h.id; });
+  var seen = {}, outProducts = [];
+  /* Paste steps swap to detergent, so the supply chip should too —
+     cornstarch only replaces baking soda where it absorbs. */
+  var pasteSwap = !hasHouse("baking") && /paste|개어/.test(steps.join(" "));
+  products.map(function(pr){
+    if (pasteSwap && (pr === "Baking soda" || pr === "베이킹소다")){
+      return state.lang === "ko" ? "액체세제" : "Liquid laundry detergent";
+    }
+    return adaptHouseText(pr);
+  }).forEach(function(pr){
+    var k = pr.toLowerCase();
+    if (!seen[k]){ seen[k] = true; outProducts.push(pr); }
+  });
+  return { steps: steps.map(adaptHouseText), products: outProducts, missingUsed: missingUsed };
+}
+function buildHouse(missingUsed){
+  var u = UI2[state.lang];
+  $("houseTitle").textContent = u.houseTitle;
+  $("houseSub").textContent = u.houseSub;
+  var row = $("houseRow"); row.innerHTML = "";
+  HOUSE[state.lang].forEach(function(h){
+    var on = hasHouse(h.id);
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "house-chip" + (on ? " on" : "");
+    b.textContent = (on ? "✓ " : "✕ ") + h.label;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", h.label + " — " + (on ? u.have : u.dontHave));
+    b.addEventListener("click", function(){
+      store.household = store.household || {};
+      store.household[h.id] = !hasHouse(h.id);
+      saveStore();
+      if (state.stain && state.fabric) renderGuide(); else buildHouse();
+    });
+    row.appendChild(b);
+  });
+  var off = HOUSE[state.lang].filter(function(h){ return !hasHouse(h.id); })
+    .map(function(h){ return h.label; });
+  var note;
+  if (missingUsed && missingUsed.length){
+    note = u.houseSwappedNote(missingUsed.map(houseLabel).join(", "));
+  } else if (missingUsed && off.length){
+    note = u.houseNotNeededNote(off.join(", "));
+  } else if (off.length){
+    note = u.houseOffNote(off.join(", "));
+  } else {
+    note = u.houseAllNote;
+  }
+  $("houseNote").textContent = note;
+}
+
+var UI2 = {
+en: {
+  moreFabrics: "More fabrics",
+  swappedTitle: "Swapped for what you have",
+  houseTitle: "What do you have at home?",
+  houseSub: "Tap off anything you don't have — the steps below swap to substitutes automatically.",
+  have: "have it", dontHave: "don't have it",
+  houseAllNote: "All five on hand — steps use them as written.",
+  houseSwappedNote: function(list){ return "No " + list + " — steps and supplies below are already swapped to what you have."; },
+  houseNotNeededNote: function(list){ return "Not needed for this stain: " + list + " — steps stay as they are."; },
+  houseOffNote: function(list){ return "Marked as not at home: " + list + ". Steps will swap around it."; },
+  careful: "Careful combo",
+  comboTitle: "Wait — this combo can ruin it",
+  quizTitle: "Today's stain quiz",
+  quizSub: "One question a day. Get the first move right before it happens for real.",
+  quizRight: "Right! ", quizWrong: "Not quite. ",
+  quizScore: function(w,n){ return w + " / " + n + " right"; },
+  quizStreak: function(n){ return n > 1 ? n + "-day streak — keep it alive tomorrow."
+    : n === 1 ? "Streak started. Come back tomorrow for the next one."
+    : "A new question lands tomorrow."; },
+  garmentTitle: "My clothes",
+  garmentSub: "Save the clothes you wear most. Next rescue, tap the card and skip the fabric question.",
+  garmentEmpty: "No clothes saved yet. Add your white tee, your good sweater — the repeat offenders.",
+  garmentPlaceholder: "Name it — e.g. White tee, Work shirt",
+  garmentAdd: "Save this garment",
+  garmentNeedName: "Give it a name first — “White tee” is plenty.",
+  garmentSaved: function(n){ return "Saved “" + n + "”. It'll be waiting on the fabric screen."; },
+  garmentPicked: function(n,f){ return "“" + n + "” (" + f + ") picked. Now tap what got on it — we'll skip the fabric question."; },
+  garmentFull: "That's 8 garments — delete one to add another.",
+  garmentDelete: "Delete",
+  quickTitle: "Your clothes — tap to use",
+  careTitle: "Care label, in plain words",
+  careSub: "Tap any symbol from the tag inside your clothes. We translate.",
+  careDefault: "Tap a symbol above and we'll say what it means in plain words.",
+  share: "Share", copyText: "Copy text", saveImage: "Save image",
+  shareHead: function(stain){ return "Rescued from " + stain + "!"; },
+  shareSub: function(fabric, n, total, date){
+    return fabric + " saved · Stain Dex " + n + "/" + total + " · " + date; },
+  shareText: function(stain, fabric, n, total){
+    return "I just rescued my " + fabric.toLowerCase() + " from a " +
+      stain.toLowerCase() + " stain with Stain SOS. Stain Dex: " + n + "/" + total + "."; },
+  copied: "Copied — paste it anywhere.",
+  copyFailed: "Copy didn't work here — use Save image instead.",
+  imageSaved: "Download started — check your downloads.",
+  imageShared: "Done — the image went where you sent it.",
+  imageFailed: "Couldn't save the image here — try Copy text instead.",
+  shareFailed: "Sharing isn't available here — copy the text or save the image.",
+  searchLabel: "Can't find your stain?",
+  searchHint: "Type what spilled — rust, paint, ketchup, anything. We'll point you to the closest safe guide, or save your request so it isn't lost.",
+  searchPlaceholder: "Search a stain — e.g. rust, ketchup, soy sauce",
+  missingChips: ["Rust","Paint","Pet mess","Candle wax","Chewing gum","Nail polish","Soy sauce","Ketchup"],
+  closestNote: function(q,name){ return "No exact guide for \u201C"+q+"\u201D yet. Closest safe match: "+name+". Check the fabric step carefully — if it's silk, wool, or leather, don't treat it at home."; },
+  noGuideNote: function(q){ return "We don't have a safe guide for \u201C"+q+"\u201D yet, so we won't guess. Do the safe first move below, then save the request — we'll keep it on this device."; },
+  genericSafe: "Safe first move: blot dry with a clean cloth, don't rub, and keep heat and bleach away until you know the fabric. Check the care label. Silk, wool, leather, or anything pricey: professional cleaner. Never mix chlorine bleach with vinegar or acidic cleaners (toxic gas).",
+  suggestSmall: "Closest guide — tap to start",
+  saveRequest: function(q){ return "Save \u201C"+q+"\u201D as a request"; },
+  requestSaved: function(q){ return "Saved \u201C"+q+"\u201D. It's in your requests below — no need to search again."; },
+  requestTitle: "Your saved stain requests",
+  requestDelete: "Delete request",
+  browseAll: "Browse all stains below",
+  leatherTitle: function(name){ return name+" on leather — don't treat it at home"; },
+  silkTitle: function(name){ return name+" on silk & wool — professional cleaner"; },
+  proStageLabel: "Stain location only. Do not rub — blot dry and take it to a professional cleaner.",
+  proBanner: "No soaking, no washing, no home products for this fabric — blot dry only and take it to a professional. The steps below are the whole plan.",
+  proCheckSub: "After the professional cleaner, tap how it went. We save it to your rescue log.",
+  proNextMove: {
+    gone:"Saved — glad it came out. Keep leather and silk away from home treatments next time too.",
+    fainter:"Safe next move: don't repeat anything at home. Take it back to the professional and tell them what spilled and when.",
+    still:"Safe next move: stop here — no water, detergent, alcohol, or heat at home. A professional leather / dry cleaner is the next step."
+  }
+},
+ko: {
+  moreFabrics: "더 보기 — 다른 옷감",
+  swappedTitle: "집에 있는 것으로 바꿨어요",
+  houseTitle: "집에 뭐가 있어요?",
+  houseSub: "없는 건 눌러서 꺼주세요. 아래 단계가 대체품으로 자동으로 바뀌어요.",
+  have: "있어요", dontHave: "없어요",
+  houseAllNote: "다섯 가지 다 있어요 — 단계 그대로 가면 돼요.",
+  houseSwappedNote: function(list){ return list + " 없이 갈 수 있게 아래 단계와 준비물을 바꿨어요."; },
+  houseNotNeededNote: function(list){ return "이 얼룩에는 필요 없어요: " + list + ". 단계는 그대로예요."; },
+  houseOffNote: function(list){ return "없는 것으로 표시: " + list + ". 단계가 알아서 피해 갈 거예요."; },
+  careful: "조심할 조합",
+  comboTitle: "잠깐 — 이 조합은 옷을 망칠 수 있어요",
+  quizTitle: "오늘의 얼룩 퀴즈",
+  quizSub: "하루에 한 문제. 진짜로 묻기 전에 첫 행동을 익혀두세요.",
+  quizRight: "맞았어요! ", quizWrong: "아쉬워요. ",
+  quizScore: function(w,n){ return n + "문제 중 " + w + "개 정답"; },
+  quizStreak: function(n){ return n > 1 ? n + "일 연속 정답 — 내일도 이어가세요."
+    : n === 1 ? "연속 기록 시작. 내일 다음 문제가 와요."
+    : "내일 새 문제가 와요."; },
+  garmentTitle: "내 옷 카드",
+  garmentSub: "자주 입는 옷을 저장해 두세요. 다음 구조 때는 카드만 누르면 옷감 질문을 건너뛰어요.",
+  garmentEmpty: "아직 저장된 옷이 없어요. 흰 티, 아끼는 니트처럼 자주 입는 옷부터 넣어보세요.",
+  garmentPlaceholder: "이름을 지어주세요 — 예: 흰 티, 출근 셔츠",
+  garmentAdd: "이 옷 저장하기",
+  garmentNeedName: "이름을 먼저 적어주세요. “흰 티”면 충분해요.",
+  garmentSaved: function(n){ return "“" + n + "” 저장했어요. 옷감 화면에서 기다리고 있을 거예요."; },
+  garmentPicked: function(n,f){ return "“" + n + "”(" + f + ") 골랐어요. 이제 뭐가 묻었는지 눌러주세요. 옷감 질문은 건너뛸게요."; },
+  garmentFull: "옷 카드는 8개까지예요. 하나 지우고 추가해 주세요.",
+  garmentDelete: "지우기",
+  quickTitle: "내 옷 — 눌러서 바로 쓰기",
+  careTitle: "케어 라벨, 쉬운 말로",
+  careSub: "옷 안쪽 라벨의 기호를 눌러보세요. 쉬운 말로 바꿔드려요.",
+  careDefault: "위 기호를 눌러보세요. 무슨 뜻인지 쉬운 말로 알려드려요.",
+  share: "공유하기", copyText: "글 복사", saveImage: "이미지 저장",
+  shareHead: function(stain){ return stain + " 구조 성공!"; },
+  shareSub: function(fabric, n, total, date){
+    return fabric + " 살렸어요 · 얼룩 도감 " + n + "/" + total + " · " + date; },
+  shareText: function(stain, fabric, n, total){
+    return "얼룩아 가라로 " + fabric + " 옷의 " + stain +
+      " 얼룩을 빼냈어요. 얼룩 도감 " + n + "/" + total + "."; },
+  copied: "복사했어요. 어디든 붙여넣으세요.",
+  copyFailed: "여기서는 복사가 안 돼요. 이미지 저장을 써보세요.",
+  imageSaved: "다운로드를 시작했어요. 다운로드 폴더를 확인하세요.",
+  imageShared: "완료 — 이미지가 보낸 곳으로 갔어요.",
+  imageFailed: "여기서는 이미지를 저장하지 못했어요. 글 복사를 써보세요.",
+  shareFailed: "여기서는 공유가 안 돼요. 글을 복사하거나 이미지를 저장해 보세요.",
+  searchLabel: "찾는 얼룩이 없어요?",
+  searchHint: "녹물, 페인트, 케첩처럼 묻은 것을 적어보세요. 가장 가까운 안전한 가이드를 찾아드리거나, 요청을 기록으로 남겨둘게요.",
+  searchPlaceholder: "얼룩 검색 — 예: 녹물, 케첩, 간장",
+  missingChips: ["녹물","페인트","반려동물","촛농","껌","매니큐어","간장","케첩"],
+  closestNote: function(q,name){ return "\u201C"+q+"\u201D 전용 가이드는 아직 없어요. 가장 가까운 안전한 가이드는 "+name+"예요. 옷감 단계를 꼭 확인하세요. 실크·울·가죽이면 집에서 처리하지 마세요."; },
+  noGuideNote: function(q){ return "\u201C"+q+"\u201D는 아직 안전한 가이드가 없어서 추측으로 안내하지 않을게요. 아래 안전한 첫 행동만 하고, 요청을 기록으로 남겨주세요. 이 기기에 저장돼요."; },
+  genericSafe: "안전한 첫 행동: 깨끗한 마른 천으로 눌러 닦고, 문지르지 말고, 옷감을 알기 전엔 열과 표백제를 멀리하세요. 케어 라벨을 확인하세요. 실크·울·가죽·고가 옷은 전문 세탁소로 가세요. 락스와 식초·산성 세제는 절대 섞지 마세요(유독가스).",
+  suggestSmall: "가장 가까운 가이드 — 눌러서 시작",
+  saveRequest: function(q){ return "\u201C"+q+"\u201D 요청으로 기록하기"; },
+  requestSaved: function(q){ return "\u201C"+q+"\u201D 기록했어요. 아래 요청 목록에 남아 있어요."; },
+  requestTitle: "기록한 얼룩 요청",
+  requestDelete: "요청 지우기",
+  browseAll: "아래 얼룩 전체 보기",
+  leatherTitle: function(name){ return "가죽에 묻은 "+name+" — 집에서 하지 마세요"; },
+  silkTitle: function(name){ return "실크·울에 묻은 "+name+" — 전문 세탁소로"; },
+  proStageLabel: "얼룩 위치만 확인하세요. 문지르지 말고 마른 천으로 눌러만 닦아 전문 세탁점에 맡기세요.",
+  proBanner: "이 옷감은 담그기·빨기·집 제품 전부 금지예요. 마른 천으로 눌러만 닦고 전문가에게 맡기세요. 아래 단계가 전부예요.",
+  proCheckSub: "전문 세탁 뒤에 어떻게 됐는지 눌러주세요. 구조 기록에 저장돼요.",
+  proNextMove: {
+    gone:"저장했어요 — 빠져서 다행이에요. 다음에도 가죽·실크는 집에서 처리하지 마세요.",
+    fainter:"안전한 다음 수: 집에서 반복하지 마세요. 전문가에게 다시 맡기며 언제 뭐가 묻었는지 알려주세요.",
+    still:"안전한 다음 수: 여기서 멈추세요. 집에서 물·세제·알코올·열을 대지 말고 전문 가죽·세탁점이 다음 단계예요."
+  }
+}
+};
+function escHtml(x){
+  return String(x).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function fabricById(id){
+  return T().fabrics.filter(function(f){ return f.id===id; })[0] || T().fabrics[0];
+}
+/* ---------- stain search: closest guide or saved request ---------- */
+/* Similar stains that can safely start from an existing guide. */
+var SEARCH_ALIASES = [
+  { keys:["ketchup","케첩"], en:"tomato", ko:"tomato" },
+  { keys:["soy sauce","soy","간장"], en:"coffee", ko:"coffee" },
+  { keys:["tea","홍차","녹차"], en:"coffee", ko:"coffee" },
+  { keys:["juice","berry","berries","strawberry","blueberry","grape","주스","딸기","블루베리","포도"], en:"wine", ko:"fruit" },
+  { keys:["soda","cola","콜라","탄산"], en:"coffee", ko:"coffee" },
+  { keys:["butter","mayo","mayonnaise","dressing","버터","마요네즈","드레싱"], en:"grease", ko:"oil" },
+  { keys:["lotion","로션","핸드크림"], en:"sunscreen", ko:"sunscreen" },
+  { keys:["marker","permanent marker","매직","유성펜","볼펜","펜"], en:"ink", ko:"ink" },
+  { keys:["lipstick","foundation","립스틱","파운데이션"], en:"makeup", ko:"makeup" },
+  { keys:["kimchi","김치"], en:"tomato", ko:"kimchi" },
+  { keys:["curry","카레"], en:"turmeric", ko:"turmeric" },
+  { keys:["wine","와인","포도주","레드와인"], en:"wine", ko:"wine" },
+  { keys:["oil","기름"], en:"grease", ko:"oil" },
+  { keys:["grass","잔디","풀물"], en:"grass", ko:null },
+  { keys:["chocolate","초콜릿"], en:"chocolate", ko:"chocolate" }
+];
+/* Stains we deliberately do not guess a home guide for yet. */
+var SEARCH_NO_GUIDE = ["rust","paint","pet","urine","vomit","wax","candle","gum","nail polish",
+  "glue","bleach spot","녹물","페인트","반려동물","소변","구토","토사물","촛농","양초","껌","매니큐어","접착제","본드"];
+function normQ(q){ return String(q||"").trim().toLowerCase().replace(/\s+/g," "); }
+function stainById(id){
+  return T().stains.filter(function(st){ return st.id===id; })[0] || null;
+}
+function editDist(a,b){
+  var m=a.length,n=b.length,d=[],i,j;
+  for(i=0;i<=m;i++){ d[i]=[i]; }
+  for(j=0;j<=n;j++){ d[0][j]=j; }
+  for(i=1;i<=m;i++) for(j=1;j<=n;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  }
+  return d[m][n];
+}
+function fuzzyStains(q){
+  return T().stains.map(function(st){
+    var name=normQ(st.name), score=99;
+    if (name.indexOf(q)>=0 || q.indexOf(name)>=0) score=0;
+    else score=Math.min(editDist(q,name), editDist(q,name.split(" ")[0]));
+    return { st:st, score:score };
+  }).filter(function(x){ return x.score<=3; })
+    .sort(function(a,b){ return a.score-b.score; }).slice(0,3)
+    .map(function(x){ return x.st; });
+}
+function suggestBtn(st){
+  var u=UI2[state.lang];
+  var b=document.createElement("button"); b.type="button"; b.className="suggest-btn";
+  b.innerHTML='<span class="blob" style="background:'+st.color+'"></span><span>'+
+    escHtml(st.name)+'<small>'+escHtml(u.suggestSmall)+'</small></span>';
+  b.addEventListener("click",function(){ pickStain(st); });
+  return b;
+}
+function saveRequest(q){
+  var u=UI2[state.lang], key=normQ(q);
+  store.requests=(store.requests||[]).filter(function(r){
+    return !(normQ(r.q)===key && r.lang===state.lang);
+  });
+  store.requests.unshift({ q:q.trim(), lang:state.lang, ts:Date.now() });
+  store.requests=store.requests.slice(0,12);
+  saveStore(); buildRequestList();
+  var note=document.createElement("p"); note.className="search-note";
+  note.textContent=u.requestSaved(q.trim());
+  $("searchResults").appendChild(note);
+}
+function buildRequestList(){
+  var u=UI2[state.lang], wrap=$("requestList"); if(!wrap) return;
+  var list=(store.requests||[]).filter(function(r){ return r.lang===state.lang; });
+  wrap.innerHTML="";
+  if(!list.length) return;
+  var h=document.createElement("h3"); h.textContent=u.requestTitle; wrap.appendChild(h);
+  list.slice(0,5).forEach(function(r){
+    var row=document.createElement("div"); row.className="request-row";
+    var g=document.createElement("span"); g.className="grow"; g.textContent=r.q;
+    var del=document.createElement("button"); del.type="button"; del.className="request-del";
+    del.textContent="✕"; del.setAttribute("aria-label",u.requestDelete+" "+r.q);
+    del.addEventListener("click",function(){
+      store.requests=(store.requests||[]).filter(function(x){ return x!==r; });
+      saveStore(); buildRequestList();
+    });
+    row.appendChild(g); row.appendChild(del); wrap.appendChild(row);
+  });
+}
+function runSearch(){
+  var u=UI2[state.lang], raw=$("stainSearch").value, q=normQ(raw);
+  var box=$("searchResults"); box.innerHTML="";
+  if(!q) return;
+  function note(text){ var n=document.createElement("p"); n.className="search-note"; n.textContent=text; box.appendChild(n); }
+  function safe(){ var n=document.createElement("div"); n.className="search-safe"; n.textContent=u.genericSafe; box.appendChild(n); }
+  function requestBtn(){
+    var b=document.createElement("button"); b.type="button"; b.className="request-btn";
+    b.textContent=u.saveRequest(raw.trim());
+    b.addEventListener("click",function(){ b.disabled=true; saveRequest(raw); });
+    box.appendChild(b);
+  }
+  /* 1. Exact / partial name match in the current guide list. */
+  var direct=T().stains.filter(function(st){ return normQ(st.name).indexOf(q)>=0; });
+  if(direct.length){
+    direct.slice(0,3).forEach(function(st){ box.appendChild(suggestBtn(st)); });
+    return;
+  }
+  /* 2. Known similar stain -> closest existing guide + save the exact request. */
+  for(var i=0;i<SEARCH_ALIASES.length;i++){
+    var a=SEARCH_ALIASES[i];
+    var hit=a.keys.some(function(k){ return q===k || q.indexOf(k)>=0; });
+    if(hit){
+      var target=a[state.lang] ? stainById(a[state.lang]) : null;
+      if(target){
+        note(u.closestNote(raw.trim(), target.name));
+        box.appendChild(suggestBtn(target));
+        safe(); requestBtn(); return;
+      }
+      break;
+    }
+  }
+  /* 3. Known stain with no safe guide yet, or unknown: never guess a recipe.
+        Safe first move + closest fuzzy suggestions + saved request. */
+  var knownNoGuide=SEARCH_NO_GUIDE.some(function(k){ return q===k || q.indexOf(k)>=0; });
+  note(u.noGuideNote(raw.trim()));
+  safe();
+  if(!knownNoGuide){
+    fuzzyStains(q).forEach(function(st){ box.appendChild(suggestBtn(st)); });
+  }
+  requestBtn();
+  var browse=document.createElement("button"); browse.type="button"; browse.className="missing-chip";
+  browse.textContent=u.browseAll;
+  browse.addEventListener("click",function(){
+    $("stainSearch").value=""; box.innerHTML="";
+    $("stainGrid").scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  box.appendChild(browse);
+}
+function buildSearch(){
+  var u=UI2[state.lang];
+  $("searchLabel").textContent=u.searchLabel;
+  $("searchHint").textContent=u.searchHint;
+  $("stainSearch").placeholder=u.searchPlaceholder;
+  $("stainSearch").value="";
+  $("searchResults").innerHTML="";
+  var chips=$("missingChips"); chips.innerHTML="";
+  u.missingChips.forEach(function(label){
+    var b=document.createElement("button"); b.type="button"; b.className="missing-chip";
+    b.textContent=label;
+    b.addEventListener("click",function(){ $("stainSearch").value=label; runSearch(); });
+    chips.appendChild(b);
+  });
+  buildRequestList();
+}
+$("stainSearch").addEventListener("input", runSearch);
+
+
+/* ---------- ruinous stain x fabric combos: warn before anything else ---------- */
+function comboWarning(st, fb){
+  if (!st || !fb) return null;
+  var ko = state.lang === "ko", id = st.id;
+  if (fb.id === "silk"){
+    return ko
+      ? st.name + " + 실크·울: 물과 세제만으로도 옷이 상할 수 있어요. 마른 천으로 눌러만 닦고, 비비지 말고 전문 세탁점으로 가세요."
+      : st.name + " on silk or wool: water and detergent alone can ruin it. Blot dry only, never scrub, and take it to a dry cleaner.";
+  }
+  if (fb.id === "leather"){
+    return ko
+      ? "가죽 + " + st.name + ": 집에서 처리하지 마세요. 물·세제·알코올·열이 자국을 굳히고 가죽을 상하게 해요. 마른 천으로 눌러만 닦고 전문 가죽 세탁점으로 가세요."
+      : st.name + " on leather: don't treat it at home. Water, detergent, alcohol, and heat can set the mark and damage the leather. Blot dry only and take it to a professional leather cleaner.";
+  }
+  if (fb.id === "poly"){
+    var extra = id === "turmeric"
+      ? (ko ? " 카레 색소는 합성섬유를 물들일 수 있으니 안쪽에 먼저 발라보세요."
+            : " Turmeric pigment can dye synthetics — patch-test inside first.")
+      : id === "sunscreen"
+      ? (ko ? " 선크림에 락스를 쓰면 주황 자국이 굳어요."
+            : " Chlorine on sunscreen leaves an orange stain that stays.")
+      : "";
+    return (ko
+      ? st.name + " + 폴리에스터·운동복: 염소계 표백제는 신축성을 망치고, 건조기 고온과 섬유유연제는 땀 냄새를 가둬요. 뒤집어서 찬물로 빨고 걸어 말리세요."
+      : st.name + " on polyester & activewear: no chlorine bleach (it eats the stretch), no high dryer heat, no fabric softener — it coats the fabric and traps odor. Cool wash, inside out, hang dry.") + extra;
+  }
+  if (fb.id === "denim"){
+    return ko
+      ? st.name + " + 데님: 데님은 물이 빠져요. 뒤집어서 찬물로만 빨고, 한곳만 세게 비비면 하얀 자국이 남아요. 뒤집은 채로 걸어 말리세요."
+      : st.name + " on denim: denim fades. Turn it inside out, cold water only, and don't scrub one spot — you'll rub out a pale patch. Hang dry inside out.";
+  }
+  if (id === "sunscreen" && (fb.id === "white" || fb.id === "color")){
+    return ko
+      ? "선크림 + " + fb.name + ": 락스(염소계 표백제)를 쓰면 선크림 성분과 만나 주황·분홍 자국이 굳어요. 산소계만 쓰세요."
+      : "Sunscreen on " + fb.name.toLowerCase() + ": chlorine bleach reacts with avobenzone and leaves an orange-pink stain. Oxygen bleach only.";
+  }
+  if (fb.id === "color" && id === "deodorant"){
+    return ko
+      ? "색옷 + 데오도란트: 식초 담그기가 옷 색을 옅게 할 수 있어요. 안쪽 솔기에 먼저 찍어보고, 오래 담그지 마세요."
+      : "Deodorant on colors: the vinegar soak can fade dye. Dab an inside seam first and don't soak longer than directed.";
+  }
+  if (fb.id === "color" && id === "turmeric"){
+    return ko
+      ? "색옷 + 카레: 카레 색소가 옷을 물들일 수 있어요, 특히 합성섬유요. 안쪽에 먼저 발라보고 햇볕 건조를 활용하세요."
+      : "Turmeric on colors: the pigment can dye the fabric itself, especially synthetics. Patch-test inside first and lean on sunlight drying.";
+  }
+  if (fb.id === "color" && id === "blood"){
+    return ko
+      ? "색옷 + 피: 과산화수소 같은 강한 처리는 얼룩과 함께 색까지 빼요. 찬물과 액체세제만 쓰고, 안쪽에 먼저 발라보세요."
+      : "Blood on colors: peroxide and strong treatments lift dye along with the stain. Cold water and liquid detergent only, patch-test inside first.";
+  }
+  if (fb.id === "color" && (id === "ink" || id === "makeup")){
+    return ko
+      ? "색옷 + " + st.name + ": 알코올·클렌징 제품이 옷 색까지 녹일 수 있어요. 안쪽 솔기에 먼저 톡 찍어보고, 문지르지 말고 두드리세요."
+      : st.name + " on colors: alcohol and removers can dissolve the dye too. Dab an inside seam first, and blot — never rub.";
+  }
+  if (fb.id === "knit" && ["grease","oil","grass","ink","makeup","kimchi","fruit","chocolate","mud","tomato","turmeric","sunscreen","deodorant"].indexOf(id) >= 0){
+    return ko
+      ? "니트 + " + st.name + ": 세게 비비면 늘어나고 보풀이 생겨요. 솔질 대신 손가락으로 눌러가며, 비틀어 짜지 마세요."
+      : st.name + " on a knit: scrubbing stretches it and raises pills. Press with your fingers instead of brushing, and never wring it out.";
+  }
+  if (fb.id === "color" && ["sweat","wine","grass","kimchi","fruit","coffee","tomato","chocolate","mud"].indexOf(id) >= 0){
+    return ko
+      ? "색옷 + " + st.name + ": 표백제는 색을 빼요. 산소계도 '색옷 가능' 표시가 있는 것만, 안쪽에 먼저 발라보고 쓰세요."
+      : st.name + " on colors: bleach takes the color with the stain. Color-safe oxygen bleach only, patch-tested inside first.";
+  }
+  if (fb.id === "white" && ["wine","coffee","grass","kimchi","fruit","sweat","tomato","turmeric","chocolate","deodorant","mud"].indexOf(id) >= 0){
+    return ko
+      ? "흰옷 + " + st.name + ": 염소계 표백제(락스)부터 붓고 싶겠지만, 로고·색 있는 부분에 닿으면 망가져요. 산소계부터 쓰세요."
+      : st.name + " on whites: don't reach for chlorine bleach first — it wrecks logos and colored trim. Oxygen bleach first.";
+  }
+  if (fb.id === "knit"){
+    return ko
+      ? "니트 + " + st.name + ": 문지르면 늘어나요. 눌러 닦고, 눌러 짜서 평평하게 말리세요."
+      : st.name + " on a knit: rubbing stretches it. Press and blot, squeeze gently, dry flat.";
+  }
+  return null;
+}
+
+/* ---------- garment cards ---------- */
+var pendingGarmentId = null;
+var newGarmentFabric = "cotton";
+function buildGarments(){
+  var u = UI2[state.lang];
+  $("garmentTitle").textContent = u.garmentTitle;
+  $("garmentSub").textContent = u.garmentSub;
+  $("garmentName").placeholder = u.garmentPlaceholder;
+  $("garmentAdd").textContent = u.garmentAdd;
+  var list = store.garments || [];
+  $("garmentEmpty").textContent = list.length ? "" : u.garmentEmpty;
+  $("garmentEmpty").style.display = list.length ? "none" : "block";
+  var wrap = $("garmentList"); wrap.innerHTML = "";
+  list.forEach(function(g){
+    var fb = fabricById(g.fabricId);
+    var card = document.createElement("div"); card.className = "garment-card";
+    var main = document.createElement("button"); main.type = "button"; main.className = "garment-main";
+    main.innerHTML = '<span class="garment-name">'+escHtml(g.name)+'</span><br>' +
+      '<span class="garment-fabric">'+escHtml(fb.name)+'</span>';
+    main.addEventListener("click", function(){
+      pendingGarmentId = g.id;
+      $("garmentHint").textContent = u.garmentPicked(g.name, fb.name);
+      window.scrollTo({ top:0, behavior:"smooth" });
+    });
+    var del = document.createElement("button"); del.type = "button"; del.className = "garment-del";
+    del.textContent = "✕"; del.setAttribute("aria-label", u.garmentDelete + " " + g.name);
+    del.addEventListener("click", function(){
+      store.garments = (store.garments||[]).filter(function(x){ return x.id !== g.id; });
+      if (pendingGarmentId === g.id) pendingGarmentId = null;
+      saveStore(); buildGarments(); buildQuickGarments();
+    });
+    card.appendChild(main); card.appendChild(del); wrap.appendChild(card);
+  });
+  var chips = $("garmentFabrics"); chips.innerHTML = "";
+  T().fabrics.forEach(function(fb){
+    var c = document.createElement("button"); c.type = "button";
+    c.className = "fabric-chip" + (newGarmentFabric===fb.id ? " on" : "");
+    c.textContent = fb.name;
+    c.setAttribute("aria-pressed", newGarmentFabric===fb.id ? "true" : "false");
+    c.addEventListener("click", function(){ newGarmentFabric = fb.id; buildGarments(); });
+    chips.appendChild(c);
+  });
+}
+$("garmentAdd").addEventListener("click", function(){
+  var u = UI2[state.lang];
+  var name = $("garmentName").value.trim();
+  if (!name){ $("garmentHint").textContent = u.garmentNeedName; $("garmentName").focus(); return; }
+  if ((store.garments||[]).length >= 8){ $("garmentHint").textContent = u.garmentFull; return; }
+  store.garments = (store.garments||[]).concat([
+    { id: Date.now(), name: name, fabricId: newGarmentFabric }]);
+  saveStore();
+  $("garmentName").value = "";
+  buildGarments(); buildQuickGarments();
+  $("garmentHint").textContent = u.garmentSaved(name);
+});
+function buildQuickGarments(){
+  var wrap = $("quickGarments"); if (!wrap) return;
+  var list = store.garments || [];
+  if (!list.length){ wrap.innerHTML = ""; return; }
+  wrap.innerHTML = "<h2>"+escHtml(UI2[state.lang].quickTitle)+"</h2>";
+  var grid = document.createElement("div"); grid.className = "garment-list";
+  list.forEach(function(g){
+    var fb = fabricById(g.fabricId);
+    var warn = (state.stain && comboWarning(state.stain, fb))
+      ? '<br><span class="warn-badge">! '+escHtml(UI2[state.lang].careful)+'</span>' : '';
+    var card = document.createElement("div"); card.className = "garment-card";
+    var main = document.createElement("button"); main.type = "button"; main.className = "garment-main";
+    main.innerHTML = '<span class="garment-name">'+escHtml(g.name)+'</span><br>' +
+      '<span class="garment-fabric">'+escHtml(fb.name)+'</span>' + warn;
+    main.addEventListener("click", function(){
+      state.fabric = fb; state.logId = null; pendingGarmentId = null;
+      renderResult(); show("screen-result");
+    });
+    card.appendChild(main); grid.appendChild(card);
+  });
+  wrap.appendChild(grid);
+}
+
+/* ---------- care label decoder ---------- */
+var CARE = {
+en: [
+  { group:"Washing", items:[
+    { icon:"wash", dots:1, label:"30° · 86°F", title:"Wash cold — 30°C / 86°F",
+      text:"Cold water. Safe for colors, delicates, and most stains. When in doubt, this one." },
+    { icon:"wash", dots:2, label:"40° · 104°F", title:"Wash warm — 40°C / 104°F",
+      text:"Warm water. Everyday cottons and towels. Warmer cleans better but fades colors faster." },
+    { icon:"wash", dots:3, label:"60° · 140°F", title:"Wash hot — 60°C / 140°F",
+      text:"Hot water. Whites, bedding, and towels that need a deep clean. Never for a fresh stain — heat sets it." },
+    { icon:"hand", label:"Hand wash", title:"Hand wash only",
+      text:"Gentle hand washing in cool water. No machine, no wringing — press the water out and dry flat or on a line." },
+    { icon:"washx", label:"Do not wash", title:"Do not wash in water",
+      text:"Water itself can damage this. Blot spills dry and take it to a dry cleaner." }
+  ]},
+  { group:"Bleach", items:[
+    { icon:"bleach", label:"Any bleach", title:"Any bleach OK",
+      text:"Chlorine or oxygen bleach is allowed. Still patch-test, and keep chlorine off colored trim and logos." },
+    { icon:"bleachnc", label:"Non-chlorine", title:"Non-chlorine bleach only",
+      text:"Oxygen bleach (the color-safe kind) yes. Chlorine bleach — the strong stuff — no." },
+    { icon:"bleachx", label:"No bleach", title:"Do not bleach",
+      text:"No bleach of any kind. Detergent and soaking only, or the color goes with the stain." }
+  ]},
+  { group:"Drying", items:[
+    { icon:"tumble", dots:1, label:"Tumble low", title:"Tumble dry, low heat",
+      text:"Dryer on low. And only once the stain is fully gone — dryer heat bakes stains in." },
+    { icon:"tumble", dots:2, label:"Tumble med", title:"Tumble dry, medium heat",
+      text:"Dryer on medium. Fine for sturdy cottons; take it out a little damp to avoid shrinking." },
+    { icon:"tumblex", label:"No tumble", title:"Do not tumble dry",
+      text:"No dryer at all. Hang it or lay it flat — heat and tumbling would shrink or wreck it." },
+    { icon:"line", label:"Line dry", title:"Line dry",
+      text:"Hang it up to dry. Sunlight even helps fade leftover yellow and fruit stains." },
+    { icon:"flat", label:"Dry flat", title:"Dry flat",
+      text:"Lay it flat on a towel. Hanging would stretch it out of shape — classic knit rule." }
+  ]},
+  { group:"Ironing", items:[
+    { icon:"iron", dots:1, label:"Iron low", title:"Iron low — 110°C / 230°F",
+      text:"Low heat for synthetics and delicates. A cloth between iron and fabric is safest." },
+    { icon:"iron", dots:2, label:"Iron med", title:"Iron medium — 150°C / 300°F",
+      text:"Medium heat for wool blends and polyester. Steam helps; don't park the iron in one spot." },
+    { icon:"iron", dots:3, label:"Iron high", title:"Iron high — 200°C / 390°F",
+      text:"High heat for cotton and linen. Crisp collars live here." },
+    { icon:"ironx", label:"No iron", title:"Do not iron",
+      text:"No iron, no steam. Heat would melt, shine, or scorch this fabric." }
+  ]}
+],
+ko: [
+  { group:"물세탁", items:[
+    { icon:"wash", dots:1, label:"30° 찬물", title:"찬물 세탁 — 30°C",
+      text:"찬물로 빨아요. 색옷·섬세한 옷·대부분의 얼룩에 안전해요. 헷갈리면 이걸로." },
+    { icon:"wash", dots:2, label:"40° 미지근", title:"미지근한 물 — 40°C",
+      text:"일상 면옷과 수건용. 따뜻할수록 잘 빠지지만 색은 빨리 바래요." },
+    { icon:"wash", dots:3, label:"60° 뜨거운", title:"뜨거운 물 — 60°C",
+      text:"흰옷·침구·수건 깊게 빨 때. 단, 얼룩이 묻은 직후엔 금지예요. 열이 얼룩을 굳혀요." },
+    { icon:"hand", label:"손세탁", title:"손세탁만",
+      text:"찬물에 살살 손으로. 세탁기 금지, 비틀어 짜기 금지. 눌러 짜서 평평하게 말리세요." },
+    { icon:"washx", label:"물세탁 금지", title:"물세탁 금지",
+      text:"물 자체가 옷을 상하게 해요. 묻으면 마른 천으로 눌러 닦고 전문 세탁점으로 가세요." }
+  ]},
+  { group:"표백", items:[
+    { icon:"bleach", label:"표백 가능", title:"표백제 사용 가능",
+      text:"염소계·산소계 모두 가능해요. 그래도 로고나 색 있는 부분은 피하고 안쪽 먼저 확인하세요." },
+    { icon:"bleachnc", label:"산소계만", title:"산소계 표백제만",
+      text:"색옷 가능한 산소계는 OK. 락스 같은 염소계는 안 돼요." },
+    { icon:"bleachx", label:"표백 금지", title:"표백 금지",
+      text:"어떤 표백제도 안 돼요. 세제와 담그기만으로, 안 그러면 색이 같이 빠져요." }
+  ]},
+  { group:"건조", items:[
+    { icon:"tumble", dots:1, label:"건조기 약", title:"건조기 약한 열",
+      text:"건조기 약하게. 그리고 얼룩이 완전히 빠진 뒤에만요. 건조기 열은 얼룩을 굳혀요." },
+    { icon:"tumble", dots:2, label:"건조기 중", title:"건조기 중간 열",
+      text:"튼튼한 면옷용. 살짝 덜 마른 채 꺼내면 줄어드는 걸 막을 수 있어요." },
+    { icon:"tumblex", label:"건조기 금지", title:"건조기 금지",
+      text:"건조기는 아예 안 돼요. 걸거나 평평하게 말리세요. 열과 회전이 옷을 망쳐요." },
+    { icon:"line", label:"그늘·햇볕 건조", title:"걸어서 말리기",
+      text:"걸어 말리세요. 햇볕은 누런때와 과일 자국을 옅게 하는 데도 도움이 돼요." },
+    { icon:"flat", label:"뉘어서 건조", title:"뉘어서 말리기",
+      text:"수건 위에 평평하게. 걸면 늘어나요. 니트의 기본 규칙이에요." }
+  ]},
+  { group:"다림질", items:[
+    { icon:"iron", dots:1, label:"다림질 약", title:"다림질 약하게 — 110°C",
+      text:"합성섬유·섬세한 옷용. 천을 한 장 대고 다리면 제일 안전해요." },
+    { icon:"iron", dots:2, label:"다림질 중", title:"다림질 중간 — 150°C",
+      text:"울 혼방·폴리에스터용. 스팀이 도움이 되고, 한곳에 오래 대지 마세요." },
+    { icon:"iron", dots:3, label:"다림질 강", title:"다림질 강하게 — 200°C",
+      text:"면·린넨용. 칼각 카라는 여기서 나와요." },
+    { icon:"ironx", label:"다림질 금지", title:"다림질 금지",
+      text:"다리미도 스팀도 안 돼요. 열이 옷감을 녹이거나 번들거리게 해요." }
+  ]}
+]
+};
+function careDots(n, cy){
+  var xs = n===1 ? [24] : n===2 ? [18,30] : [13,24,35], out = "";
+  xs.forEach(function(x){ out += '<circle cx="'+x+'" cy="'+cy+'" r="2.6" fill="currentColor" stroke="none"/>'; });
+  return out;
+}
+function careIcon(item){
+  var open = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var x = '<path d="M9 9 L39 39 M39 9 L9 39"/>';
+  var tub = '<path d="M7 15 L11 39 Q11.5 42 15 42 L33 42 Q36.5 42 37 39 L41 15"/><path d="M7 15 Q13 11 19 15 Q25 19 31 15 Q37 11 41 15"/>';
+  var tri = '<path d="M24 8 L42 40 L6 40 Z"/>';
+  var sq = '<rect x="8" y="8" width="32" height="32" rx="2"/>';
+  var iron = '<path d="M7 38 L41 38 L37 27 Q24 15 11 27 Q8 31 7 38 Z"/><path d="M16 24 Q24 17 33 23"/>';
+  switch(item.icon){
+    case "wash": return open + tub + careDots(item.dots, 33) + "</svg>";
+    case "washx": return open + tub + x + "</svg>";
+    case "hand": return open + tub + '<path d="M24 22 L24 33 M19 25 L19 32 M29 25 L29 32"/>' + "</svg>";
+    case "bleach": return open + tri + "</svg>";
+    case "bleachnc": return open + tri + '<path d="M17 34 L27 18 M23 36 L33 20"/>' + "</svg>";
+    case "bleachx": return open + tri + x + "</svg>";
+    case "tumble": return open + sq + '<circle cx="24" cy="24" r="11"/>' + careDots(item.dots, 24) + "</svg>";
+    case "tumblex": return open + sq + '<circle cx="24" cy="24" r="11"/>' + x + "</svg>";
+    case "line": return open + sq + '<path d="M13 16 Q24 26 35 16"/>' + "</svg>";
+    case "flat": return open + sq + '<path d="M13 24 L35 24"/>' + "</svg>";
+    case "iron": return open + iron + careDots(item.dots, 33) + "</svg>";
+    case "ironx": return open + iron + x + "</svg>";
+    default: return open + sq + "</svg>";
+  }
+}
+function buildCare(){
+  var u = UI2[state.lang];
+  $("careTitle").textContent = u.careTitle;
+  $("careSub").textContent = u.careSub;
+  $("careExplain").textContent = u.careDefault;
+  var wrap = $("careGroups"); wrap.innerHTML = "";
+  CARE[state.lang].forEach(function(group){
+    var g = document.createElement("div"); g.className = "care-group";
+    var h = document.createElement("h3"); h.textContent = group.group; g.appendChild(h);
+    var row = document.createElement("div"); row.className = "care-row";
+    group.items.forEach(function(item){
+      var b = document.createElement("button"); b.type = "button"; b.className = "care-btn";
+      b.innerHTML = careIcon(item) + '<span class="cl">'+escHtml(item.label)+'</span>';
+      b.setAttribute("aria-label", item.title);
+      b.addEventListener("click", function(){
+        wrap.querySelectorAll(".care-btn").forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        $("careExplain").innerHTML = "<b>"+escHtml(item.title)+"</b>"+escHtml(item.text);
+      });
+      row.appendChild(b);
+    });
+    g.appendChild(row); wrap.appendChild(g);
+  });
+}
+
+/* ---------- daily stain quiz ---------- */
+var QUIZ = {
+en: [
+  { q:"Coffee just hit your white shirt. First move?",
+    opts:["Hot water, fast","Rinse cold from the back","Into the dryer to dry it out"], a:1,
+    why:"Cold water from behind pushes coffee out. Hot water sets it." },
+  { q:"Blood on a tee. Which water?",
+    opts:["Hot — it sterilizes","Warm with bleach","Cold, always cold"], a:2,
+    why:"Heat cooks blood into fabric. Cold soak first, every time." },
+  { q:"Pizza grease on your jeans. First move?",
+    opts:["Wet it and scrub","Blot, then baking soda","Rub it with a dry napkin"], a:1,
+    why:"Water spreads grease. Blot and let baking soda pull the oil up." },
+  { q:"Red wine, white tablecloth, guests watching. You…",
+    opts:["Rub hard with a napkin","Blot and cover with salt","Pour hot water on it"], a:1,
+    why:"Blotting plus salt pulls wine up. Rubbing just spreads the crime scene." },
+  { q:"Pen ink on a shirt pocket. Best tool?",
+    opts:["Soak it in water","Scrub with a dry brush","Dab with hand sanitizer"], a:2,
+    why:"Alcohol in sanitizer dissolves ink. Dab with a towel underneath to catch it." },
+  { q:"Yellow sweat stains under the arms. What works?",
+    opts:["More fabric softener","Baking soda paste, then an oxygen soak","Chlorine bleach on synthetics"], a:1,
+    why:"Softener traps sweat in. Baking soda plus an oxygen soak lifts the yellow." },
+  { q:"Grass stains after the game. First move?",
+    opts:["Hot wash right away","Dryer, then wash","Cold soak with oxygen bleach"], a:2,
+    why:"Heat sets the green. A cold oxygen soak does the heavy lifting." },
+  { q:"Foundation makeup on a collar. You…",
+    opts:["Rub with a dry tissue","Dab with makeup remover, outside in","Start with hot water"], a:1,
+    why:"Remover melts makeup. Dabbing outside-in keeps it from spreading." },
+  { q:"Sunscreen on a white tee. Which bleach?",
+    opts:["Chlorine bleach, extra strong","Oxygen bleach only","Either one works"], a:1,
+    why:"Chlorine plus avobenzone turns orange-pink. Oxygen bleach is the safe one." },
+  { q:"Mud splashed up your pants. First move?",
+    opts:["Rub it off while wet","Hot wash immediately","Let it dry, then brush it off"], a:2,
+    why:"Wet mud spreads and sinks in. Dry mud brushes right off." },
+  { q:"Turmeric curry on a shirt. What fades the yellow?",
+    opts:["A hot dryer cycle","Sunlight drying","Ironing it flat"], a:1,
+    why:"Sunlight breaks down turmeric's yellow. Heat just locks it in." }
+],
+ko: [
+  { q:"흰 셔츠에 커피를 쏟았어요. 첫 행동은?",
+    opts:["뜨거운 물로 빨리","뒤쪽에서 찬물로 헹구기","건조기에 넣어 말리기"], a:1,
+    why:"찬물을 뒤에서 대면 커피가 밀려 나와요. 뜨거운 물은 얼룩을 굳혀요." },
+  { q:"티셔츠에 피가 묻었어요. 어떤 물?",
+    opts:["뜨거운 물 — 소독되니까","표백제 넣은 미지근한 물","찬물, 무조건 찬물"], a:2,
+    why:"열은 피를 옷감에 굳혀요. 찬물 담그기가 먼저예요." },
+  { q:"김치 국물이 옷에 튀었어요. 첫 행동은?",
+    opts:["뜨거운 물 붓기","건더기 털고 뒤쪽에서 찬물 헹구기","마른 휴지로 세게 문지르기"], a:1,
+    why:"찬물로 뒤에서 헹구면 색이 밀려 나와요. 뜨거운 물은 색을 굳혀요." },
+  { q:"기름이 튀었어요. 먼저 할 것은?",
+    opts:["물부터 붓고 비비기","키친타월로 눌러 빨아내기","마른 천으로 문지르기"], a:1,
+    why:"물은 기름을 번지게 해요. 눌러 빨아내고 주방세제를 바르세요." },
+  { q:"볼펜 잉크가 묻었어요. 제일 좋은 도구는?",
+    opts:["물에 담그기","마른 솔로 문지르기","손소독제를 면봉에 묻혀 톡톡"], a:2,
+    why:"알코올이 잉크를 녹여요. 아래에 키친타월을 대고 두드리세요." },
+  { q:"겨드랑이 누런 땀 자국. 뭐가 통해요?",
+    opts:["섬유유연제 더 넣기","베이킹소다+세제에 담그기","합성섬유에 락스"], a:1,
+    why:"유연제는 땀을 가둬요. 베이킹소다 담그기가 누런 기를 빼줘요." },
+  { q:"과일즙이 묻었어요. 첫 행동은?",
+    opts:["뜨거운 물 붓기","건조기부터","뒤쪽에서 찬물로 헹구기"], a:2,
+    why:"열은 과일 색을 굳혀요. 찬물로 빨리 헹구는 게 이기는 길이에요." },
+  { q:"카라에 파운데이션이 묻었어요. 어떻게?",
+    opts:["마른 휴지로 문지르기","클렌징으로 눌러 닦기","뜨거운 물부터"], a:1,
+    why:"화장품은 기름으로 녹이는 거예요. 문지르면 번져요." },
+  { q:"흰 티에 선크림이 묻었어요. 어떤 표백제?",
+    opts:["락스(염소계)를 진하게","산소계 표백제만","아무거나 돼요"], a:1,
+    why:"락스는 선크림 성분과 만나 주황 자국을 남겨요. 산소계가 안전해요." },
+  { q:"바지에 진흙이 튀었어요. 첫 행동은?",
+    opts:["젖은 채로 문질러 털기","뜨거운 물로 바로 빨기","말린 뒤 솔로 털어내기"], a:2,
+    why:"젖은 진흙은 번지고 스며들어요. 마른 진흙은 털면 떨어져요." },
+  { q:"카레 자국의 노란 기, 뭐가 옅게 해요?",
+    opts:["건조기 뜨거운 열","햇볕에 말리기","다림질"], a:1,
+    why:"햇볕이 카레 색소를 옅게 해요. 열은 자국을 굳혀요." }
+]
+};
+function todayKey(d){
+  d = d || new Date();
+  return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+}
+function buildQuiz(){
+  var u = UI2[state.lang], list = QUIZ[state.lang], now = new Date();
+  var day = Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
+  var item = list[day % list.length];
+  $("quizTitle").textContent = u.quizTitle;
+  $("quizSub").textContent = u.quizSub;
+  $("quizQ").textContent = item.q;
+  if (store.quiz && store.quiz.date) store.quiz = { en: store.quiz };
+  var qz = (store.quiz && store.quiz[state.lang]) || {};
+  $("quizScore").textContent = qz.total ? u.quizScore(qz.wins||0, qz.total) : "";
+  var answered = qz.date === todayKey();
+  var opts = $("quizOpts"); opts.innerHTML = "";
+  item.opts.forEach(function(text, i){
+    var b = document.createElement("button"); b.type = "button"; b.className = "quiz-opt";
+    b.textContent = text;
+    if (answered){
+      b.disabled = true;
+      if (i === item.a) b.classList.add("right");
+      else if (i === qz.choice) b.classList.add("wrong");
+    }
+    b.addEventListener("click", function(){
+      var right = i === item.a;
+      if (store.quiz && store.quiz.date) store.quiz = { en: store.quiz };
+      var prev = (store.quiz && store.quiz[state.lang]) || {};
+      var yesterday = todayKey(new Date(Date.now() - 86400000));
+      store.quiz = store.quiz || {};
+      store.quiz[state.lang] = {
+        date: todayKey(), choice: i, correct: right,
+        total: (prev.total||0) + 1,
+        wins: (prev.wins||0) + (right ? 1 : 0),
+        streak: right ? ((prev.date===yesterday && prev.correct) ? (prev.streak||0)+1 : 1) : 0
+      };
+      saveStore(); buildQuiz();
+    });
+    opts.appendChild(b);
+  });
+  var fb = $("quizFeedback");
+  if (answered){
+    fb.className = "quiz-feedback on" + (qz.correct ? "" : " bad");
+    fb.textContent = (qz.correct ? u.quizRight : u.quizWrong) + item.why;
+    $("quizStreak").textContent = u.quizStreak(qz.streak||0);
+  } else {
+    fb.className = "quiz-feedback"; fb.textContent = "";
+    $("quizStreak").textContent = "";
+  }
+}
+
+/* ---------- rescue success share card ---------- */
+function shareData(){
+  var u = UI2[state.lang], stains = T().stains, n = 0;
+  stains.forEach(function(st){ if (isRescued(st)) n++; });
+  var date = new Date().toLocaleDateString(state.lang==="ko" ? "ko-KR" : "en-US",
+    { month:"short", day:"numeric", year:"numeric" });
+  return {
+    head: u.shareHead(state.stain.name),
+    sub: u.shareSub(state.fabric.name, n, stains.length, date),
+    text: u.shareText(state.stain.name, state.fabric.name, n, stains.length),
+    color: state.stain.color, n: n, total: stains.length
+  };
+}
+function showShareCard(){
+  if (!state.stain || !state.fabric) return;
+  var u = UI2[state.lang], d = shareData();
+  $("shareBlob").style.background = d.color;
+  $("shareHead").textContent = d.head;
+  $("shareSub").textContent = d.sub;
+  $("shareBtn").textContent = u.share;
+  $("shareCopy").textContent = u.copyText;
+  $("shareDownload").textContent = u.saveImage;
+  $("shareStatus").textContent = "";
+  $("shareCard").classList.add("on");
+}
+function copyShareText(){
+  var u = UI2[state.lang], d = shareData();
+  function done(ok){ $("shareStatus").textContent = ok ? u.copied : u.copyFailed; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(d.text).then(function(){ done(true); },
+      function(){ done(false); });
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = d.text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){}
+    ta.remove(); done(ok);
+  }
+}
+$("shareCopy").addEventListener("click", copyShareText);
+/* Capacitor (Android/iOS wrapper): the WebView ignores <a download>
+   and has no navigator.share, so route through the native plugins.
+   Returns null on the plain web. */
+function capacitorPlugins(){
+  var C = window.Capacitor;
+  if (!C) return null;
+  var native = (typeof C.isNativePlatform === "function") ? C.isNativePlatform() : !!C.isNative;
+  if (!native) return null;
+  var P = C.Plugins || {};
+  return { Filesystem: P.Filesystem || null, Share: P.Share || null };
+}
+$("shareBtn").addEventListener("click", function(){
+  var u = UI2[state.lang], d = shareData();
+  var cap = capacitorPlugins();
+  if (cap && cap.Share && cap.Share.share){
+    cap.Share.share({ title: d.head, text: d.text, dialogTitle: d.head })
+      .catch(function(){ copyShareText(); });
+  } else if (navigator.share){
+    navigator.share({ title: d.head, text: d.text }).catch(function(){});
+  } else {
+    $("shareStatus").textContent = u.shareFailed;
+    copyShareText();
+  }
+});
+$("shareDownload").addEventListener("click", function(){
+  var u = UI2[state.lang], d = shareData();
+  var btn = $("shareDownload");
+  if (btn.disabled) return;
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
+  var x = c.getContext("2d");
+  x.fillStyle = "#0d7a6f"; x.fillRect(0,0,1080,1080);
+  x.fillStyle = "#ffffff";
+  x.beginPath();
+  if (x.roundRect) x.roundRect(70,70,940,940,48); else x.rect(70,70,940,940);
+  x.fill();
+  x.fillStyle = d.color;
+  x.beginPath(); x.ellipse(540,360,130,115,0.4,0,Math.PI*2); x.fill();
+  x.beginPath(); x.ellipse(680,280,42,36,0.3,0,Math.PI*2); x.fill();
+  x.beginPath(); x.ellipse(420,470,30,26,0.3,0,Math.PI*2); x.fill();
+  x.fillStyle = "#12312e"; x.textAlign = "center";
+  /* Word-based wrap: never split a word (dates like "Dec 17, 2026"
+     stay whole). Only a single token wider than the card is broken
+     by character. Shrink the font until it fits maxLines. */
+  function wrapFit(text, weight, startSize, maxWidth, maxLines){
+    var size = startSize, lines = [];
+    while (size >= 28){
+      x.font = weight + " " + size + "px sans-serif";
+      lines = []; var line = "";
+      text.split(/\s+/).filter(Boolean).forEach(function(word){
+        var cand = line ? line + " " + word : word;
+        if (x.measureText(cand).width <= maxWidth){ line = cand; return; }
+        if (line) lines.push(line);
+        if (x.measureText(word).width <= maxWidth){ line = word; return; }
+        var chunk = "";
+        word.split("").forEach(function(ch){
+          if (x.measureText(chunk + ch).width > maxWidth && chunk){
+            lines.push(chunk); chunk = ch;
+          } else chunk += ch;
+        });
+        line = chunk;
+      });
+      if (line) lines.push(line);
+      if (lines.length <= maxLines) break;
+      size -= 4;
+    }
+    return { lines: lines.slice(0, maxLines), size: size };
+  }
+  var head = wrapFit(d.head, "900", 72, 840, 2);
+  x.font = "900 " + head.size + "px sans-serif";
+  head.lines.forEach(function(l,i){ x.fillText(l, 540, 640 + i*(head.size+16)); });
+  var subY = 640 + head.lines.length*(head.size+16) + 26;
+  var sub = wrapFit(d.sub, "700", 40, 840, 2);
+  x.font = "700 " + sub.size + "px sans-serif"; x.fillStyle = "#5b7370";
+  sub.lines.forEach(function(l,i){ x.fillText(l, 540, subY + i*(sub.size+12)); });
+  x.font = "900 44px sans-serif"; x.fillStyle = "#0d7a6f";
+  x.fillText(T().appName, 540, 940);
+
+  function fail(){ $("shareStatus").textContent = u.imageFailed; }
+  var cap = capacitorPlugins();
+  if (cap){
+    /* Native wrapper: <a download> with a data: URI does nothing in
+       Android WebView. Write the PNG via Filesystem, then hand the
+       file URI to the native share sheet. Success text only after
+       the share actually completes. */
+    if (!cap.Filesystem || !cap.Filesystem.writeFile || !cap.Share || !cap.Share.share){
+      fail(); return;
+    }
+    btn.disabled = true;
+    var base64 = c.toDataURL("image/png").split(",")[1];
+    cap.Filesystem.writeFile({
+      path: "stain-sos-rescue.png", data: base64, directory: "CACHE"
+    }).then(function(res){
+      var uri = res && res.uri;
+      if (!uri) throw new Error("no uri");
+      return cap.Share.share({
+        title: d.head, text: d.text, files: [uri], dialogTitle: d.head
+      });
+    }).then(function(){
+      $("shareStatus").textContent = u.imageShared;
+    }).catch(function(){
+      fail();
+    }).then(function(){ btn.disabled = false; });
+    return;
+  }
+  /* Plain web: blob download. The status says the download started,
+     not that it finished — the browser owns the rest. */
+  if (!c.toBlob){ fail(); return; }
+  btn.disabled = true;
+  c.toBlob(function(blob){
+    btn.disabled = false;
+    if (!blob){ fail(); return; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.download = "stain-sos-rescue.png";
+    a.href = url;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    $("shareStatus").textContent = u.imageSaved;
+  }, "image/png");
+});
+
+/* ---------- start: device language, EN by default ---------- */
+loadStore();
+var deviceLang = (navigator.language || "en").toLowerCase();
+setLang(deviceLang.indexOf("ko") === 0 ? "ko" : "en");
+</script>
+</body>
+</html>

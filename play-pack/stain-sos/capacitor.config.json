@@ -1,0 +1,6 @@
+{
+  "appId": "com.kindhour.stainsos",
+  "appName": "Stain SOS",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

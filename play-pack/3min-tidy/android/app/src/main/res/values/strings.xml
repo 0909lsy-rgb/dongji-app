@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">3-Min Tidy</string>
+    <string name="title_activity_main">3-Min Tidy</string>
+    <string name="package_name">com.kindhour.tidy</string>
+    <string name="custom_url_scheme">com.kindhour.tidy</string>
+</resources>

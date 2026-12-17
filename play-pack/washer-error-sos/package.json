@@ -1,0 +1,14 @@
+{
+  "name": "washer-error-sos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Washer Error SOS — KindHour Studio",
+  "scripts": { "sync": "cap sync android" },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": { "@capacitor/cli": "8.7.1" }
+}

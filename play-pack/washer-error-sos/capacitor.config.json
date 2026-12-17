@@ -1,0 +1,6 @@
+{
+  "appId": "com.kindhour.washer",
+  "appName": "Washer Error SOS",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

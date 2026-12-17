@@ -1,0 +1,12 @@
+{
+  "name": "3min-tidy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3-Min Tidy — KindHour Studio",
+  "scripts": { "sync": "cap sync android" },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1"
+  },
+  "devDependencies": { "@capacitor/cli": "8.7.1" }
+}

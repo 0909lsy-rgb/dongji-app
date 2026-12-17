@@ -1,0 +1,6 @@
+{
+  "appId": "com.kindhour.tidy",
+  "appName": "3-Min Tidy",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

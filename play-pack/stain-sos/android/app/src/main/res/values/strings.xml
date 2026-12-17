@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Stain SOS</string>
+    <string name="title_activity_main">Stain SOS</string>
+    <string name="package_name">com.kindhour.stainsos</string>
+    <string name="custom_url_scheme">com.kindhour.stainsos</string>
+</resources>
